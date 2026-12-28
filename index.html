@@ -908,6 +908,36 @@
     .admin-table tr:last-child td { border-bottom: none; }
     .admin-row-actions { display: flex; gap: 5px; flex-wrap: nowrap; }
 
+    /* Full-Screen Auth Gate */
+    .auth-gate {
+      min-height: 100vh; width: 100%;
+      display: grid; place-items: center;
+      padding: 20px 16px;
+      background: radial-gradient(circle at 15% 15%, rgba(37, 99, 235, 0.14), transparent 45%),
+                  radial-gradient(circle at 85% 85%, rgba(6, 182, 212, 0.14), transparent 45%),
+                  var(--bg);
+    }
+    .auth-gate[hidden] { display: none; }
+    .auth-gate-card {
+      width: 100%; max-width: 430px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 24px; padding: 28px 24px;
+      box-shadow: var(--shadow-md);
+    }
+    .auth-gate-brand {
+      display: flex; align-items: center; gap: 12px; margin-bottom: 18px;
+    }
+    .auth-gate-brand h1 { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; }
+    .auth-gate-brand p { font-size: 12.5px; color: var(--text-soft); margin-top: 2px; }
+    .auth-gate-badges {
+      display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px;
+    }
+    .auth-gate-badge {
+      font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 999px;
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--text-muted);
+    }
+    .app-shell[hidden] { display: none; }
+
     /* Bottom Nav Mobile */
     .bottom-nav { display: none; }
 
@@ -1010,7 +1040,60 @@
     <symbol id="hi-bell" viewBox="0 0 24 24" fill="none"><path d="M18.38 8.97C18.9 10.04 19.35 10.55 20.16 11.12C21.78 12.26 21.14 13.84 19.65 14.43C15.08 16.22 10.1 17.15 5.16 17.07C3.07 17.04 2.55 15.93 4.33 14.05C6.57 11.68 4.19 4.8 10.71 3.6C13.07 3.17 14.67 3.85 15.82 5.26" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M11.14 20.24A3.4 3.4 0 0 0 16.77 19.18" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="hi-key" viewBox="0 0 24 24" fill="none"><path d="M20.92 9.46A5.5 5.5 0 1 0 10.15 9.78L3.88 16.05Q3 16.93 3 18V19.5Q3 21 4.5 21H7V18H9.5Q10.33 18 10.91 17.42L14.42 13.89A5.5 5.5 0 0 0 18.25 13.26" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.6 7.25a0.65 0.65 0 1 0 1.3 0a0.65 0.65 0 1 0 -1.3 0Z" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   </svg>
-  <div class="app-shell">
+  <!-- Layar Wajib Login / Daftar (Auth Gate) -->
+  <div class="auth-gate" id="authGateScreen">
+    <div class="auth-gate-card">
+      <div class="auth-gate-brand">
+        <div class="brand-mark">CP</div>
+        <div>
+          <h1>CPNS Hub All-in-One</h1>
+          <p>Masuk atau daftar untuk membuka ruang belajarmu</p>
+        </div>
+      </div>
+
+      <div class="auth-gate-badges">
+        <span class="auth-gate-badge">5 Fase Belajar</span>
+        <span class="auth-gate-badge">21 Kisi-Kisi &amp; Cheatsheet 50 Lbr</span>
+        <span class="auth-gate-badge">Timer CAT 100 Mnt</span>
+        <span class="auth-gate-badge">Cloud Sync D1</span>
+      </div>
+
+      <div id="gateLoadingState" style="text-align:center;padding:24px 0;font-size:13.5px;color:var(--text-soft);">
+        Memeriksa sesi login...
+      </div>
+
+      <div id="gateFormWrap" hidden>
+        <div class="auth-tabs" id="gateModeTabs">
+          <button type="button" class="auth-tab active" data-gate-mode="login">Masuk</button>
+          <button type="button" class="auth-tab" data-gate-mode="register">Daftar Baru</button>
+        </div>
+        <div class="auth-error" id="gateErrorBox" hidden></div>
+        <form id="gateAuthForm" class="calc-form">
+          <div class="field-group" id="gateDisplayNameWrap" hidden>
+            <label for="gateDisplayName">Nama Lengkap / Panggilan</label>
+            <input type="text" id="gateDisplayName" placeholder="cth. Fatma Latifah" maxlength="50" />
+          </div>
+          <div class="field-group">
+            <label for="gateUsername">Username</label>
+            <input type="text" id="gateUsername" placeholder="huruf kecil / angka (cth. fatma15)" autocomplete="username" required />
+          </div>
+          <div class="field-group">
+            <label for="gatePassword">Password</label>
+            <input type="password" id="gatePassword" placeholder="Minimal 4 karakter" autocomplete="current-password" required />
+          </div>
+          <button type="submit" class="btn btn-primary btn-block" id="gateSubmitBtn">Masuk &amp; Buka Aplikasi</button>
+        </form>
+        <div id="gateOfflineWrap" hidden style="margin-top:12px;text-align:center;">
+          <button type="button" class="btn btn-ghost btn-sm btn-block" id="gateOfflineBtn">Buka Mode Lokal (Offline File)</button>
+        </div>
+        <p class="muted-sm" style="margin-top:14px;text-align:center;">
+          Seluruh progres belajar, skor tryout &amp; error log tersimpan aman dan otomatis sinkron di HP, iPad, dan Laptop.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="app-shell" id="appShell" hidden>
     <!-- Sidebar Desktop -->
     <aside class="sidebar" aria-label="Navigasi Utama">
       <div class="brand">
@@ -2978,19 +3061,43 @@
         applyTheme(); renderDashboard(); renderResources(); renderFlashcard(); renderScoreHistory(); renderErrorLogs();
       }
 
+      function setAppUnlocked(unlocked) {
+        const gate = document.getElementById('authGateScreen');
+        const shell = document.getElementById('appShell');
+        if (gate) gate.hidden = !!unlocked;
+        if (shell) shell.hidden = !unlocked;
+      }
+
       async function initAuthSession() {
         updateAccountUI();
-        if (!IS_CLOUD) return;
+        const loadingEl = document.getElementById('gateLoadingState');
+        const formWrap = document.getElementById('gateFormWrap');
+        const offlineWrap = document.getElementById('gateOfflineWrap');
+
+        if (!IS_CLOUD) {
+          if (loadingEl) loadingEl.hidden = true;
+          if (formWrap) formWrap.hidden = false;
+          if (offlineWrap) offlineWrap.hidden = false;
+          setAppUnlocked(false);
+          return;
+        }
+
         try {
           const data = await apiFetch('/api/auth/me', { method: 'GET' });
           if (data.user) {
             currentUser = data.user;
             updateAccountUI();
             if (data.progress) applyCloudProgress(data.progress);
+            setAppUnlocked(true);
+            return;
           }
         } catch {
           setSyncIndicator('offline');
         }
+
+        if (loadingEl) loadingEl.hidden = true;
+        if (formWrap) formWrap.hidden = false;
+        setAppUnlocked(false);
       }
 
       function fmtDateTime(iso) {
@@ -3988,6 +4095,61 @@
           if (d) { state.errorLogs = state.errorLogs.filter(x => x.id !== d.dataset.errDel); saveState(); renderErrorLogs(); renderDashboard(); }
         });
 
+        // Full-Screen Auth Gate events
+        let gateMode = 'login';
+        const gateErr = document.getElementById('gateErrorBox');
+        document.getElementById('gateModeTabs').addEventListener('click', e => {
+          const b = e.target.closest('[data-gate-mode]'); if (!b) return;
+          gateMode = b.dataset.gateMode;
+          document.querySelectorAll('#gateModeTabs .auth-tab').forEach(x => x.classList.toggle('active', x === b));
+          document.getElementById('gateDisplayNameWrap').hidden = gateMode !== 'register';
+          document.getElementById('gateSubmitBtn').textContent = gateMode === 'register' ? 'Daftar & Mulai Belajar' : 'Masuk & Buka Aplikasi';
+          gateErr.hidden = true;
+        });
+
+        document.getElementById('gateOfflineBtn').addEventListener('click', () => {
+          setAppUnlocked(true);
+          showToast('Dibuka dalam Mode Lokal (offline).');
+        });
+
+        document.getElementById('gateAuthForm').addEventListener('submit', async e => {
+          e.preventDefault();
+          if (!IS_CLOUD) {
+            gateErr.textContent = 'Login cloud aktif di https://cpns-hub-all-in-one.pages.dev. Klik tombol Mode Lokal di bawah jika membuka file offline.';
+            gateErr.hidden = false;
+            return;
+          }
+          gateErr.hidden = true;
+          const btn = document.getElementById('gateSubmitBtn');
+          btn.disabled = true;
+          try {
+            const payload = {
+              username: document.getElementById('gateUsername').value.trim(),
+              password: document.getElementById('gatePassword').value
+            };
+            if (gateMode === 'register') payload.displayName = document.getElementById('gateDisplayName').value.trim();
+            const ep = gateMode === 'register' ? '/api/auth/register' : '/api/auth/login';
+            const data = await apiFetch(ep, { method: 'POST', body: JSON.stringify(payload) });
+            currentUser = data.user;
+            authToken = data.token;
+            localStorage.setItem(TOKEN_KEY, authToken);
+            if (data.progress) {
+              applyCloudProgress(data.progress);
+            } else {
+              saveState('SYNC_PROGRESS', 'Sinkronisasi awal progres ke Cloudflare D1');
+            }
+            updateAccountUI();
+            document.getElementById('gatePassword').value = '';
+            setAppUnlocked(true);
+            showToast(`Selamat datang, ${currentUser.displayName || currentUser.username}!`);
+          } catch (err) {
+            gateErr.textContent = err.message || 'Username atau password salah.';
+            gateErr.hidden = false;
+          } finally {
+            btn.disabled = false;
+          }
+        });
+
         // Auth & Admin events
         const authModal = document.getElementById('authModal');
         const errBox = document.getElementById('authErrorBox');
@@ -4073,7 +4235,10 @@
           updateAccountUI();
           authModal.hidden = true;
           if (document.getElementById('tab-admin').classList.contains('active')) switchTab('dashboard');
-          showToast('Berhasil keluar dari akun.');
+          document.getElementById('gateLoadingState').hidden = true;
+          document.getElementById('gateFormWrap').hidden = false;
+          setAppUnlocked(false);
+          showToast('Berhasil keluar. Silakan login kembali untuk membuka aplikasi.');
         });
 
         // Admin table & log actions
