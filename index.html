@@ -1731,13 +1731,15 @@
           <div class="study-mode-bar">
             <div class="segmented" id="studyModeSwitch">
               <button type="button" class="seg-btn active" data-mode="notes">📖 Catatan Cepat</button>
-              <button type="button" class="seg-btn" data-mode="flashcards">🃏 Flashcard (14)</button>
-              <button type="button" class="seg-btn" data-mode="quiz">✅ Kuis Interaktif (10)</button>
+              <button type="button" class="seg-btn" data-mode="flashcards">🃏 Flashcard (18)</button>
+              <button type="button" class="seg-btn" data-mode="quiz">✅ Kuis Interaktif (14)</button>
             </div>
             <div class="topic-select-wrap">
               <label for="studyTopicFilter" class="sr-only">Filter Topik</label>
               <select id="studyTopicFilter">
-                <option value="all">Semua 3 Topik Inti</option>
+                <option value="all">Semua 5 Topik Materi</option>
+                <option value="perubahan-2026">🆕 Perubahan SKD 2026 (2024 vs 2026)</option>
+                <option value="pendalaman-tiu-2026">🧮 Pendalaman 10 Materi TIU 2026</option>
                 <option value="bhinneka">Bhinneka Tunggal Ika</option>
                 <option value="uud-1945">Sistematika UUD 1945</option>
                 <option value="sinonim-antonim">Sinonim–Antonim TIU</option>
@@ -3164,6 +3166,72 @@
         ],
         studyNotes: [
           {
+            id: 'perubahan-2026', title: 'Perubahan SKD 2026 (2024 vs 2026)', tag: 'Update 2026 • KepmenPANRB 674/2026', icon: '📋',
+            summary: 'Ringkasan lengkap perubahan materi TWK, TIU, dan TKP CPNS 2026 dibanding 2024 beserta kata kunci, contoh kasus, dan cara memilih jawaban TKP.',
+            sections: [
+              {
+                heading: '1. Perubahan TWK (2024 → 2026): Fokus Aktualisasi Nyata',
+                table: {
+                  headers: ['Submateri TWK', 'Perubahan 2026 & Kata Kunci'],
+                  rows: [
+                    ['Nasionalisme', 'Cinta tanah air, kesadaran berbangsa/bernegara, penghargaan keberagaman & komitmen persatuan (bukan sekadar identitas nasional).'],
+                    ['Integritas', 'Keselarasan pikiran, perkataan, sikap & tindakan; jujur, tanggung jawab, konsisten — tidak menutupi kesalahan data/rekap.'],
+                    ['Bela Negara', '5 nilai dasar bela negara sesuai peran, tanggung jawab & taat aturan (bantu lewat jalur resmi, tidak sebar info belum terverifikasi).'],
+                    ['Empat Konsensus Kebangsaan', '2024 disebut "Pilar Negara" → 2026 menjadi "Empat Konsensus Kebangsaan" (Pancasila, UUD 1945, NKRI, Bhinneka Tunggal Ika).'],
+                    ['Bahasa Indonesia', '2024 disebut "Bahasa Negara" → 2026 menjadi "Bahasa Indonesia" (ejaan, kata baku, kalimat efektif — hindari jamak ganda "para peserta-peserta").']
+                  ]
+                }
+              },
+              {
+                heading: '2. Perubahan Utama TIU (2024 → 2026)',
+                bullets: [
+                  '<strong>Dihapus / Tidak Tercantum di 2026:</strong> <em>Analogi Verbal</em> dan <em>Figural Ketidaksamaan</em>.',
+                  '<strong>Materi BARU di 2026:</strong> <strong>Penalaran Induktif</strong> (menarik simpulan umum dari pola/fakta khusus tanpa menambah asumsi) dan <strong>Figural Penalaran Matriks</strong> (mengisi gambar hilang pada matriks 2×2 / 3×3 berdasarkan aturan baris & kolom).',
+                  '<strong>Tetap Ada (8 Materi):</strong> Silogisme, Analitis, Perhitungan Sederhana, Deret Angka, Perbandingan Kuantitatif, Soal Cerita, Figural Serial, dan Figural Analogi.'
+                ]
+              },
+              {
+                heading: '3. Enam Aspek TKP 2026 & 5 Cara Memilih Jawaban',
+                bullets: [
+                  '<strong>6 Aspek TKP:</strong> Pelayanan Publik (ramah, cepat, perbaiki layanan), Jejaring Kerja (koordinasi aktif lintas divisi), Sosial Budaya (inklusif & hormati perbedaan), TIK (adaptif digital, aman & jaga data), Profesionalisme (kompeten, akuntabel, mau belajar), Anti Radikalisme (tolak kekerasan/intimidasi, dialog, lapor mekanisme tepat).',
+                  '<strong>5 Cara Memilih Jawaban TKP:</strong> (1) Utamakan tindakan nyata penyelesai masalah, bukan sekadar niat baik; (2) Dahulukan pelayanan & kepentingan publik; (3) Proaktif namun tetap sesuai kewenangan & SOP; (4) Hindari respons pasif, emosional, atau menyalahkan; (5) Jika sama-sama baik, pilih yang paling menyeluruh: tepat, etis, kolaboratif, dan berkelanjutan.'
+                ]
+              }
+            ]
+          },
+          {
+            id: 'pendalaman-tiu-2026', title: 'Pendalaman 10 Materi TIU 2026', tag: 'TIU Lengkap • Contoh & Strategi', icon: '🧮',
+            summary: 'Panduan lengkap 10 materi TIU CPNS 2026: inti materi, contoh penerapan, jebakan umum, dan ringkasan strategi pengerjaan cepat.',
+            sections: [
+              {
+                heading: 'A. Kemampuan Verbal & Penalaran (1–3)',
+                bullets: [
+                  '<strong>1. Silogisme:</strong> Tarik simpulan murni dari premis (<em>semua, sebagian, tidak satu pun, jika–maka</em>). <strong>Jebakan:</strong> "Semua A adalah B" ≠ "Semua B adalah A"; jangan ubah "sebagian" menjadi "semua".',
+                  '<strong>2. Penalaran Induktif (BARU):</strong> Cari pola/dugaan umum dari fakta khusus (mis. Senin–Rabu loket A selalu ramai setelah pkl 10.00 → dugaan: loket A cenderung ramai setelah pkl 10.00). Jangan simpulkan melebihi bukti!',
+                  '<strong>3. Analitis:</strong> Olah batasan urutan/jadwal (contoh: Ani bukan Senin, Budi setelah Ani, Citra bukan Rabu → urutan: Citra–Ani–Budi). Tulis slot, masukkan petunjuk pasti dulu, lalu eliminasi.'
+                ]
+              },
+              {
+                heading: 'B. Kemampuan Numerik (4–7)',
+                bullets: [
+                  '<strong>4. Perhitungan Sederhana:</strong> Kuasai persen umum (10%, 15%, 20%, 25%, 50%), pecahan, desimal, dan rata-rata. Contoh: Rp240.000 diskon 15% → potongan Rp36.000 → akhir Rp204.000.',
+                  '<strong>5. Deret Angka:</strong> Cek selisih antarangka dulu (+4, +4) → cek rasio (×2, ×2) → cek selisih tingkat kedua → cek pola selang-seling ganjil–genap.',
+                  '<strong>6. Perbandingan Kuantitatif:</strong> Sederhanakan A dan B lalu cek syarat variabel. <strong>Jebakan Klasik:</strong> Jika x > 0, bandingkan x² dan x → <em>tidak dapat ditentukan</em> (x=2 maka x²>x; x=0,5 maka x²<x; x=1 maka sama!).',
+                  '<strong>7. Soal Cerita:</strong> Ubah narasi jadi model persamaan sebelum menghitung (mis. Rina = 3x, Dita = x, total 4x = 24 → x = 6; Kecepatan = 120 km ÷ 3 jam = 40 km/jam).'
+                ]
+              },
+              {
+                heading: 'C. Kemampuan Figural (8–10) & Ringkasan Strategi',
+                bullets: [
+                  '<strong>8. Figural Serial:</strong> Cek 1 unsur per waktu: (1) rotasi, (2) pencerminan, (3) perpindahan posisi, (4) jumlah sisi/titik, (5) pola arsiran, (6) perubahan ukuran.',
+                  '<strong>9. Figural Analogi:</strong> Identifikasi aturan perubahan spesifik A → B, lalu terapkan aturan identik ke C (jangan pilih hanya karena bentuk terlihat mirip).',
+                  '<strong>10. Figural Penalaran Matriks (BARU):</strong> Cek pola mendatar (baris) dulu, lalu verifikasi menurun (kolom) pada matriks 2×2 atau 3×3 (mis. tiap baris +1 titik dan tiap kolom rotasi 90°).',
+                  '<strong>Strategi Latihan:</strong> Kerjakan soal termudah dulu; jika pola belum terlihat cepat, tandai dan lanjutkan agar waktu tidak habis di 1 soal.'
+                ]
+              }
+            ]
+          },
+          {
             id: 'bhinneka', title: 'Bhinneka Tunggal Ika', tag: 'TWK Inti', icon: '🦅',
             summary: 'Asal-usul semboyan, makna filosofis, prinsip-prinsip persatuan dalam keberagaman, dan penerapannya di soal penalaran TWK.',
             sections: [
@@ -3269,6 +3337,10 @@
           }
         ],
         flashcards: [
+          { id: 'fc-n1', topic: 'perubahan-2026', front: 'Apa 2 materi TIU BARU di CPNS 2026 dan 2 materi 2024 yang tidak lagi tercantum?', back: 'BARU 2026: Penalaran Induktif & Figural Penalaran Matriks.\nTidak lagi tercantum: Analogi Verbal & Figural Ketidaksamaan.' },
+          { id: 'fc-n2', topic: 'perubahan-2026', front: 'Apa perubahan penamaan 2 submateri TWK dari 2024 ke 2026?', back: '"Pilar Negara" → Empat Konsensus Kebangsaan.\n"Bahasa Negara" → Bahasa Indonesia.' },
+          { id: 'fc-n3', topic: 'pendalaman-tiu-2026', front: 'Jebakan Perbandingan Kuantitatif: Jika x > 0, bagaimana hubungan antara x² dan x?', back: 'TIDAK DAPAT DITENTUKAN!\nKarena untuk x = 2 → x² > x; untuk x = 0,5 → x² < x; untuk x = 1 → x² = x.' },
+          { id: 'fc-n4', topic: 'pendalaman-tiu-2026', front: 'Apa prinsip utama mengerjakan soal Penalaran Induktif (TIU 2026)?', back: 'Tarik dugaan/pola umum murni dari fakta/contoh khusus yang tersedia — JANGAN membuat kesimpulan lebih luas dari bukti data.' },
           { id: 'fc-5', topic: 'bhinneka', front: 'Dari kitab apakah semboyan Bhinneka Tunggal Ika berasal dan siapa pengarangnya?', back: 'Kitab Sutasoma (Kakawin Sutasoma) karya Mpu Tantular pada masa Kerajaan Majapahit.' },
           { id: 'fc-6', topic: 'bhinneka', front: 'Apa makna kalimat "Tan Hana Dharma Mangrwa"?', back: 'Tidak ada kebenaran / kewajiban yang mendua (kebenaran hakiki itu tunggal meski jalannya beragam).' },
           { id: 'fc-7', topic: 'bhinneka', front: 'Apa yang dimaksud prinsip "Common Denominator" dalam Bhinneka Tunggal Ika?', back: 'Mencari titik persamaan di tengah keberagaman untuk persatuan, bukan menyeragamkan perbedaan.' },
@@ -3285,6 +3357,10 @@
           { id: 'fc-18', topic: 'sinonim-antonim', front: 'Sinonim & Antonim kata: PROMINEN', back: 'Sinonim: Terkemuka / menonjol / terkenal.\nAntonim: Biasa / tidak dikenal.' }
         ],
         quizQuestions: [
+          { id: 'q-n1', topic: 'perubahan-2026', subtes: 'TIU', question: 'Berdasarkan Catatan Perubahan Materi SKD CPNS 2026 (KepmenPANRB 674/2026), dua materi TIU yang BARU muncul di daftar 2026 adalah...', options: ['Analogi Verbal dan Figural Ketidaksamaan', 'Penalaran Induktif dan Figural Penalaran Matriks', 'Sinonim–Antonim dan Geometri Ruang', 'Statistika Lanjut dan Figural Rotasi 3D'], answer: 1, explanation: 'Di SKD 2026, Penalaran Induktif dan Figural Penalaran Matriks masuk sebagai materi baru, sementara Analogi Verbal dan Figural Ketidaksamaan tidak lagi tercantum.' },
+          { id: 'q-n2', topic: 'perubahan-2026', subtes: 'TWK', question: 'Pada perubahan materi TWK 2026, istilah "Pilar Negara" (2024) diubah menjadi...', options: ['Wawasan Nusantara', 'Empat Konsensus Kebangsaan', 'Ideologi dan Konstitusi', 'Ketahanan Nasional'], answer: 1, explanation: 'Istilah Pilar Negara diubah menjadi Empat Konsensus Kebangsaan (Pancasila, UUD 1945, NKRI, Bhinneka Tunggal Ika), dan Bahasa Negara menjadi Bahasa Indonesia.' },
+          { id: 'q-n3', topic: 'pendalaman-tiu-2026', subtes: 'TIU', question: 'Diketahui x > 0. Jika A = x² dan B = x, maka hubungan antara A dan B adalah...', options: ['A > B', 'A < B', 'A = B', 'Hubungan A dan B tidak dapat ditentukan'], answer: 3, explanation: 'Uji beberapa nilai x > 0: jika x = 2 maka A (4) > B (2); jika x = 0,5 maka A (0,25) < B (0,5); jika x = 1 maka A = B. Jadi tidak dapat ditentukan.' },
+          { id: 'q-n4', topic: 'pendalaman-tiu-2026', subtes: 'TIU', question: 'Senin, Rabu, dan Jumat bus tiba pukul 07.00; Selasa dan Kamis tiba pukul 07.30. Berdasarkan penalaran induktif jika pola berulang, Rabu berikutnya bus diperkirakan tiba pukul...', options: ['06.45', '07.00', '07.15', '07.30'], answer: 1, explanation: 'Pola hari ganjil (Senin, Rabu, Jumat) konsisten pukul 07.00, sehingga Rabu berikutnya diperkirakan tiba pukul 07.00.' },
           { id: 'q-3', topic: 'bhinneka', subtes: 'TWK', question: 'Prinsip Bhinneka Tunggal Ika yang menekankan bahwa perbedaan harus diarahkan pada titik temu dan kesepakatan bersama, bukan saling menjauh, disebut sifat...', options: ['Formalistis', 'Divergen', 'Konvergen', 'Sektarian'], answer: 2, explanation: 'Konvergen berarti berbagai perbedaan yang ada dicari titik temunya untuk mencapai kesepakatan dan persatuan.' },
           { id: 'q-4', topic: 'bhinneka', subtes: 'TWK', question: 'Sikap menilai budaya atau suku lain dengan menggunakan standar budaya sendiri serta menganggap kelompok sendiri paling unggul disebut...', options: ['Multikulturalisme', 'Etnosentrisme', 'Pluralisme', 'Patriotisme'], answer: 1, explanation: 'Etnosentrisme adalah kecenderungan menganggap budaya/suku sendiri lebih unggul dibanding budaya lain.' },
           { id: 'q-5', topic: 'uud-1945', subtes: 'TWK', question: 'Perubahan signifikan pada sistematika UUD 1945 setelah 4 kali amandemen (1999–2002) adalah...', options: ['Pembukaan UUD 1945 diubah menjadi 5 alinea', 'Bagian Penjelasan dihapus dan muatan normatifnya dimasukkan ke dalam pasal-pasal', 'Jumlah bab berkurang dari 16 bab menjadi 12 bab', 'Aturan Peralihan dan Aturan Tambahan dihapus seluruhnya'], answer: 1, explanation: 'Setelah amandemen, UUD 1945 terdiri dari Pembukaan (tetap 4 alinea) dan Pasal-Pasal (21 Bab, 73 Pasal, 3 Pasal Aturan Peralihan, 2 Pasal Aturan Tambahan). Bagian Penjelasan ditiadakan.' },
