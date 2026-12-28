@@ -542,6 +542,122 @@
 
     /* Dashboard 2-Col */
     .dashboard-grid { display: grid; grid-template-columns: 1.45fr 1fr; gap: 18px; align-items: start; }
+    .dash-side-col { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+
+    /* Schedule Calendar Widget (Sidebar Dashboard) */
+    .sched-cal-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      margin-bottom: 14px; flex-wrap: wrap;
+    }
+    .sched-cal-title-wrap { display: flex; align-items: center; gap: 6px; }
+    .sched-cal-title-wrap h3 { font-size: 16px; font-weight: 800; margin: 0; color: var(--text); }
+    .sched-nav-btn {
+      width: 26px; height: 26px; border-radius: 8px; border: 1px solid transparent;
+      background: transparent; color: var(--text-muted); font-size: 16px; font-weight: 800;
+      display: grid; place-items: center; cursor: pointer; transition: all 0.14s; line-height: 1;
+    }
+    .sched-nav-btn:hover { background: var(--primary-soft); color: var(--primary); border-color: rgba(14, 165, 233, 0.25); }
+    .sched-month-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 12px; border-radius: 10px; border: 1px solid rgba(14, 165, 233, 0.2);
+      background: var(--primary-soft); color: var(--primary);
+      font-size: 12.5px; font-weight: 700; cursor: pointer; transition: all 0.14s;
+    }
+    .sched-month-pill:hover { background: #dbeafe; }
+    [data-theme="dark"] .sched-month-pill:hover { background: rgba(56, 189, 248, 0.24); }
+
+    .sched-strip {
+      display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px;
+    }
+    .sched-day {
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+      padding: 12px 6px 10px; border-radius: 14px; border: 1px solid var(--border);
+      background: var(--surface-2); cursor: pointer; transition: all 0.16s; min-height: 76px;
+    }
+    .sched-day:hover { border-color: rgba(14, 165, 233, 0.45); transform: translateY(-1px); }
+    .sched-day .sd-dow { font-size: 11.5px; font-weight: 600; color: var(--text-soft); }
+    .sched-day .sd-num { font-family: 'JetBrains Mono', monospace; font-size: 16px; font-weight: 800; color: var(--text); line-height: 1.1; }
+    .sched-dots { display: flex; align-items: center; justify-content: center; gap: 3px; min-height: 6px; margin-top: 2px; }
+    .sched-dot { width: 5px; height: 5px; border-radius: 50%; }
+    .sched-dot.streak { background: #f59e0b; }
+    .sched-dot.tryout { background: #10b981; }
+    .sched-dot.sscasn { background: #0ea5e9; }
+
+    .sched-day.active {
+      background: linear-gradient(160deg, #0ea5e9, #0284c7);
+      border-color: #0284c7;
+      box-shadow: 0 10px 20px -10px rgba(2, 132, 199, 0.65);
+    }
+    .sched-day.active .sd-dow { color: rgba(255, 255, 255, 0.88); }
+    .sched-day.active .sd-num { color: #ffffff; }
+    .sched-day.active .sched-dot { background: rgba(255, 255, 255, 0.9); }
+    .sched-day.is-today:not(.active) { border-color: var(--primary); background: var(--primary-soft); }
+
+    .sched-detail {
+      margin-top: 12px; padding: 9px 12px; border-radius: 11px;
+      background: var(--surface-2); border: 1px solid var(--border);
+      font-size: 12px; color: var(--text-muted); line-height: 1.45;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    }
+    .sched-legend {
+      display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+      margin-top: 9px; font-size: 11px; color: var(--text-soft); font-weight: 600;
+    }
+    .sched-legend span { display: inline-flex; align-items: center; gap: 5px; }
+
+    /* XP Leaderboard Card (Peringkat Antar User) */
+    .lb-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      margin-bottom: 12px; flex-wrap: wrap;
+    }
+    .lb-head h3 { font-size: 15.5px; font-weight: 800; margin: 0; display: flex; align-items: center; gap: 6px; }
+    .lb-head p { font-size: 12px; color: var(--text-soft); margin: 2px 0 0; }
+    .lb-list { display: flex; flex-direction: column; gap: 7px; max-height: 360px; overflow-y: auto; padding-right: 2px; }
+    .lb-row {
+      display: flex; align-items: center; gap: 10px; padding: 9px 11px;
+      border-radius: 12px; border: 1px solid var(--border); background: var(--surface-2);
+      transition: all 0.14s;
+    }
+    .lb-row.me {
+      border-color: rgba(14, 165, 233, 0.55);
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.12), rgba(56, 189, 248, 0.06));
+      box-shadow: 0 4px 14px -8px rgba(14, 165, 233, 0.45);
+    }
+    .lb-rank {
+      width: 28px; text-align: center; flex-shrink: 0;
+      font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 800; color: var(--text-soft);
+    }
+    .lb-rank.top { font-size: 17px; }
+    .lb-avatar {
+      width: 34px; height: 34px; border-radius: 50%; flex-shrink: 0;
+      display: grid; place-items: center; font-weight: 800; font-size: 13px; color: #fff;
+      background: linear-gradient(135deg, #38bdf8, #0284c7);
+    }
+    .lb-avatar.r1 { background: linear-gradient(135deg, #f59e0b, #d97706); }
+    .lb-avatar.r2 { background: linear-gradient(135deg, #94a3b8, #64748b); }
+    .lb-avatar.r3 { background: linear-gradient(135deg, #fb923c, #c2410c); }
+    .lb-info { flex: 1; min-width: 0; }
+    .lb-name {
+      font-size: 13px; font-weight: 700; color: var(--text);
+      display: flex; align-items: center; gap: 5px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .lb-me-badge {
+      font-size: 10px; font-weight: 800; padding: 1px 6px; border-radius: 999px;
+      background: var(--primary); color: #fff; flex-shrink: 0;
+    }
+    .lb-sub { font-size: 11px; color: var(--text-soft); margin-top: 1px; }
+    .lb-right { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; flex-shrink: 0; }
+    .lb-xp-pill {
+      font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 800;
+      color: #0284c7; background: var(--primary-soft); border: 1px solid rgba(14, 165, 233, 0.22);
+      padding: 3px 8px; border-radius: 999px; white-space: nowrap;
+    }
+    [data-theme="dark"] .lb-xp-pill { color: #7dd3fc; }
+    .lb-streak-mini { font-size: 10.5px; font-weight: 700; color: #d97706; }
+    .lb-me-footer {
+      margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border-strong);
+    }
 
     /* Phases Accordion */
     .phases-list { display: flex; flex-direction: column; gap: 10px; }
@@ -1790,45 +1906,84 @@
               <div class="phases-list" id="phasesContainer"></div>
             </div>
 
-            <div class="card">
-              <div class="card-head">
-                <div>
-                  <h3>Checklist Ritme Harian &amp; Streak</h3>
-                  <p id="todayDateLabel">Hari ini</p>
+            <div class="dash-side-col">
+              <!-- Schedule Calendar Widget -->
+              <div class="card" id="dashScheduleCard">
+                <div class="sched-cal-head">
+                  <div class="sched-cal-title-wrap">
+                    <h3>Jadwal Belajar</h3>
+                    <button type="button" class="sched-nav-btn" id="schedPrevBtn" aria-label="Minggu sebelumnya" title="Geser ke kiri">&lsaquo;</button>
+                    <button type="button" class="sched-nav-btn" id="schedNextBtn" aria-label="Minggu berikutnya" title="Geser ke kanan">&rsaquo;</button>
+                  </div>
+                  <button type="button" class="sched-month-pill" id="schedMonthPill" title="Kembali ke hari ini">
+                    <svg class="hi hi-sm"><use href="#hi-calendar"/></svg>
+                    <span id="schedMonthLabel">Des 2026</span>
+                  </button>
                 </div>
-                <button type="button" class="btn btn-ghost btn-xs" id="resetDailyBtn">Reset Hari Ini</button>
-              </div>
-
-              <!-- 7-Day Streak Tracker ala Lingora -->
-              <div class="week-streak-row" id="weekStreakRow"></div>
-
-              <!-- Pengingat Notifikasi HP -->
-              <div class="notif-box">
-                <div class="notif-head">
-                  <strong><svg class="hi hi-sm"><use href="#hi-bell"/></svg> Pengingat Streak di Notif HP</strong>
-                  <span class="muted-sm" id="notifStatusLabel">Nonaktif</span>
-                </div>
-                <div class="notif-controls">
-                  <input type="time" id="notifTimeInput" value="19:30" aria-label="Jam Pengingat Harian" />
-                  <button type="button" class="btn btn-primary btn-xs" id="enableNotifBtn">Aktifkan Notif</button>
-                  <button type="button" class="btn btn-ghost btn-xs" id="testNotifBtn">Tes Notif</button>
-                  <button type="button" class="btn btn-ghost btn-xs" id="downloadIcsBtn" title="Pasang pengingat harian otomatis di Kalender iPhone/Android">📅 Alarm Kalender HP</button>
+                <div class="sched-strip" id="schedStrip"></div>
+                <div class="sched-detail" id="schedDetail">Pilih tanggal untuk melihat catatan aktivitas belajar &amp; jadwal SSCASN.</div>
+                <div class="sched-legend">
+                  <span><i class="sched-dot streak"></i> Streak</span>
+                  <span><i class="sched-dot tryout"></i> Tryout</span>
+                  <span><i class="sched-dot sscasn"></i> Jadwal SSCASN</span>
                 </div>
               </div>
 
-              <div class="daily-list" id="dailyChecklistContainer"></div>
-              <form class="inline-add-form" id="addDailyForm">
-                <input type="text" id="newDailyInput" placeholder="Tambah rutinitas belajar baru..." required />
-                <button type="submit" class="btn btn-primary btn-sm">+ Tambah</button>
-              </form>
+              <!-- XP Leaderboard Widget (Peringkat Antar User) -->
+              <div class="card" id="dashLeaderboardCard">
+                <div class="lb-head">
+                  <div>
+                    <h3>🏆 Peringkat Pejuang NIP</h3>
+                    <p id="lbSubMeta">Peringkat pengguna berdasarkan total XP</p>
+                  </div>
+                  <button type="button" class="btn btn-ghost btn-xs" id="refreshLbBtn" title="Muat ulang peringkat">↻ Segarkan</button>
+                </div>
+                <div class="lb-list" id="dashLeaderboardList">
+                  <div class="muted-sm" style="text-align:center;padding:18px;">Memuat peringkat XP...</div>
+                </div>
+                <div class="lb-me-footer" id="dashLeaderboardMe" hidden></div>
+              </div>
 
-              <div class="quick-launch-box">
-                <div class="quick-launch-title">Akses Cepat Sesi Belajar</div>
-                <div class="quick-launch-grid">
-                  <button type="button" class="quick-btn" data-goto="timer"><svg class="hi hi-sm"><use href="#hi-stopwatch"/></svg> Tryout CAT</button>
-                  <button type="button" class="quick-btn" data-goto="resources"><svg class="hi hi-sm"><use href="#hi-graduation"/></svg> Rak Materi &amp; Kuis</button>
-                  <button type="button" class="quick-btn" data-goto="evaluator"><svg class="hi hi-sm"><use href="#hi-chart-bar"/></svg> Capaian &amp; Error Log</button>
-                  <button type="button" class="quick-btn" data-goto="evaluator"><svg class="hi hi-sm"><use href="#hi-chart-bar"/></svg> Catat Error Log</button>
+              <div class="card">
+                <div class="card-head">
+                  <div>
+                    <h3>Checklist Ritme Harian &amp; Streak</h3>
+                    <p id="todayDateLabel">Hari ini</p>
+                  </div>
+                  <button type="button" class="btn btn-ghost btn-xs" id="resetDailyBtn">Reset Hari Ini</button>
+                </div>
+
+                <!-- 7-Day Streak Tracker ala Lingora -->
+                <div class="week-streak-row" id="weekStreakRow"></div>
+
+                <!-- Pengingat Notifikasi HP -->
+                <div class="notif-box">
+                  <div class="notif-head">
+                    <strong><svg class="hi hi-sm"><use href="#hi-bell"/></svg> Pengingat Streak di Notif HP</strong>
+                    <span class="muted-sm" id="notifStatusLabel">Nonaktif</span>
+                  </div>
+                  <div class="notif-controls">
+                    <input type="time" id="notifTimeInput" value="19:30" aria-label="Jam Pengingat Harian" />
+                    <button type="button" class="btn btn-primary btn-xs" id="enableNotifBtn">Aktifkan Notif</button>
+                    <button type="button" class="btn btn-ghost btn-xs" id="testNotifBtn">Tes Notif</button>
+                    <button type="button" class="btn btn-ghost btn-xs" id="downloadIcsBtn" title="Pasang pengingat harian otomatis di Kalender iPhone/Android">📅 Alarm Kalender HP</button>
+                  </div>
+                </div>
+
+                <div class="daily-list" id="dailyChecklistContainer"></div>
+                <form class="inline-add-form" id="addDailyForm">
+                  <input type="text" id="newDailyInput" placeholder="Tambah rutinitas belajar baru..." required />
+                  <button type="submit" class="btn btn-primary btn-sm">+ Tambah</button>
+                </form>
+
+                <div class="quick-launch-box">
+                  <div class="quick-launch-title">Akses Cepat Sesi Belajar</div>
+                  <div class="quick-launch-grid">
+                    <button type="button" class="quick-btn" data-goto="timer"><svg class="hi hi-sm"><use href="#hi-stopwatch"/></svg> Tryout CAT</button>
+                    <button type="button" class="quick-btn" data-goto="resources"><svg class="hi hi-sm"><use href="#hi-graduation"/></svg> Rak Materi &amp; Kuis</button>
+                    <button type="button" class="quick-btn" data-goto="evaluator"><svg class="hi hi-sm"><use href="#hi-chart-bar"/></svg> Capaian &amp; Error Log</button>
+                    <button type="button" class="quick-btn" data-goto="evaluator"><svg class="hi hi-sm"><use href="#hi-chart-bar"/></svg> Catat Error Log</button>
+                  </div>
                 </div>
               </div>
             </div>
@@ -4217,8 +4372,11 @@
         const shell = document.getElementById('appShell');
         if (gate) gate.hidden = !!unlocked;
         if (shell) shell.hidden = !unlocked;
-        if (unlocked && !state.streakGoalType) {
-          setTimeout(openStreakGoalModal, 250);
+        if (unlocked) {
+          loadLeaderboard();
+          if (!state.streakGoalType) {
+            setTimeout(openStreakGoalModal, 250);
+          }
         }
       }
 
@@ -4397,9 +4555,165 @@
         });
         document.getElementById('pageTitle').textContent = TAB_META[tabId].title;
         document.getElementById('pageSubtitle').textContent = TAB_META[tabId].sub;
+        if (tabId === 'dashboard') loadLeaderboard();
         if (tabId === 'resources') loadTopicQuizBank();
         if (tabId === 'admin') loadAdminStats();
         window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      // ===================== SCHEDULE CALENDAR & LEADERBOARD =====================
+      let schedCenterOffset = 0;
+      let schedSelectedIso = todayStr();
+      let lbCache = null;
+
+      function isoDateFromObj(d) {
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      }
+
+      function getLocalUserXp() {
+        const doneTasks = Object.values(state.phaseTasks || {}).filter(Boolean).length;
+        const kisiDone = DATA.syllabus.filter(s => state.masteredSyllabus[s.id]).length;
+        const fcDone = Object.values(state.masteredFlashcards || {}).filter(Boolean).length;
+        const totalTo = (state.scoreHistory || []).length;
+        return (doneTasks * 20) + (kisiDone * 25) + (fcDone * 10) + (totalTo * 50) + ((state.streak || 0) * 15);
+      }
+
+      function renderScheduleCalendar() {
+        const strip = document.getElementById('schedStrip');
+        const monthLbl = document.getElementById('schedMonthLabel');
+        const detailEl = document.getElementById('schedDetail');
+        if (!strip) return;
+
+        const now = new Date();
+        const todayIso = isoDateFromObj(now);
+        const centerDate = new Date(now.getFullYear(), now.getMonth(), now.getDate() + schedCenterOffset);
+        const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+        const dowNames = ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'];
+        if (monthLbl) monthLbl.textContent = `${monthNames[centerDate.getMonth()]} ${centerDate.getFullYear()}`;
+
+        const streakSet = new Set(state.streakHistory || []);
+        if (state.lastStreakDate) streakSet.add(state.lastStreakDate);
+        const tryoutDateSet = new Set((state.scoreHistory || []).map(h => {
+          if (h.isoDate) return h.isoDate;
+          if (h.date && /^\d{4}-\d{2}-\d{2}/.test(h.date)) return h.date.slice(0, 10);
+          return '';
+        }).filter(Boolean));
+
+        const days = [];
+        for (let i = -2; i <= 2; i++) {
+          const d = new Date(centerDate.getFullYear(), centerDate.getMonth(), centerDate.getDate() + i);
+          const iso = isoDateFromObj(d);
+          const hasStreak = streakSet.has(iso);
+          const hasTryout = tryoutDateSet.has(iso);
+          const sscasnEvents = DATA.sscasnTimeline.filter(ev => iso >= ev.start && iso <= ev.end);
+          const isSelected = iso === schedSelectedIso;
+          const isToday = iso === todayIso;
+          const dots = [];
+          if (hasStreak) dots.push('<span class="sched-dot streak" title="Streak aktif"></span>');
+          if (hasTryout) dots.push('<span class="sched-dot tryout" title="Selesai Tryout"></span>');
+          if (sscasnEvents.length) dots.push('<span class="sched-dot sscasn" title="Jadwal SSCASN"></span>');
+          days.push(`
+            <button type="button" class="sched-day ${isSelected ? 'active' : ''} ${isToday ? 'is-today' : ''}" data-sched-iso="${iso}">
+              <span class="sd-dow">${dowNames[d.getDay()]}</span>
+              <span class="sd-num">${d.getDate()}</span>
+              <span class="sched-dots">${dots.join('')}</span>
+            </button>
+          `);
+        }
+        strip.innerHTML = days.join('');
+
+        if (detailEl) {
+          const [yy, mm, dd] = schedSelectedIso.split('-').map(Number);
+          const selD = new Date(yy, mm - 1, dd);
+          const niceDate = `${dowNames[selD.getDay()]}, ${dd} ${monthNames[mm - 1]} ${yy}`;
+          const notes = [];
+          if (streakSet.has(schedSelectedIso)) notes.push('🔥 Streak belajar tercatat');
+          if (tryoutDateSet.has(schedSelectedIso)) notes.push('📝 Tryout dikerjakan');
+          const evs = DATA.sscasnTimeline.filter(ev => schedSelectedIso >= ev.start && schedSelectedIso <= ev.end);
+          if (evs.length) notes.push(`📅 ${evs.map(e => e.title).join(' & ')}`);
+          if (!notes.length) notes.push(schedSelectedIso === todayIso ? 'Yuk selesaikan Quest Harian hari ini!' : 'Belum ada catatan aktivitas');
+          detailEl.innerHTML = `<strong>${niceDate}</strong><span>${notes.join(' • ')}</span>`;
+        }
+      }
+
+      function renderLeaderboard(data) {
+        const listEl = document.getElementById('dashLeaderboardList');
+        const meEl = document.getElementById('dashLeaderboardMe');
+        const subEl = document.getElementById('lbSubMeta');
+        if (!listEl) return;
+
+        const rows = (data && Array.isArray(data.leaderboard)) ? data.leaderboard : [];
+        if (subEl) {
+          subEl.textContent = data && data.totalUsers
+            ? `${data.totalUsers} pejuang terdaftar • Diurutkan dari XP tertinggi`
+            : 'Peringkat pengguna berdasarkan total XP';
+        }
+
+        const renderRow = (u) => {
+          const medal = u.rank === 1 ? '🥇' : u.rank === 2 ? '🥈' : u.rank === 3 ? '🥉' : `#${u.rank}`;
+          const avCls = u.rank <= 3 ? `r${u.rank}` : '';
+          const initials = String(u.displayName || u.username || 'P').trim().slice(0, 2).toUpperCase();
+          return `
+            <div class="lb-row ${u.isMe ? 'me' : ''}">
+              <div class="lb-rank ${u.rank <= 3 ? 'top' : ''}">${medal}</div>
+              <div class="lb-avatar ${avCls}">${escapeHtml(initials)}</div>
+              <div class="lb-info">
+                <div class="lb-name">${escapeHtml(u.displayName || u.username)}${u.isMe ? '<span class="lb-me-badge">Kamu</span>' : ''}</div>
+                <div class="lb-sub">Lv.${u.level || 1} ${escapeHtml(u.levelName || 'Pejuang Pemula')} • ${u.tryoutCount || 0} TO</div>
+              </div>
+              <div class="lb-right">
+                <span class="lb-xp-pill">💎 ${u.xp || 0} XP</span>
+                <span class="lb-streak-mini">🔥 ${u.streak || 0} hr</span>
+              </div>
+            </div>
+          `;
+        };
+
+        if (!rows.length) {
+          const localXp = getLocalUserXp();
+          const localName = currentUser ? (currentUser.displayName || currentUser.username) : 'Pejuang Lokal';
+          let lv = 1, lvName = 'Pejuang Pemula';
+          if (localXp >= 800) { lv = 4; lvName = 'Kandidat NIP'; }
+          else if (localXp >= 450) { lv = 3; lvName = 'Siap Tempur SKD'; }
+          else if (localXp >= 150) { lv = 2; lvName = 'Pembelajar Konsisten'; }
+          listEl.innerHTML = renderRow({
+            rank: 1, displayName: localName, xp: localXp, level: lv, levelName: lvName,
+            streak: state.streak || 0, tryoutCount: (state.scoreHistory || []).length, isMe: true
+          });
+          if (meEl) meEl.hidden = true;
+          return;
+        }
+
+        listEl.innerHTML = rows.map(renderRow).join('');
+        if (meEl) {
+          const inTop = rows.some(r => r.isMe);
+          if (!inTop && data && data.me) {
+            meEl.hidden = false;
+            meEl.innerHTML = renderRow(data.me);
+          } else {
+            meEl.hidden = true;
+            meEl.innerHTML = '';
+          }
+        }
+      }
+
+      async function loadLeaderboard() {
+        const listEl = document.getElementById('dashLeaderboardList');
+        if (!IS_CLOUD || !currentUser) {
+          renderLeaderboard(null);
+          return;
+        }
+        try {
+          const data = await apiFetch('/api/leaderboard', { method: 'GET' });
+          lbCache = data;
+          renderLeaderboard(data);
+        } catch (err) {
+          if (lbCache) {
+            renderLeaderboard(lbCache);
+          } else if (listEl) {
+            renderLeaderboard(null);
+          }
+        }
       }
 
       // ===================== DASHBOARD =====================
@@ -4436,13 +4750,14 @@
         const ringHint = document.getElementById('heroRingHint');
         if (ringHint) ringHint.textContent = dailyPct >= 100 ? 'Hebat! Target hari ini tuntas!' : `Sisa ${Math.max(0, totalDaily - doneDaily)} rutinitas lagi hari ini`;
         renderSscasnTimeline();
+        renderScheduleCalendar();
         renderAchievements();
 
         const greetEl = document.getElementById('heroGreeting');
         if (greetEl) {
           greetEl.textContent = currentUser ? `Hai ${currentUser.displayName || currentUser.username}, Belajar CPNS` : 'Belajar CPNS';
         }
-        const xpVal = (doneTasks * 20) + (DATA.syllabus.filter(s => state.masteredSyllabus[s.id]).length * 25) + (state.scoreHistory.length * 50) + ((state.streak || 0) * 15);
+        const xpVal = getLocalUserXp();
         const topSt = document.getElementById('topbarStreakVal');
         const topXp = document.getElementById('topbarXpVal');
         if (topSt) topSt.textContent = state.streak || 0;
@@ -6386,6 +6701,37 @@
         });
 
         // Admin table & log actions
+        document.getElementById('schedPrevBtn')?.addEventListener('click', () => {
+          schedCenterOffset -= 5;
+          const now = new Date();
+          schedSelectedIso = isoDateFromObj(new Date(now.getFullYear(), now.getMonth(), now.getDate() + schedCenterOffset));
+          renderScheduleCalendar();
+        });
+        document.getElementById('schedNextBtn')?.addEventListener('click', () => {
+          schedCenterOffset += 5;
+          const now = new Date();
+          schedSelectedIso = isoDateFromObj(new Date(now.getFullYear(), now.getMonth(), now.getDate() + schedCenterOffset));
+          renderScheduleCalendar();
+        });
+        document.getElementById('schedMonthPill')?.addEventListener('click', () => {
+          schedCenterOffset = 0;
+          schedSelectedIso = todayStr();
+          renderScheduleCalendar();
+        });
+        document.getElementById('schedStrip')?.addEventListener('click', e => {
+          const btn = e.target.closest('[data-sched-iso]');
+          if (!btn) return;
+          schedSelectedIso = btn.dataset.schedIso;
+          renderScheduleCalendar();
+        });
+        document.getElementById('refreshLbBtn')?.addEventListener('click', async () => {
+          const b = document.getElementById('refreshLbBtn');
+          if (b) b.disabled = true;
+          await loadLeaderboard();
+          if (b) b.disabled = false;
+          showToast('Peringkat XP diperbarui!');
+        });
+
         document.getElementById('adminRefreshBtn').addEventListener('click', loadAdminStats);
         document.getElementById('adminUserSearch').addEventListener('input', renderAdminPanel);
         document.getElementById('adminLogFilter').addEventListener('change', renderAdminPanel);
