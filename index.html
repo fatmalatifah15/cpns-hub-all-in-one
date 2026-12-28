@@ -86,6 +86,14 @@
     a { color: inherit; text-decoration: none; }
     .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
 
+    /* HakiUI Icon System */
+    .hi {
+      width: 17px; height: 17px; flex-shrink: 0; display: inline-block;
+      vertical-align: -0.18em; fill: none;
+    }
+    .hi-sm { width: 15px; height: 15px; }
+    .hi-lg { width: 20px; height: 20px; }
+
     /* Shell */
     .app-shell { display: flex; min-height: 100vh; }
 
@@ -978,6 +986,30 @@
   </style>
 </head>
 <body>
+  <!-- HakiUI Icons Sprite (https://hakiui.akhsanhakiki.com/icons) -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+    <symbol id="hi-home" viewBox="0 0 24 24" fill="none"><path d="M15 4.5L14 3.73Q12 2.18 10 3.73L4.84 7.73C3.44 8.81 3 9.67 3 11.5V16.5Q3 21 7.5 21H9V16.5A3 3 0 0 1 15 16.5V21H16.5Q21 21 21 16.5V11.5C21 9.67 20.56 8.81 19.16 7.73L18.5 7.22" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="hi-grid" viewBox="0 0 24 24" fill="none"><path d="M5.5 3.5h2q2 0 2 2v2q0 2 -2 2h-2q-2 0 -2 -2v-2q0 -2 2 -2Z" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M16.5 3.5h2q2 0 2 2v2q0 2 -2 2h-2q-2 0 -2 -2v-2q0 -2 2 -2Z" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 14.5h2q2 0 2 2v2q0 2 -2 2h-2q-2 0 -2 -2v-2q0 -2 2 -2Z" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M16.5 14.5h2q2 0 2 2v2q0 2 -2 2h-2q-2 0 -2 -2v-2q0 -2 2 -2Z" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="hi-book" viewBox="0 0 24 24" fill="none"><path d="M20 6.5V13Q20 15 18 15H7A3 3 0 0 0 7 21H17Q18.5 21 18.5 19.5V15" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 18V7.5Q4 3 8.5 3H17" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 3V9L11 7.5L13 9V3" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="hi-book-open" viewBox="0 0 24 24" fill="none"><path d="M12 7Q9 4.5 5 4.5H4.5Q3 4.5 3 6V16.5Q3 18 4.5 18H5Q9 18 12 20.5Q15 18 19 18H19.5Q21 18 21 16.5V6Q21 4.5 19.5 4.5H19Q15 4.5 12 7V20.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.75 8.75Q7.25 9 8.5 9.75M5.75 12.75Q7.25 13 8.5 13.75" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="hi-graduation" viewBox="0 0 24 24" fill="none"><path d="M3 9L10.66 5.17Q12 4.5 13.34 5.17L21 9L13.34 12.83Q12 13.5 10.66 12.83ZM5.5 10.25V15C5.5 17.46 8.04 19.5 11.25 19.5S17 17.46 17 15V11M21 9V16.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="hi-stopwatch" viewBox="0 0 24 24" fill="none"><path d="M12 3.25V6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.75 3H14.25" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 7.5L19.25 6.25" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.39 14.77A7.5 7.5 0 0 0 19.5 13.5A7.5 7.5 0 0 0 4.5 13.5A7.5 7.5 0 0 0 17.37 18.74" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 13.5L14.5 10.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="hi-chart-bar" viewBox="0 0 24 24" fill="none"><path d="M4.1 12H5.4Q6.5 12 6.5 13.1V19.9Q6.5 21 5.4 21H4.1Q3 21 3 19.9V13.1Q3 12 4.1 12Z" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M13.75 10.5V19.9Q13.75 21 12.65 21H11.35Q10.25 21 10.25 19.9V4.1Q10.25 3 11.35 3H12.65Q13.75 3 13.75 4.1V6.1" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M18.6 8H19.9Q21 8 21 9.1V19.9Q21 21 19.9 21H18.6Q17.5 21 17.5 19.9V9.1Q17.5 8 18.6 8Z" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="hi-shield" viewBox="0 0 24 24" fill="none"><path d="M20 7C20 14.07 17.44 18.04 13 20.71Q12 21.31 11 20.71C6.46 17.98 4 14.13 4 7Q4 5.25 5.69 4.93Q8.49 4.4 10.68 3.28Q12 2.6 13.32 3.28Q14.99 4.13 16.5 4.49" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.5 12L11 14.5L15.5 9.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="hi-user" viewBox="0 0 24 24" fill="none"><path d="M8 7a4 4 0 1 0 8 0a4 4 0 1 0 -8 0Z" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.57 17.5Q20 18.21 20 19C20 20.64 16.26 21 12 21S4 20.64 4 19C4 16.66 7.09 14.5 12 14.5Q14.05 14.5 15.75 15" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="hi-search" viewBox="0 0 24 24" fill="none"><path d="M17.59 7.56A7.68 7.68 0 1 1 14.77 4.12" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.93 15.93L21 21" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="hi-sun" viewBox="0 0 24 24" fill="none"><path d="M7.5 12a4.5 4.5 0 1 0 9 0a4.5 4.5 0 1 0 -9 0Z" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 3V4M12 20V21M3 12H4M20 12H21M5.5 5.5L6.34 6.34M17.66 17.66L18.5 18.5M5.5 18.5L6.34 17.66M17.66 6.34L18.5 5.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="hi-moon" viewBox="0 0 24 24" fill="none"><path d="M17.43 19.18A9 9 0 1 1 10.86 3.07Q11.59 2.98 11.25 3.82A8.1 8.1 0 0 0 20.04 14.82Q20.74 14.73 20.42 15.53" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="hi-download" viewBox="0 0 24 24" fill="none"><path d="M3 15V16.5Q3 21 7.5 21H16.5Q21 21 21 16.5V15" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 3V15.38" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 11L13.25 14.75Q12 16 10.75 14.75L7 11" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="hi-edit" viewBox="0 0 24 24" fill="none"><path d="M12.38 17.1L10.66 18.82Q9.85 19.63 8.81 19.86L4.58 20.78Q2.76 21.18 3.16 19.36L4.08 15.13Q4.31 14.09 5.12 13.28L14.43 3.97Q16.45 1.95 18.47 3.97L20.03 5.53Q22.05 7.55 20.03 9.57L15.56 14.04" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 6.4L17.6 12M5.12 13.28L10.66 18.82" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="hi-trash" viewBox="0 0 24 24" fill="none"><path d="M18.64 11L18.14 17.29Q17.85 21 14 21H10Q6.15 21 5.86 17.29L5 6.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M3.5 6.5H20.5M9 6.5V5.5Q9 3 11.5 3H12.5Q15 3 15 5.5V6.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 12V17M14 12V17" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="hi-check" viewBox="0 0 24 24" fill="none"><path d="M3.5 12.5L8.4 17.4Q9.5 18.5 10.54 17.34L20.5 6.25" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="hi-refresh" viewBox="0 0 24 24" fill="none"><path d="M3.51 9.5A9 9 0 0 1 20.13 8.64" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M20.5 4L20.5 7.73Q20.5 9.5 18.73 9.5L15 9.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M20.49 14.5A9 9 0 0 1 3.87 15.36" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M3.5 20L3.5 16.27Q3.5 14.5 5.27 14.5L9 14.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="hi-folder" viewBox="0 0 24 24" fill="none"><path d="M21 9.5V15.5Q21 20 16.5 20H7.5Q3 20 3 15.5V8.5Q3 4 7.5 4H8.5C12 4 11.04 7 15.5 7H17" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 12L16 10.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="hi-ext" viewBox="0 0 24 24" fill="none"><path d="M10 6H7Q3 6 3 10V17Q3 21 7 21H14Q18 21 18 17V14" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 14L20.56 3.44" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M14.49 3L19.23 3Q21 3 21 4.77L21 9.51" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="hi-bell" viewBox="0 0 24 24" fill="none"><path d="M18.38 8.97C18.9 10.04 19.35 10.55 20.16 11.12C21.78 12.26 21.14 13.84 19.65 14.43C15.08 16.22 10.1 17.15 5.16 17.07C3.07 17.04 2.55 15.93 4.33 14.05C6.57 11.68 4.19 4.8 10.71 3.6C13.07 3.17 14.67 3.85 15.82 5.26" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M11.14 20.24A3.4 3.4 0 0 0 16.77 19.18" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="hi-key" viewBox="0 0 24 24" fill="none"><path d="M20.92 9.46A5.5 5.5 0 1 0 10.15 9.78L3.88 16.05Q3 16.93 3 18V19.5Q3 21 4.5 21H7V18H9.5Q10.33 18 10.91 17.42L14.42 13.89A5.5 5.5 0 0 0 18.25 13.26" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.6 7.25a0.65 0.65 0 1 0 1.3 0a0.65 0.65 0 1 0 -1.3 0Z" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </svg>
   <div class="app-shell">
     <!-- Sidebar Desktop -->
     <aside class="sidebar" aria-label="Navigasi Utama">
@@ -991,28 +1023,28 @@
 
       <nav class="nav-list" id="desktopNav">
         <button type="button" class="nav-item active" data-tab="dashboard">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+          <svg class="hi hi-lg"><use href="#hi-home"/></svg>
           <span>Dashboard &amp; 5 Fase</span>
         </button>
         <button type="button" class="nav-item" data-tab="resources">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          <svg class="hi hi-lg"><use href="#hi-book"/></svg>
           <span>Rak Materi &amp; Soal</span>
         </button>
         <button type="button" class="nav-item" data-tab="study">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 2a7 7 0 0 1 7 7c0 2.6-1.4 4.8-3.5 6l-.5 2H9l-.5-2C6.4 13.8 5 11.6 5 9a7 7 0 0 1 7-7z"/><path d="M9 21h6"/></svg>
+          <svg class="hi hi-lg"><use href="#hi-graduation"/></svg>
           <span>Ringkasan &amp; Kuis</span>
         </button>
         <button type="button" class="nav-item" data-tab="timer">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5"/><path d="M9 2h6"/></svg>
+          <svg class="hi hi-lg"><use href="#hi-stopwatch"/></svg>
           <span>Timer CAT 100 Mnt</span>
           <span class="nav-pill" id="sidebarTimerBadge" hidden>LIVE</span>
         </button>
         <button type="button" class="nav-item" data-tab="evaluator">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
+          <svg class="hi hi-lg"><use href="#hi-chart-bar"/></svg>
           <span>Skor &amp; Error Log</span>
         </button>
         <button type="button" class="nav-item" data-tab="admin" id="sidebarAdminNav" hidden>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <svg class="hi hi-lg"><use href="#hi-shield"/></svg>
           <span>Admin &amp; Audit</span>
         </button>
       </nav>
@@ -1027,8 +1059,8 @@
           </div>
         </div>
         <div class="sidebar-actions">
-          <button type="button" class="btn btn-ghost btn-sm" id="themeToggleBtn">🌙 Gelap</button>
-          <button type="button" class="btn btn-ghost btn-sm" id="backupModalBtn">💾 Backup</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="themeToggleBtn"><svg class="hi hi-sm"><use href="#hi-moon"/></svg><span>Gelap</span></button>
+          <button type="button" class="btn btn-ghost btn-sm" id="backupModalBtn"><svg class="hi hi-sm"><use href="#hi-download"/></svg><span>Backup</span></button>
         </div>
       </div>
     </aside>
@@ -1050,13 +1082,14 @@
             <span class="pulse-dot"></span>
             <span id="topbarTimerText">100:00</span>
           </button>
-          <button type="button" class="admin-pill-btn" id="topbarAdminBtn" hidden>🛡️ Admin</button>
+          <button type="button" class="admin-pill-btn" id="topbarAdminBtn" hidden><svg class="hi hi-sm"><use href="#hi-shield"/></svg><span>Admin</span></button>
           <button type="button" class="account-pill" id="accountBtn" title="Masuk / Akun & Sinkronisasi Cloud">
             <span class="sync-dot offline" id="syncDot"></span>
+            <svg class="hi hi-sm"><use href="#hi-user"/></svg>
             <span id="accountBtnLabel">Masuk</span>
           </button>
-          <button type="button" class="icon-btn mobile-only" id="mobileThemeBtn" aria-label="Ganti Tema">🌙</button>
-          <button type="button" class="icon-btn mobile-only" id="mobileBackupBtn" aria-label="Backup Data">💾</button>
+          <button type="button" class="icon-btn mobile-only" id="mobileThemeBtn" aria-label="Ganti Tema"><svg class="hi"><use href="#hi-moon"/></svg></button>
+          <button type="button" class="icon-btn mobile-only" id="mobileBackupBtn" aria-label="Backup Data"><svg class="hi"><use href="#hi-download"/></svg></button>
         </div>
       </header>
 
@@ -1070,8 +1103,8 @@
               <p>Kelola 5 fase belajar, buka seluruh bank soal Google Drive dalam satu klik, latih ritme CAT 100 menit, dan pantau Passing Grade secara otomatis.</p>
             </div>
             <div class="hero-actions">
-              <button type="button" class="btn-hero-white" data-goto="timer">⏱️ Mulai Timer 100 Mnt</button>
-              <button type="button" class="btn-hero-glass" data-goto="resources">📚 Buka Rak Bank Soal</button>
+              <button type="button" class="btn-hero-white" data-goto="timer"><svg class="hi"><use href="#hi-stopwatch"/></svg><span>Mulai Timer 100 Mnt</span></button>
+              <button type="button" class="btn-hero-glass" data-goto="resources"><svg class="hi"><use href="#hi-book"/></svg><span>Buka Rak Bank Soal</span></button>
             </div>
           </div>
 
@@ -1189,10 +1222,10 @@
               <div class="quick-launch-box">
                 <div class="quick-launch-title">Akses Cepat Sesi Belajar</div>
                 <div class="quick-launch-grid">
-                  <button type="button" class="quick-btn" data-goto="timer">⏱️ Timer CAT 100 Mnt</button>
-                  <button type="button" class="quick-btn" data-goto="study">🃏 Flashcard &amp; Kuis</button>
-                  <button type="button" class="quick-btn" data-goto="resources">📁 Folder Bank Soal</button>
-                  <button type="button" class="quick-btn" data-goto="evaluator">📝 Catat Error Log</button>
+                  <button type="button" class="quick-btn" data-goto="timer"><svg class="hi hi-sm"><use href="#hi-stopwatch"/></svg> Timer CAT 100 Mnt</button>
+                  <button type="button" class="quick-btn" data-goto="study"><svg class="hi hi-sm"><use href="#hi-graduation"/></svg> Flashcard &amp; Kuis</button>
+                  <button type="button" class="quick-btn" data-goto="resources"><svg class="hi hi-sm"><use href="#hi-folder"/></svg> Folder Bank Soal</button>
+                  <button type="button" class="quick-btn" data-goto="evaluator"><svg class="hi hi-sm"><use href="#hi-chart-bar"/></svg> Catat Error Log</button>
                 </div>
               </div>
             </div>
@@ -1216,9 +1249,7 @@
           <div class="card toolbar-card">
             <div class="toolbar-row">
               <div class="search-wrap">
-                <span class="search-icon">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-                </span>
+                <span class="search-icon"><svg class="hi hi-sm"><use href="#hi-search"/></svg></span>
                 <input type="search" id="resourceSearch" placeholder="Cari pembahasan (cth. Silogisme, Integritas, Deret, Pelayanan) atau folder Drive..." />
               </div>
               <button type="button" class="btn btn-primary btn-sm" id="addResourceBtn">+ Tambah Link Drive</button>
@@ -1308,7 +1339,7 @@
                 <span class="segment-pill" id="timerActiveSegment">SIAP MULAI • TWK (25 mnt)</span>
                 <label class="sound-toggle">
                   <input type="checkbox" id="timerSoundToggle" checked />
-                  <span>🔔 Bunyi Pengingat</span>
+                  <svg class="hi hi-sm"><use href="#hi-bell"/></svg><span>Bunyi Pengingat</span>
                 </label>
               </div>
 
@@ -1485,8 +1516,8 @@
               <p>Pantau total user, aktivitas belajar, skor tryout, dan log audit real-time dari database Cloudflare D1.</p>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <button type="button" class="btn-hero-white" id="adminRefreshBtn">🔄 Refresh Data</button>
-              <button type="button" class="btn-hero-glass" id="adminExportCsvBtn">⬇️ Ekspor CSV User</button>
+              <button type="button" class="btn-hero-white" id="adminRefreshBtn"><svg class="hi hi-sm"><use href="#hi-refresh"/></svg><span>Refresh Data</span></button>
+              <button type="button" class="btn-hero-glass" id="adminExportCsvBtn"><svg class="hi hi-sm"><use href="#hi-download"/></svg><span>Ekspor CSV User</span></button>
             </div>
           </div>
 
@@ -1515,7 +1546,7 @@
                 <p>Kelola akun, lihat progres 5 fase, kisi-kisi, streak, dan skor tryout tiap pengguna</p>
               </div>
               <div class="search-wrap" style="max-width:260px;min-width:180px;">
-                <span class="search-icon">🔍</span>
+                <span class="search-icon"><svg class="hi hi-sm"><use href="#hi-search"/></svg></span>
                 <input type="search" id="adminUserSearch" placeholder="Cari username / nama..." />
               </div>
             </div>
@@ -1577,26 +1608,26 @@
       </main>
     </div>
 
-    <!-- Bottom Nav Mobile -->
+    <!-- Bottom Nav Mobile (HakiUI Icons) -->
     <nav class="bottom-nav" id="mobileNav" aria-label="Navigasi Mobile">
       <button type="button" class="bnav-item active" data-tab="dashboard">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+        <svg class="hi hi-lg"><use href="#hi-home"/></svg>
         <small>Home</small>
       </button>
       <button type="button" class="bnav-item" data-tab="resources">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-        <small>Bank Soal</small>
-      </button>
-      <button type="button" class="bnav-item" data-tab="study">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 2a7 7 0 0 1 7 7c0 2.6-1.4 4.8-3.5 6l-.5 2H9l-.5-2C6.4 13.8 5 11.6 5 9a7 7 0 0 1 7-7z"/><path d="M9 21h6"/></svg>
+        <svg class="hi hi-lg"><use href="#hi-book"/></svg>
         <small>Materi</small>
       </button>
+      <button type="button" class="bnav-item" data-tab="study">
+        <svg class="hi hi-lg"><use href="#hi-graduation"/></svg>
+        <small>Kuis</small>
+      </button>
       <button type="button" class="bnav-item" data-tab="timer">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5"/><path d="M9 2h6"/></svg>
+        <svg class="hi hi-lg"><use href="#hi-stopwatch"/></svg>
         <small>Timer</small>
       </button>
       <button type="button" class="bnav-item" data-tab="evaluator">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
+        <svg class="hi hi-lg"><use href="#hi-chart-bar"/></svg>
         <small>Skor</small>
       </button>
     </nav>
@@ -3011,8 +3042,8 @@
                 ${isSelf ? '<span class="muted-sm">Akun aktif</span>' : `
                   <div class="admin-row-actions">
                     <button type="button" class="btn btn-ghost btn-xs" data-adm-role="${u.id}" data-next-role="${u.role === 'admin' ? 'user' : 'admin'}">${u.role === 'admin' ? '→ User' : '→ Admin'}</button>
-                    <button type="button" class="btn btn-ghost btn-xs" data-adm-reset="${u.id}" data-adm-uname="${escapeHtml(u.username)}">🔑</button>
-                    <button type="button" class="btn btn-danger-ghost btn-xs" data-adm-del="${u.id}" data-adm-uname="${escapeHtml(u.username)}">✕</button>
+                    <button type="button" class="btn btn-ghost btn-xs" data-adm-reset="${u.id}" data-adm-uname="${escapeHtml(u.username)}" title="Reset Password"><svg class="hi hi-sm"><use href="#hi-key"/></svg></button>
+                    <button type="button" class="btn btn-danger-ghost btn-xs" data-adm-del="${u.id}" data-adm-uname="${escapeHtml(u.username)}" title="Hapus User"><svg class="hi hi-sm"><use href="#hi-trash"/></svg></button>
                   </div>
                 `}
               </td>
@@ -3059,8 +3090,10 @@
 
       function applyTheme() {
         document.documentElement.setAttribute('data-theme', state.theme);
-        document.getElementById('themeToggleBtn').textContent = state.theme === 'dark' ? '☀️ Terang' : '🌙 Gelap';
-        document.getElementById('mobileThemeBtn').textContent = state.theme === 'dark' ? '☀️' : '🌙';
+        const iconId = state.theme === 'dark' ? '#hi-sun' : '#hi-moon';
+        const label = state.theme === 'dark' ? 'Terang' : 'Gelap';
+        document.getElementById('themeToggleBtn').innerHTML = `<svg class="hi hi-sm"><use href="${iconId}"/></svg><span>${label}</span>`;
+        document.getElementById('mobileThemeBtn').innerHTML = `<svg class="hi"><use href="${iconId}"/></svg>`;
       }
 
       function toggleTheme() {
@@ -3255,9 +3288,9 @@
                       </div>
                       <p class="topic-tip-preview">${escapeHtml(s.tip)}</p>
                       <div class="topic-actions">
-                        <button type="button" class="btn btn-primary btn-sm" data-topic-open="${s.id}" data-open-mode="materi">📖 Materi</button>
-                        <button type="button" class="btn btn-ghost btn-sm" data-topic-open="${s.id}" data-open-mode="quiz">🎯 Kuis (${qCount})</button>
-                        <button type="button" class="btn ${done ? 'btn-success' : 'btn-ghost'} btn-sm" data-topic-toggle="${s.id}" title="Tandai Sudah Dipelajari">${done ? '✓' : '○'}</button>
+                        <button type="button" class="btn btn-primary btn-sm" data-topic-open="${s.id}" data-open-mode="materi"><svg class="hi hi-sm"><use href="#hi-book-open"/></svg> Materi</button>
+                        <button type="button" class="btn btn-ghost btn-sm" data-topic-open="${s.id}" data-open-mode="quiz"><svg class="hi hi-sm"><use href="#hi-graduation"/></svg> Kuis (${qCount})</button>
+                        <button type="button" class="btn ${done ? 'btn-success' : 'btn-ghost'} btn-sm" data-topic-toggle="${s.id}" title="Tandai Sudah Dipelajari"><svg class="hi hi-sm"><use href="#hi-check"/></svg></button>
                       </div>
                     </div>
                   `;
@@ -3293,8 +3326,8 @@
               <p class="res-desc">${escapeHtml(r.description || '')}</p>
               ${isBroken && r.note ? `<div class="res-note">${escapeHtml(r.note)}</div>` : ''}
               <div class="res-actions">
-                <a class="btn btn-primary btn-sm" href="${escapeHtml(r.url)}" target="_blank" rel="noopener noreferrer">Buka Tautan ↗</a>
-                <button type="button" class="btn btn-ghost btn-sm" data-res-edit="${r.id}">✎ Edit</button>
+                <a class="btn btn-primary btn-sm" href="${escapeHtml(r.url)}" target="_blank" rel="noopener noreferrer"><span>Buka Tautan</span><svg class="hi hi-sm"><use href="#hi-ext"/></svg></a>
+                <button type="button" class="btn btn-ghost btn-sm" data-res-edit="${r.id}"><svg class="hi hi-sm"><use href="#hi-edit"/></svg><span>Edit</span></button>
               </div>
             </div>
           `;
