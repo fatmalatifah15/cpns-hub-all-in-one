@@ -1847,6 +1847,21 @@
             </div>
 
             <div class="dash-top-right">
+              <!-- XP Leaderboard Widget (Peringkat Antar User) -->
+              <div class="card" id="dashLeaderboardCard">
+                <div class="lb-head">
+                  <div>
+                    <h3>🏆 Peringkat Pejuang NIP</h3>
+                    <p id="lbSubMeta">Peringkat pengguna berdasarkan total XP</p>
+                  </div>
+                  <button type="button" class="btn btn-ghost btn-xs" id="refreshLbBtn" title="Muat ulang peringkat">↻ Segarkan</button>
+                </div>
+                <div class="lb-list" id="dashLeaderboardList">
+                  <div class="muted-sm" style="text-align:center;padding:18px;">Memuat peringkat XP...</div>
+                </div>
+                <div class="lb-me-footer" id="dashLeaderboardMe" hidden></div>
+              </div>
+
               <!-- Schedule Calendar Widget -->
               <div class="card" id="dashScheduleCard">
                 <div class="sched-cal-head">
@@ -1867,21 +1882,6 @@
                   <span><i class="sched-dot tryout"></i> Tryout</span>
                   <span><i class="sched-dot sscasn"></i> Jadwal SSCASN</span>
                 </div>
-              </div>
-
-              <!-- XP Leaderboard Widget (Peringkat Antar User) -->
-              <div class="card" id="dashLeaderboardCard">
-                <div class="lb-head">
-                  <div>
-                    <h3>🏆 Peringkat Pejuang NIP</h3>
-                    <p id="lbSubMeta">Peringkat pengguna berdasarkan total XP</p>
-                  </div>
-                  <button type="button" class="btn btn-ghost btn-xs" id="refreshLbBtn" title="Muat ulang peringkat">↻ Segarkan</button>
-                </div>
-                <div class="lb-list" id="dashLeaderboardList">
-                  <div class="muted-sm" style="text-align:center;padding:18px;">Memuat peringkat XP...</div>
-                </div>
-                <div class="lb-me-footer" id="dashLeaderboardMe" hidden></div>
               </div>
             </div>
           </div>
