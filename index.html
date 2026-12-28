@@ -295,6 +295,34 @@
     }
     .progress-fill.success { background: linear-gradient(90deg, #059669, #10b981); }
 
+    /* Sistem Seleksi Reminder Strip (Awal Dashboard) */
+    .seleksi-reminder {
+      margin-bottom: 18px;
+      border-left: 4px solid var(--primary);
+      background: linear-gradient(180deg, var(--surface), var(--surface-2));
+    }
+    .seleksi-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      margin-bottom: 12px; flex-wrap: wrap;
+    }
+    .seleksi-head h2 { font-size: 15.5px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+    .seleksi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 10px; }
+    .seleksi-step {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 12px 13px;
+    }
+    .seleksi-step-num {
+      display: inline-block; font-size: 10.5px; font-weight: 800; letter-spacing: 0.04em;
+      text-transform: uppercase; color: var(--primary); background: var(--primary-soft);
+      padding: 2px 8px; border-radius: 999px; margin-bottom: 6px;
+    }
+    .seleksi-step strong { display: block; font-size: 13.5px; margin-bottom: 3px; }
+    .seleksi-step p { font-size: 12.2px; color: var(--text-soft); line-height: 1.45; }
+    .seleksi-note {
+      font-size: 12.5px; color: var(--text-muted); background: var(--primary-soft);
+      border-radius: 10px; padding: 9px 12px;
+    }
+
     /* KPI Grid */
     .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 18px; }
     .kpi-card { padding: 17px 18px; position: relative; overflow: hidden; }
@@ -875,7 +903,7 @@
       .kpi-value { font-size: 24px; }
       .pg-cards { grid-template-columns: 1fr 1fr; gap: 10px; }
       .pg-num { font-size: 22px; }
-      .topic-grid, .resource-grid { grid-template-columns: 1fr; }
+      .topic-grid, .resource-grid, .seleksi-grid { grid-template-columns: 1fr; }
       .calc-inputs, .form-row-2, .quick-launch-grid { grid-template-columns: 1fr; }
       .study-mode-bar { flex-direction: column; align-items: stretch; }
       .segmented { display: grid; grid-template-columns: repeat(3, 1fr); width: 100%; }
@@ -978,6 +1006,34 @@
             <div class="hero-actions">
               <button type="button" class="btn-hero-white" data-goto="timer">⏱️ Mulai Timer 100 Mnt</button>
               <button type="button" class="btn-hero-glass" data-goto="resources">📚 Buka Rak Bank Soal</button>
+            </div>
+          </div>
+
+          <!-- Pengingat Sistem Seleksi CPNS -->
+          <div class="card seleksi-reminder" id="sistemSeleksiReminder">
+            <div class="seleksi-head">
+              <h2>🏛️ Pengingat Sistem Seleksi CPNS</h2>
+              <span class="badge-soft">Nilai Akhir: 40% SKD + 60% SKB</span>
+            </div>
+            <div class="seleksi-grid">
+              <div class="seleksi-step">
+                <span class="seleksi-step-num">Tahap 1</span>
+                <strong>Seleksi Administrasi</strong>
+                <p>Verifikasi dokumen, kualifikasi pendidikan, dan persyaratan penempatan melalui portal SSCASN.</p>
+              </div>
+              <div class="seleksi-step">
+                <span class="seleksi-step-num">Tahap 2 • Bobot 40%</span>
+                <strong>SKD CAT (110 Soal / 100 Mnt)</strong>
+                <p>Wajib lolos Passing Grade ketiga subtes (65 / 80 / 166) &amp; masuk peringkat <strong>3× formasi</strong> untuk lanjut SKB.</p>
+              </div>
+              <div class="seleksi-step">
+                <span class="seleksi-step-num">Tahap 3 • Bobot 60%</span>
+                <strong>Seleksi Kompetensi Bidang</strong>
+                <p>Menguji kompetensi jabatan melalui CAT BKN dan/atau tes tambahan instansi (wawancara, psikotes, praktik).</p>
+              </div>
+            </div>
+            <div class="seleksi-note">
+              <strong>Aturan Emas CAT:</strong> Tidak ada pengurangan nilai (minus) — <strong>jangan biarkan 1 soal pun kosong</strong> (TKP selalu bernilai 1–5). Jika total skor SKD sama pada batas 3× formasi, urutan prioritas pemeringkatan adalah <strong>TKP → TIU → TWK</strong>.
             </div>
           </div>
 
@@ -1125,14 +1181,13 @@
           <div class="study-mode-bar">
             <div class="segmented" id="studyModeSwitch">
               <button type="button" class="seg-btn active" data-mode="notes">📖 Catatan Cepat</button>
-              <button type="button" class="seg-btn" data-mode="flashcards">🃏 Flashcard (18)</button>
-              <button type="button" class="seg-btn" data-mode="quiz">✅ Kuis Interaktif (12)</button>
+              <button type="button" class="seg-btn" data-mode="flashcards">🃏 Flashcard (14)</button>
+              <button type="button" class="seg-btn" data-mode="quiz">✅ Kuis Interaktif (10)</button>
             </div>
             <div class="topic-select-wrap">
               <label for="studyTopicFilter" class="sr-only">Filter Topik</label>
               <select id="studyTopicFilter">
-                <option value="all">Semua 4 Topik Inti</option>
-                <option value="sistem-cpns">Sistem Seleksi CPNS</option>
+                <option value="all">Semua 3 Topik Inti</option>
                 <option value="bhinneka">Bhinneka Tunggal Ika</option>
                 <option value="uud-1945">Sistematika UUD 1945</option>
                 <option value="sinonim-antonim">Sinonim–Antonim TIU</option>
@@ -1492,7 +1547,7 @@
                 '<strong>Tryout Diagnostik:</strong> Kerjakan 1 paket tryout penuh tanpa persiapan khusus untuk tahu subtes mana yang paling butuh dikejar duluan.'
               ],
               actions: [
-                { label: '📖 Baca Materi Sistem CPNS', tab: 'study', studyMode: 'notes', noteId: 'sistem-cpns' },
+                { label: '📚 Buka Rak Materi & Kisi-Kisi', tab: 'resources' },
                 { label: '📁 Persyaratan Penempatan ↗', url: 'https://drive.google.com/drive/mobile/folders/1Wu1DypB_oDZpfHs_OSIb48GFvWizXehc' },
                 { label: '🎯 Tryout Diagnostik (CPNSLab) ↗', url: 'https://www.cpnslab.id/' }
               ]
@@ -2353,40 +2408,6 @@
         ],
         studyNotes: [
           {
-            id: 'sistem-cpns', title: 'Sistem Seleksi CPNS', tag: 'Regulasi & SKD', icon: '🏛️',
-            summary: 'Alur tahapan CASN, struktur soal CAT 110 butir dalam 100 menit, pembobotan nilai SKD–SKB, dan ambang batas jalur umum.',
-            sections: [
-              {
-                heading: 'Alur 3 Tahapan Seleksi CPNS',
-                bullets: [
-                  '<strong>1. Seleksi Administrasi:</strong> Verifikasi kesesuaian dokumen, kualifikasi pendidikan, dan persyaratan penempatan melalui portal SSCASN.',
-                  '<strong>2. Seleksi Kompetensi Dasar (SKD — Bobot 40%):</strong> Ujian CAT BKN 110 soal dalam 100 menit. Wajib lolos Passing Grade di ketiga subtes dan masuk peringkat <strong>3x jumlah formasi</strong> untuk lanjut ke SKB.',
-                  '<strong>3. Seleksi Kompetensi Bidang (SKB — Bobot 60%):</strong> Menguji kompetensi jabatan (CAT BKN dan/atau tes tambahan instansi).'
-                ]
-              },
-              {
-                heading: 'Struktur Soal & Ambang Batas (Jalur Umum)',
-                table: {
-                  headers: ['Subtes', 'Soal', 'Skoring', 'Maks', 'Passing Grade'],
-                  rows: [
-                    ['TWK (Wawasan Kebangsaan)', '30', 'Benar +5, Salah/Kosong 0', '150', '65 (min. 13 benar)'],
-                    ['TIU (Intelegensi Umum)', '35', 'Benar +5, Salah/Kosong 0', '175', '80 (min. 16 benar)'],
-                    ['TKP (Karakteristik Pribadi)', '45', 'Skala 1–5, Kosong 0', '225', '166 (rata-rata ~3,7)'],
-                    ['Total SKD', '110', 'Durasi 100 Menit', '550', '311 (Target Aman ≥ 400)']
-                  ]
-                }
-              },
-              {
-                heading: 'Tips Strategis Sistem CAT',
-                bullets: [
-                  'Tidak ada pengurangan nilai (minus) — <strong>jangan pernah biarkan soal kosong</strong>, terutama TKP yang selalu bernilai 1–5.',
-                  'Integrasi nilai akhir: <strong>(40% × Skor SKD) + (60% × Skor SKB)</strong>.',
-                  'Jika total skor SKD sama di batas 3x formasi, urutan prioritas pemeringkatan adalah <strong>TKP → TIU → TWK</strong>.'
-                ]
-              }
-            ]
-          },
-          {
             id: 'bhinneka', title: 'Bhinneka Tunggal Ika', tag: 'TWK Inti', icon: '🦅',
             summary: 'Asal-usul semboyan, makna filosofis, prinsip-prinsip persatuan dalam keberagaman, dan penerapannya di soal penalaran TWK.',
             sections: [
@@ -2492,10 +2513,6 @@
           }
         ],
         flashcards: [
-          { id: 'fc-1', topic: 'sistem-cpns', front: 'Berapa Passing Grade SKD Jalur Umum (TWK, TIU, TKP)?', back: 'TWK: 65 | TIU: 80 | TKP: 166\n(Total minimal 311, durasi 100 menit untuk 110 soal).' },
-          { id: 'fc-2', topic: 'sistem-cpns', front: 'Berapa bobot nilai SKD dan SKB dalam penentuan kelulusan akhir CPNS?', back: 'SKD memiliki bobot 40%, sedangkan SKB memiliki bobot 60%.' },
-          { id: 'fc-3', topic: 'sistem-cpns', front: 'Berapa jumlah soal dan nilai maksimal masing-masing subtes SKD?', back: 'TWK: 30 soal (maks 150)\nTIU: 35 soal (maks 175)\nTKP: 45 soal (maks 225)\nTotal: 110 soal (maks 550).' },
-          { id: 'fc-4', topic: 'sistem-cpns', front: 'Jika dua peserta lolos PG dengan total skor sama, subtes mana yang diprioritaskan lebih dulu?', back: 'Urutan prioritas pemeringkatan nilai sama: TKP → TIU → TWK.' },
           { id: 'fc-5', topic: 'bhinneka', front: 'Dari kitab apakah semboyan Bhinneka Tunggal Ika berasal dan siapa pengarangnya?', back: 'Kitab Sutasoma (Kakawin Sutasoma) karya Mpu Tantular pada masa Kerajaan Majapahit.' },
           { id: 'fc-6', topic: 'bhinneka', front: 'Apa makna kalimat "Tan Hana Dharma Mangrwa"?', back: 'Tidak ada kebenaran / kewajiban yang mendua (kebenaran hakiki itu tunggal meski jalannya beragam).' },
           { id: 'fc-7', topic: 'bhinneka', front: 'Apa yang dimaksud prinsip "Common Denominator" dalam Bhinneka Tunggal Ika?', back: 'Mencari titik persamaan di tengah keberagaman untuk persatuan, bukan menyeragamkan perbedaan.' },
@@ -2512,8 +2529,6 @@
           { id: 'fc-18', topic: 'sinonim-antonim', front: 'Sinonim & Antonim kata: PROMINEN', back: 'Sinonim: Terkemuka / menonjol / terkenal.\nAntonim: Biasa / tidak dikenal.' }
         ],
         quizQuestions: [
-          { id: 'q-1', topic: 'sistem-cpns', subtes: 'TWK', question: 'Seorang peserta CPNS jalur umum memperoleh skor TWK 70, TIU 75, dan TKP 180 (Total 325). Bagaimanakah status kelulusan ambang batas (Passing Grade) peserta tersebut?', options: ['Lolos Passing Grade karena total skor melebihi 311', 'Tidak Lolos Passing Grade karena skor TIU di bawah 80', 'Lolos bersyarat jika masuk 3x formasi instansi', 'Tidak Lolos karena skor TWK minimal 75'], answer: 1, explanation: 'Peserta wajib memenuhi Passing Grade di KETIGA subtes secara bersamaan (TWK ≥ 65, TIU ≥ 80, TKP ≥ 166). Meskipun total 325, TIU 75 masih di bawah batas minimal 80.' },
-          { id: 'q-2', topic: 'sistem-cpns', subtes: 'TWK', question: 'Dalam tahapan seleksi CPNS, jumlah maksimal peserta yang lolos SKD dan berhak mengikuti SKB untuk setiap formasi adalah...', options: ['2 kali jumlah kebutuhan formasi', '3 kali jumlah kebutuhan formasi', '5 kali jumlah kebutuhan formasi', 'Seluruh peserta yang lolos Passing Grade tanpa batas'], answer: 1, explanation: 'Peserta yang berhak mengikuti SKB adalah peserta yang memenuhi Passing Grade SKD dan masuk peringkat terbaik maksimal 3 kali jumlah kebutuhan formasi.' },
           { id: 'q-3', topic: 'bhinneka', subtes: 'TWK', question: 'Prinsip Bhinneka Tunggal Ika yang menekankan bahwa perbedaan harus diarahkan pada titik temu dan kesepakatan bersama, bukan saling menjauh, disebut sifat...', options: ['Formalistis', 'Divergen', 'Konvergen', 'Sektarian'], answer: 2, explanation: 'Konvergen berarti berbagai perbedaan yang ada dicari titik temunya untuk mencapai kesepakatan dan persatuan.' },
           { id: 'q-4', topic: 'bhinneka', subtes: 'TWK', question: 'Sikap menilai budaya atau suku lain dengan menggunakan standar budaya sendiri serta menganggap kelompok sendiri paling unggul disebut...', options: ['Multikulturalisme', 'Etnosentrisme', 'Pluralisme', 'Patriotisme'], answer: 1, explanation: 'Etnosentrisme adalah kecenderungan menganggap budaya/suku sendiri lebih unggul dibanding budaya lain.' },
           { id: 'q-5', topic: 'uud-1945', subtes: 'TWK', question: 'Perubahan signifikan pada sistematika UUD 1945 setelah 4 kali amandemen (1999–2002) adalah...', options: ['Pembukaan UUD 1945 diubah menjadi 5 alinea', 'Bagian Penjelasan dihapus dan muatan normatifnya dimasukkan ke dalam pasal-pasal', 'Jumlah bab berkurang dari 16 bab menjadi 12 bab', 'Aturan Peralihan dan Aturan Tambahan dihapus seluruhnya'], answer: 1, explanation: 'Setelah amandemen, UUD 1945 terdiri dari Pembukaan (tetap 4 alinea) dan Pasal-Pasal (21 Bab, 73 Pasal, 3 Pasal Aturan Peralihan, 2 Pasal Aturan Tambahan). Bagian Penjelasan ditiadakan.' },
@@ -2555,7 +2570,7 @@
       const TAB_META = {
         dashboard: { title: 'Dashboard & Tracker', sub: 'Progres 5 fase, ritme harian & target SKD' },
         resources: { title: 'Rak Materi & Bank Soal', sub: 'Semua tautan Google Drive & portal tryout dalam satu klik' },
-        study: { title: 'Ringkasan, Flashcard & Kuis', sub: 'Sistem CPNS, Bhinneka Tunggal Ika, UUD 1945 & Sinonim–Antonim' },
+        study: { title: 'Ringkasan, Flashcard & Kuis', sub: 'Bhinneka Tunggal Ika, Sistematika UUD 1945 & Sinonim–Antonim TIU' },
         timer: { title: 'Timer Simulasi CAT 100 Menit', sub: 'TWK 25m • TIU 40m • TKP 30m • Buffer 5m + Checkpoint 20 soal' },
         evaluator: { title: 'Kalkulator Skor & Error Log', sub: 'Cek Passing Grade otomatis & catat evaluasi pasca-tryout' }
       };
