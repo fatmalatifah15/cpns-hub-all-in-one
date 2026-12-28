@@ -4568,6 +4568,877 @@
         return true;
       }
 
+      // ===================== TRYOUT (TO) INTERAKTIF + ARSIP SEBELAH KAMPUS 2026 =====================
+      // Helper deterministik untuk mengacak urutan opsi (A-E) agar posisi kunci jawaban tersebar merata
+      function mkSkQ(subtes, topic, q, options, ansOrScores, exp, seed = 1) {
+        const idxMap = [0, 1, 2, 3, 4];
+        let s = (seed * 9301 + 49297) % 233280;
+        for (let i = idxMap.length - 1; i > 0; i--) {
+          s = (s * 9301 + 49297) % 233280;
+          const j = s % (i + 1);
+          [idxMap[i], idxMap[j]] = [idxMap[j], idxMap[i]];
+        }
+        const shuffledOpts = idxMap.map(origIdx => options[origIdx]);
+        if (Array.isArray(ansOrScores)) {
+          // TKP: ansOrScores adalah array skor [skorA, skorB, skorC, skorD, skorE]
+          const shuffledScores = idxMap.map(origIdx => ansOrScores[origIdx]);
+          const bestIdx = shuffledScores.indexOf(Math.max(...shuffledScores));
+          return { subtes, topic, q, options: shuffledOpts, answer: bestIdx, scores: shuffledScores, exp };
+        }
+        const newAns = idxMap.indexOf(ansOrScores);
+        return { subtes, topic, q, options: shuffledOpts, answer: newAns, exp };
+      }
+
+      const SEBELAH_KAMPUS_PDFS = [
+        { group: 'Arsip Latihan 01–12', items: [
+          { name: 'Arsip 01 — Latihan Soal CPNS 2026 (100 Soal)', id: '1ysgks4vDCkbCXcZnDaaFVsggnia43ecW' },
+          { name: 'Arsip 02 — Latihan Soal CPNS 2026 (100 Soal)', id: '1M9qqMuqTItsAHtWHeqXZ4duw8OtJ8zUe' },
+          { name: 'Arsip 03 — Latihan Soal CPNS 2026', id: '1iHJP5bkaQLI-3wH7NhJ0LfNz6otk9Oai' },
+          { name: 'Arsip 04 — Latihan Soal CPNS 2026', id: '1wtVe1984Sypv5a6au6JsQcAG5vAnuw9S' },
+          { name: 'Arsip 05 — Latihan Soal CPNS 2026', id: '1RATCVzjRb7-qbhz_ajg8Yh-1FoOt_Q-p' },
+          { name: 'Arsip 06 — Sebelah Kampus 2026', id: '1rdsKcgA3XzihLQPEIjq0qnZgkVbPYPRb' },
+          { name: 'Arsip 07 — Sebelah Kampus 2026', id: '10C1XMdukqAOA12eSrhu9tROAewVaW4eu' },
+          { name: 'Arsip 08 — Sebelah Kampus 2026', id: '1PdxB0P0waZ6lc2UpcBRWULaVoxpNI-Ch' },
+          { name: 'Arsip 09 — Latihan Soal CPNS 2026', id: '1fkx-u82x8t_ouiSsRMLJdvHplVBxS090' },
+          { name: 'Arsip 10 — Sebelah Kampus 2026', id: '1yqBxjS5305m-2c8_7q84Uqzxwvs6S5KP' },
+          { name: 'Arsip 11 — Sebelah Kampus 2026', id: '1CcAOUAj3tIAlCNjkeFeptT4PIOvFDBTo' },
+          { name: 'Arsip 12 — Sebelah Kampus 2026', id: '1bNSSK_NG_VtonkboAWE6XLRfgyDTHxzS' }
+        ]},
+        { group: 'Arsip Latihan 13–24', items: [
+          { name: 'Arsip 13 — Sebelah Kampus 2026', id: '1cvJDjpJAEraHmDn3CC3QtsPtZpo15VKK' },
+          { name: 'Arsip 14 — Sebelah Kampus 2026', id: '1chM5eYKvJ6sI9ckvyFVYvSdgWQ3zHsoT' },
+          { name: 'Arsip 15 — Sebelah Kampus 2026', id: '1dOpKLPeuvTjMwubN7P944GIlZRcvfIfW' },
+          { name: 'Arsip 16 — Sebelah Kampus 2026', id: '1_bUXeyTu8rduAUzVKHh0EqpQgpOi1uSW' },
+          { name: 'Arsip 17 — Sebelah Kampus 2026', id: '1_bYPsz5wpDyvm5hLwh6P5es5gq-ElHyJ' },
+          { name: 'Arsip 18 — Sebelah Kampus 2026', id: '1ifazR6rNEizlolWJxVvdJ1KRnyaVSBSk' },
+          { name: 'Arsip 19 — Sebelah Kampus 2026', id: '1OYEjHFEPzvQYhBtuSsiI1s7Ebgy7-yz_' },
+          { name: 'Arsip 20 — Sebelah Kampus 2026', id: '1_ybY-ccwONMKrpxW2uH6HJUV9dc5DAcQ' },
+          { name: 'Arsip 21 — Sebelah Kampus 2026', id: '1xIk1I4XF1scBnitJGPjlVUEPmjXQBdBD' },
+          { name: 'Arsip 22 — Sebelah Kampus 2026', id: '1Prdm_kuqtPNYWqo57BQ0X1bWq2Sbn9Vv' },
+          { name: 'Arsip 23 — Sebelah Kampus 2026', id: '1Zr9qujY8EDphID1hWOKsA8LkLgB6UT1K' },
+          { name: 'Arsip 24 — Sebelah Kampus 2026', id: '1wI8FyWhS7uwUj1R0dCvyo50l_XkVRq6v' }
+        ]},
+        { group: 'Bundel & Kompilasi 25–98 (Kisi-Kisi 2026)', items: [
+          { name: 'Bundel Arsip 25–27 (330 Soal + Pembahasan)', id: '1Tl9yRrAvdlphptyNqlSxwocTwy82F_-A' },
+          { name: 'Bundel Arsip 28–30 (Sebelah Kampus 2026)', id: '1t3LMLHuhfy_IwZk8u3TsRiA7svq9sPDf' },
+          { name: 'Bundel Arsip 31–33 (Sebelah Kampus 2026)', id: '1h9TASCMsJpFyQvxXZviPtDxDihfqYt5Y' },
+          { name: 'Bundel Arsip 34–38 (Sebelah Kampus 2026)', id: '1MxXJsKbIYbSq-QYiqWFXGeJZSVaq-zOk' },
+          { name: 'Kompilasi Arsip 39–48 (10 Bab Lengkap)', id: '10MxLCFk5QnHQxYfyPXuvuF8E8CRD92IA' },
+          { name: 'Kompilasi Arsip 49–58 (10 Bab Lengkap)', id: '1Ink52trlhfphapXCn9UlE0ldKrNtsLJk' },
+          { name: 'Kompilasi Arsip 59–68 (10 Bab Lengkap)', id: '1LAEMbU5C5kStdJZrAFgYNaTfsKyUmQf4' },
+          { name: 'Kompilasi Arsip 69–78 (10 Bab Lengkap)', id: '1EKNobwlEEDyErG64as9lIpKau9xyGG4f' },
+          { name: 'Kompilasi Arsip 79–98 (2.200 Soal + Kunci)', id: '1fgPBgGZkuZrEd1nVh5iap3irmw9U8776' }
+        ]}
+      ];
+
+      function buildSebelahKampusPackages() {
+        // ---- PAKET SK #1: ARSIP 25 (30 SOAL: 10 TWK + 10 TIU + 10 TKP) ----
+        const sk25 = [
+          mkSkQ('TWK', 'Integritas & Gratifikasi (Arsip 25)', 'Paolo Maldini menjabat sebagai kepala unit layanan pengadaan barang dan jasa. Menjelang penutupan tender proyek sistem informasi kementerian, seorang vendor lama yang merupakan teman kuliahnya mengirimkan paket berisi jam tangan mewah ke kediamannya disertai pesan singkat agar perusahaannya diloloskan pada tahap evaluasi teknis. Maldini segera mengembalikan paket tersebut melalui kurir resmi dan melaporkan upaya gratifikasi itu ke Unit Pengendalian Gratifikasi (UPG). Sikap Maldini mencerminkan nilai integritas...', [
+            'Kejujuran dan tanggung jawab dalam mencegah konflik kepentingan',
+            'Kesederhanaan hidup dengan menolak barang berharga mahal',
+            'Kepedulian sosial terhadap sesama rekan satu almamater',
+            'Kemandirian dalam mengambil keputusan teknis pengadaan',
+            'Kedisiplinan mengikuti jadwal tahapan lelang elektronik'
+          ], 0, 'Menolak dan melaporkan gratifikasi yang berpotensi memengaruhi objektivitas jabatan adalah wujud kejujuran dan tanggung jawab menjaga integritas publik.', 251),
+          mkSkQ('TWK', 'Nasionalisme Era Digital (Arsip 25)', 'Pemaknaan nasionalisme Indonesia di era digital tidak lagi terbatas pada perlawanan fisik melawan penjajah, melainkan bertransformasi menjadi nasionalisme kewargaan (civic nationalism) yang berorientasi pada...', [
+            'Pengutamaan identitas kelompok mayoritas dalam setiap perumusan kebijakan daerah',
+            'Kontribusi nyata warga negara dalam menjaga kedaulatan ruang siber, membayar pajak, dan merawat kohesi sosial',
+            'Pembatasan seluruh kerja sama ilmu pengetahuan dengan lembaga riset luar negeri',
+            'Penyeragaman ekspresi seni dan bahasa daerah di platform media sosial',
+            'Pengabaian kritik publik terhadap kinerja penyelenggara negara demi stabilitas politik'
+          ], 1, 'Nasionalisme kewargaan modern diwujudkan melalui partisipasi aktif membangun negara, kepatuhan hukum/pajak, serta menjaga persatuan di ruang publik dan digital.', 252),
+          mkSkQ('TWK', 'Keberanian Moral (Arsip 25)', 'Francesco Totti adalah seorang auditor keuangan negara yang sedang memeriksa laporan penggunaan dana hibah daerah. Ia menemukan bukti penyimpangan administratif yang merugikan keuangan daerah, namun atasannya meminta agar temuan tersebut tidak dicantumkan dalam laporan akhir demi menjaga reputasi kepala daerah. Totti tetap mencantumkan temuan tersebut sesuai fakta audit. Perilaku Totti menunjukkan dimensi integritas...', [
+            'Keberanian moral menegakkan kebenaran di bawah tekanan struktural',
+            'Ketelitian teknis dalam menghitung selisih anggaran belanja',
+            'Kepatuhan terhadap instruksi pimpinan tertinggi instansi',
+            'Kecepatan menyelesaikan laporan pemeriksaan tepat waktu',
+            'Kemampuan bernegosiasi dengan pihak yang diperiksa'
+          ], 0, 'Keberanian moral (moral courage) dalam integritas ditunjukkan dengan tetap melaporkan kebenaran objektif meskipun menghadapi tekanan dari atasan.', 253),
+          mkSkQ('TWK', 'Bela Negara UU 23/2019 (Arsip 25)', 'Dalam konsep Bela Negara berdasarkan UU Nomor 23 Tahun 2019 tentang Pengelolaan Sumber Daya Nasional untuk Pertahanan Negara, keikutsertaan warga negara dalam usaha bela negara dapat diselenggarakan melalui empat jalur berikut, KECUALI...', [
+            'Pendidikan kewarganegaraan',
+            'Pelatihan dasar kemiliteran secara wajib',
+            'Pengabdian sebagai prajurit Tentara Nasional Indonesia secara sukarela atau secara wajib',
+            'Pengabdian sesuai dengan profesi',
+            'Mobilisasi partai politik dalam pemilihan umum'
+          ], 4, 'Empat jalur bela negara menurut UU No. 23/2019 meliputi pendidikan kewarganegaraan, pelatihan dasar kemiliteran wajib, pengabdian sebagai prajurit TNI, dan pengabdian sesuai profesi.', 254),
+          mkSkQ('TWK', 'Pasal 7A UUD 1945 (Arsip 25)', 'Berdasarkan Pasal 7A UUD NRI Tahun 1945, Presiden dan/atau Wakil Presiden dapat diberhentikan dalam masa jabatannya oleh Majelis Permusyawaratan Rakyat atas usul Dewan Perwakilan Rakyat apabila terbukti melakukan pelanggaran hukum berupa...', [
+            'Pengkhianatan terhadap negara, korupsi, penyuapan, tindak pidana berat lainnya, atau perbuatan tercela',
+            'Perbedaan pandangan politik dengan mayoritas fraksi di Dewan Perwakilan Rakyat',
+            'Kegagalan mencapai target pertumbuhan ekonomi tahunan yang ditetapkan dalam APBN',
+            'Penggantian menteri kabinet tanpa meminta persetujuan pimpinan parlemen',
+            'Penolakan menandatangani rancangan undang-undang inisiatif Dewan Perwakilan Daerah'
+          ], 0, 'Pasal 7A UUD NRI Tahun 1945 secara limitatif menyebutkan alasan pemberhentian Presiden/Wakil Presiden (impeachment), termasuk pengkhianatan terhadap negara, korupsi, penyuapan, tindak pidana berat lainnya, atau perbuatan tercela.', 255),
+          mkSkQ('TWK', 'Desentralisasi NKRI (Arsip 25)', 'Prinsip negara kesatuan yang dianut Indonesia menurut Pasal 18 ayat (1) UUD NRI Tahun 1945 dijalankan dengan mekanisme desentralisasi, yang berarti...', [
+            'Penyerahan wewenang pemerintahan oleh Pemerintah Pusat kepada daerah otonom untuk mengatur dan mengurus urusan pemerintahan dalam sistem NKRI',
+            'Pembagian kedaulatan negara secara mutlak kepada negara-negara bagian yang berdiri sendiri',
+            'Penghapusan seluruh kewenangan pemerintah daerah dalam mengelola anggaran pendapatan daerah',
+            'Pelimpahan urusan pertahanan, politik luar negeri, dan moneter kepada pemerintah kabupaten/kota',
+            'Penunjukan kepala daerah secara langsung oleh Presiden tanpa melalui pemilihan demokratis'
+          ], 0, 'Desentralisasi dalam NKRI adalah penyerahan wewenang pemerintahan oleh Pemerintah Pusat kepada daerah otonom berdasarkan asas otonomi dalam bingkai NKRI.', 256),
+          mkSkQ('TWK', 'Wewenang BPK (Arsip 25)', 'Dalam mekanisme hubungan antarlembaga negara pasca-amandemen UUD NRI Tahun 1945, Badan Pemeriksa Keuangan (BPK) menyerahkan hasil pemeriksaan pengelolaan dan tanggung jawab keuangan negara kepada...', [
+            'DPR, DPD, dan DPRD sesuai dengan kewenangannya',
+            'Presiden dan Mahkamah Agung secara tertutup',
+            'Komisi Pemberantasan Korupsi dan Kejaksaan Agung',
+            'Majelis Permusyawaratan Rakyat dalam sidang tahunan saja',
+            'Bank Indonesia dan Otoritas Jasa Keuangan'
+          ], 0, 'Sesuai Pasal 23E ayat (2) UUD NRI Tahun 1945, hasil pemeriksaan keuangan negara diserahkan kepada DPR, DPD, dan DPRD sesuai dengan kewenangannya.', 257),
+          mkSkQ('TWK', 'Amandemen UUD 1945 (Arsip 25)', 'Perbedaan mendasar antara sistem pemerintahan Indonesia sebelum amandemen dan sesudah amandemen UUD NRI Tahun 1945 terletak pada...', [
+            'Kedudukan MPR yang tidak lagi menjadi lembaga tertinggi negara melainkan lembaga tinggi negara yang sejajar dengan lembaga negara lainnya',
+            'Perubahan bentuk negara dari negara kesatuan menjadi negara serikat',
+            'Penghapusan Dewan Perwakilan Rakyat dalam proses pembentukan undang-undang',
+            'Pengalihan kekuasaan kehakiman dari Mahkamah Agung kepada Presiden',
+            'Penetapan masa jabatan Presiden tanpa batas periode pemilihan'
+          ], 0, 'Pasca-amandemen UUD 1945, sistem ketatanegaraan menganut supremasi konstitusi dan pemisahan kekuasaan yang sejajar (checks and balances), sehingga MPR bukan lagi lembaga tertinggi negara.', 258),
+          mkSkQ('TWK', 'Kalimat Efektif EYD V (Arsip 25)', 'Manakah kalimat berikut yang paling efektif dan sesuai dengan kaidah tata bahasa Indonesia?', [
+            'Lorenzo Insigne menyerahkan berkas laporan pertanggungjawaban itu kepada pimpinan daripada instansinya.',
+            'Berdasarkan hasil evaluasi menunjukkan bahwa tingkat kepuasan masyarakat meningkat signifikan tahun ini.',
+            'Bagi seluruh peserta seleksi kompetensi dasar diharapkan hadir tiga puluh menit sebelum ujian dimulai.',
+            'Pemerintah daerah mengoptimalkan pemanfaatan teknologi informasi untuk mempercepat layanan perizinan berusaha.',
+            'Banyak pejabat-pejabat daerah yang menghadiri rapat koordinasi nasional pengendalian inflasi tersebut.'
+          ], 3, 'Kalimat D memiliki struktur S-P-O-K lengkap, hemat, dan baku. Opsi A salah memakai "daripada"; B & C kehilangan subjek akibat preposisi; E jamak ganda ("Banyak pejabat-pejabat").', 259),
+          mkSkQ('TWK', 'Kata Serapan Baku KBBI (Arsip 25)', 'Penulisan kata serapan yang baku sesuai KBBI terdapat pada kalimat...', [
+            'Gianluigi Donnarumma melakukan koordinasi dengan tim tehnik untuk memperbaiki jaringan peladen.',
+            'Jadwal pelaksanaan ujian seleksi kompetensi bidang telah diumumkan secara resmi melalui portal instansi.',
+            'Sistem administrasi kepegawaian yang terintegrasi mampu meminimalisir kesalahan penginputan data.',
+            'Seluruh panitia bekerja secara profesional demi menjaga kredibilitas dan obyektivitas penilaian.',
+            'Dokumen perjanjian kerja sama tersebut telah disahkan oleh notaris yang berwenang di propinsi ini.'
+          ], 1, 'Kalimat B menggunakan kata serapan baku. Perbaikan opsi lain: A "teknik"; C "meminimalkan"; D "objektivitas"; E "provinsi".', 260),
+          // 10 TIU Arsip 25
+          mkSkQ('TIU', 'Silogisme (Arsip 25)', 'Semua aparatur pengelola keuangan negara wajib mengikuti sertifikasi bendahara. Sebagian pegawai di bagian umum adalah aparatur pengelola keuangan negara. Simpulan yang paling tepat adalah...', [
+            'Semua pegawai di bagian umum wajib mengikuti sertifikasi bendahara.',
+            'Sebagian pegawai di bagian umum wajib mengikuti sertifikasi bendahara.',
+            'Semua yang mengikuti sertifikasi bendahara adalah pegawai bagian umum.',
+            'Tidak ada pegawai di bagian umum yang wajib mengikuti sertifikasi bendahara.',
+            'Sebagian aparatur pengelola keuangan negara tidak wajib mengikuti sertifikasi bendahara.'
+          ], 1, 'Premis 1: Semua A adalah B. Premis 2: Sebagian C adalah A. Simpulan sah: Sebagian C adalah B.', 261),
+          mkSkQ('TIU', 'Silogisme Modus Tollens (Arsip 25)', 'Jika sistem keamanan siber instansi diperbarui secara berkala, maka risiko kebocoran data dapat diminimalkan. Jika risiko kebocoran data dapat diminimalkan, maka tingkat kepercayaan pengguna layanan meningkat. Faktanya, tingkat kepercayaan pengguna layanan tidak meningkat. Simpulan yang sah adalah...', [
+            'Sistem keamanan siber instansi tidak diperbarui secara berkala.',
+            'Risiko kebocoran data berhasil diminimalkan.',
+            'Sistem keamanan siber instansi diperbarui tetapi tidak berpengaruh.',
+            'Pengguna layanan tidak memahami sistem keamanan siber.',
+            'Kebocoran data hanya terjadi pada perangkat keras lama.'
+          ], 0, 'Modus tollens berantai: (P → Q) dan (Q → R), diketahui ~R, maka ~P (Sistem keamanan siber instansi tidak diperbarui secara berkala).', 262),
+          mkSkQ('TIU', 'Penalaran Induktif (Arsip 25)', 'Hasil pemantauan pada lima unit layanan publik menunjukkan pola berikut: Unit A yang menerapkan antrean daring memiliki waktu tunggu rata-rata 12 menit; Unit B 14 menit; Unit C 11 menit; sementara Unit D dan Unit E yang masih memakai antrean manual memiliki waktu tunggu rata-rata 48 menit dan 52 menit. Prinsip umum yang paling tepat ditarik adalah...', [
+            'Penerapan sistem antrean daring berkorelasi dengan pemangkasan waktu tunggu layanan secara signifikan dibandingkan sistem manual.',
+            'Seluruh unit layanan publik yang memakai sistem manual pasti memiliki jumlah pengunjung lebih banyak.',
+            'Waktu tunggu layanan di bawah 15 menit hanya dapat dicapai dengan menambah jumlah loket fisik.',
+            'Sistem antrean manual lebih disukai masyarakat karena tidak memerlukan koneksi internet.',
+            'Tidak terdapat perbedaan efisiensi waktu antara sistem antrean daring dan manual.'
+          ], 0, 'Penalaran induktif menarik generalisasi empiris dari lima kasus spesifik bahwa unit dengan antrean daring konsisten jauh lebih cepat daripada manual.', 263),
+          mkSkQ('TIU', 'Penalaran Analitis Jadwal (Arsip 25)', 'Lima auditor (Dimarco, Tonali, Raspadori, Scamacca, Retegui) inspeksi ke 5 kota (Medan, Palembang, Bandung, Semarang, Surabaya) Senin–Jumat, satu kota per hari: Tonali ke Bandung hari Rabu; Raspadori dua hari setelah Dimarco; Retegui ke Surabaya hari Jumat; Medan hari Senin, Semarang hari Kamis. Siapakah yang bertugas ke Kota Palembang?', [
+            'Federico Dimarco', 'Sandro Tonali', 'Giacomo Raspadori', 'Gianluca Scamacca', 'Mateo Retegui'
+          ], 0, 'Jadwal: Senin (Medan), Selasa (Palembang), Rabu (Bandung-Tonali), Kamis (Semarang), Jumat (Surabaya-Retegui). Karena Raspadori 2 hari setelah Dimarco dan Rabu/Jumat terisi, pasangan berjarak 2 hari hanyalah Selasa (Dimarco) dan Kamis (Raspadori). Jadi Dimarco ke Palembang.', 264),
+          mkSkQ('TIU', 'Penalaran Analitis Meja Bundar (Arsip 25)', 'Enam peserta diskusi (Calafiori, Udogie, Vicario, Frattesi, Pellegrini, Cristante) duduk melingkar: Vicario berhadapan langsung dengan Pellegrini; Calafiori tepat di sebelah kanan Vicario; Frattesi tepat di sebelah kiri Pellegrini; Udogie di antara Vicario dan Frattesi. Siapakah yang duduk tepat di sebelah kanan Pellegrini?', [
+            'Riccardo Calafiori', 'Destiny Udogie', 'Guglielmo Vicario', 'Davide Frattesi', 'Bryan Cristante'
+          ], 4, 'Urutan melingkar 1–6: Vicario (1) berhadapan Pellegrini (4). Kanan Vicario (2) = Calafiori. Kiri Vicario (6) = Udogie (di antara Vicario 1 dan Frattesi 5). Kiri Pellegrini (5) = Frattesi. Tersisa kursi 3 (kanan Pellegrini) = Bryan Cristante.', 265),
+          mkSkQ('TIU', 'Berhitung Cepat (Arsip 25)', 'Hasil dari 37,5% × 240 + (5/8) × 192 - 14² adalah...', [
+            '10', '14', '18', '22', '26'
+          ], 1, '37,5% = 3/8 → (3/8)×240 = 90. Lalu (5/8)×192 = 120. Kemudian 14² = 196. Jadi 90 + 120 - 196 = 210 - 196 = 14.', 266),
+          mkSkQ('TIU', 'Perbandingan Kuantitatif (Arsip 25)', 'Diketahui a = (7/8) - 0,375 dan b = 45% + (1/20). Manakah hubungan yang tepat antara a dan b?', [
+            'a > b', 'a < b', 'a = b', 'a = 2b', 'Hubungan a dan b tidak dapat ditentukan'
+          ], 2, 'a = 0,875 - 0,375 = 0,50. b = 0,45 + 0,05 = 0,50. Jadi a = b.', 267),
+          mkSkQ('TIU', 'Aljabar Linear (Arsip 25)', 'Jika 3x + 2y = 31 dan x - 2y = 5, berapakah nilai dari 2x + 3y?', [
+            '24', '27', '30', '33', '36'
+          ], 0, 'Jumlahkan kedua persamaan: 4x = 36 → x = 9. Substitusi: 9 - 2y = 5 → y = 2. Maka 2x + 3y = 2(9) + 3(2) = 24.', 268),
+          mkSkQ('TIU', 'Deret Angka (Arsip 25)', 'Deret angka: 4, 7, 13, 25, 49, 97, ...', [
+            '189', '191', '193', '195', '197'
+          ], 2, 'Pola ×2 - 1: 4(2)-1=7, 7(2)-1=13, ..., 97(2)-1 = 193.', 269),
+          mkSkQ('TIU', 'Deret Kuadrat (Arsip 25)', 'Deret angka: 5, 6, 10, 19, 35, 60, ...', [
+            '92', '94', '96', '98', '100'
+          ], 2, 'Penjumlahan bilangan kuadrat: +1², +2², +3², +4², +5², +6² (+36). Jadi 60 + 36 = 96.', 270),
+          // 10 TKP Arsip 25 (Skoring Skala 1–5 asli dari PDF!)
+          mkSkQ('TKP', 'Pelayanan Publik (Arsip 25)', 'Rafael Toloi melihat seorang warga lanjut usia salah memasuki ruangan dan ternyata hendak mengurus layanan di gedung dinas sebelah yang berjarak cukup jauh. Sikap Toloi adalah...', [
+            'Memberi tahu bahwa ruangan tersebut salah dan memintanya keluar gedung',
+            'Mempersilakan warga tersebut duduk sejenak, menjelaskan arah gedung yang dituju dengan ramah, dan meminta petugas pendamping mengantarkannya',
+            'Menunjuk ke arah jendela agar warga tersebut melihat lokasi gedung sebelah',
+            'Meminta warga tersebut menelepon keluarganya untuk menjemput',
+            'Menyuruhnya membaca petunjuk arah di halaman depan kompleks perkantoran'
+          ], [1, 5, 3, 2, 4], 'Kepedulian ekstra terhadap warga lansia mencerminkan kualitas pelayanan publik yang berorientasi pada kepuasan masyarakat (B=5, E=4, C=3, D=2, A=1).', 271),
+          mkSkQ('TKP', 'Pelayanan Publik Luring (Arsip 25)', 'Dalam pelaksanaan pelayanan terpadu keliling di kecamatan terpencil, Gaetano Castrovilli mendapati jaringan internet seluler tidak stabil sehingga aplikasi pendaftaran daring sulit diakses. Solusi taktis yang diambil Castrovilli adalah...', [
+            'Segera beralih menggunakan formulir pendaftaran luring (offline) untuk mencatat data warga dan menginputnya ke sistem saat kembali ke kantor',
+            'Menutup layanan keliling lebih awal dan meminta warga datang ke kantor kabupaten',
+            'Menunggu hingga sinyal internet kembali normal meskipun warga sudah mengantre lama',
+            'Hanya melayani warga yang membawa kartu jaringan seluler dengan sinyal kuat',
+            'Mengembalikan seluruh berkas warga tanpa kepastian jadwal layanan berikutnya'
+          ], [5, 2, 4, 3, 1], 'Adaptabilitas menggunakan metode pencatatan luring sementara memastikan hak layanan warga tetap terpenuhi.', 272),
+          mkSkQ('TKP', 'Jejaring Kerja Lintas Sektor (Arsip 25)', 'Wilfried Gnonto ditunjuk mewakili dinasnya dalam gugus tugas lintas kementerian untuk penanganan stunting. Pada rapat perdana, setiap perwakilan instansi cenderung menonjolkan program masing-masing tanpa rencana integrasi yang jelas. Langkah konstruktif yang diusulkan Gnonto adalah...', [
+            'Mengusulkan pemetaan irisan sasaran penerima manfaat agar program tiap instansi saling melengkapi di lokasi yang sama',
+            'Mengikuti alur rapat tanpa memberikan usulan karena masih merupakan pertemuan awal',
+            'Meminta dinasnya ditetapkan sebagai koordinator tunggal seluruh anggaran gugus tugas',
+            'Fokus menjalankan program dinasnya sendiri tanpa perlu berkoordinasi lagi',
+            'Mengusulkan pengurangan jumlah anggota gugus tugas agar rapat lebih singkat'
+          ], [5, 4, 1, 2, 3], 'Jejaring kerja lintas sektor membutuhkan pemetaan peran dan sinergi sasaran agar program berdampak optimal.', 273),
+          mkSkQ('TKP', 'Jejaring Kerja Antargenerasi (Arsip 25)', 'Alberto Gilardino memimpin tim kerja yang beranggotakan pegawai senior dan pegawai baru. Terjadi ketegangan karena pegawai baru mengusulkan perubahan alur kerja digital yang dianggap terlalu cepat oleh pegawai senior. Sikap Gilardino adalah...', [
+            'Memfasilitasi dialog terbuka untuk menggabungkan pengalaman substantif pegawai senior dengan keterampilan digital pegawai baru',
+            'Memenangkan usulan pegawai baru dan mengabaikan kekhawatiran pegawai senior',
+            'Membatalkan seluruh ide pembaruan demi menjaga kenyamanan pegawai senior',
+            'Memisahkan kelompok kerja senior dan junior pada proyek yang berbeda',
+            'Meminta kedua belah pihak menyelesaikan perbedaan pendapat di luar jam kerja'
+          ], [5, 3, 2, 4, 1], 'Sinergi antargenerasi menggabungkan kebijaksanaan pengalaman dan inovasi teknologi.', 274),
+          mkSkQ('TKP', 'Sosial Budaya (Arsip 25)', 'Giuseppe Bergomi bertugas melakukan sosialisasi program kesehatan reproduksi dan gizi remaja di lingkungan masyarakat yang masih menganggap topik tersebut tabu dibicarakan secara terbuka. Pendekatan sosial budaya yang paling tepat adalah...', [
+            'Menggandeng tokoh agama, tokoh adat, dan kader posyandu setempat untuk menyampaikan materi dengan bahasa yang santun dan selaras dengan norma budaya lokal',
+            'Tetap menggunakan materi presentasi medis yang vulgar tanpa penyesuaian budaya',
+            'Membatalkan sosialisasi di wilayah tersebut karena dianggap sulit menerima perubahan',
+            'Mewajibkan seluruh warga hadir tanpa menjelaskan tujuan kegiatan sebelumnya',
+            'Mengkritik pola pikir masyarakat setempat sebagai penghambat kemajuan'
+          ], [5, 3, 2, 4, 1], 'Melibatkan tokoh kunci lokal dan mengemas pesan sesuai norma budaya meningkatkan penerimaan program publik.', 275),
+          mkSkQ('TKP', 'Toleransi Sosial Budaya (Arsip 25)', 'Di ruang kerja Franco Baresi, terdapat rekan kerja yang menjalankan ibadah puasa sunah sehingga tidak ikut makan siang bersama saat acara syukuran proyek tim. Sikap Baresi yang mencerminkan toleransi sosial budaya adalah...', [
+            'Menghormati ibadah rekan tersebut dan menyiapkan paket makanan terpisah yang dapat dibawa pulang untuk berbuka puasa',
+            'Memaksa rekan tersebut membatalkan puasanya demi menghargai kebersamaan tim',
+            'Membatalkan acara makan siang tim secara mendadak',
+            'Menyindir rekan tersebut sebagai orang yang kurang kompak dalam pergaulan kantor',
+            'Tidak mengundang rekan tersebut dalam acara syukuran berikutnya'
+          ], [5, 1, 4, 2, 3], 'Penghormatan tulus terhadap praktik ibadah rekan kerja memperkuat kerukunan di lingkungan kerja.', 276),
+          mkSkQ('TKP', 'Adaptasi TIK & AI (Arsip 25)', 'Vincenzo Montella memanfaatkan perangkat kecerdasan buatan generatif (generative AI) untuk membantu menyusun kerangka awal draf artikel sosialisasi kebijakan publik. Prinsip penggunaan teknologi yang paling bertanggung jawab adalah...', [
+            'Memverifikasi ulang seluruh fakta, regulasi, dan akurasi data hasil keluaran AI secara kritis serta menyuntingnya agar sesuai standar bahasa dan etika instansi, tanpa memasukkan data rahasia negara ke sistem publik',
+            'Menyalin mentah-mentah seluruh teks hasil AI dan langsung memublikasikannya atas nama instansi',
+            'Mengunggah dokumen rahasia negara ke platform AI publik agar diringkas secara otomatis',
+            'Melarang total penggunaan teknologi AI di lingkungan kantor karena dianggap tidak etis',
+            'Mengandalkan AI untuk mengambil keputusan administratif penetapan penerima bantuan sosial tanpa verifikasi manusia'
+          ], [5, 3, 1, 4, 2], 'Adaptasi terhadap AI menuntut literasi kritis, verifikasi fakta (human-in-the-loop), dan perlindungan kerahasiaan data negara.', 277),
+          mkSkQ('TKP', 'Adaptasi TIK Keamanan Siber (Arsip 25)', 'Antonio Cassano mendapati adanya upaya pengelabuan (phishing) melalui surel yang mengatasnamakan admin sistem kepegawaian dan meminta pegawai memperbarui kata sandi melalui tautan eksternal mencurigakan. Tindakan Cassano adalah...', [
+            'Tidak mengeklik tautan tersebut, memeriksa alamat domain pengirim secara teliti, dan segera melaporkan surel tersebut ke tim tanggap insiden siber (CSIRT) instansi',
+            'Mengeklik tautan tersebut untuk mengecek apakah tampilan halamannya mirip portal resmi',
+            'Meneruskan surel tersebut ke grup percakapan kantor tanpa memberikan peringatan',
+            'Mengisi data lama pada tautan tersebut untuk menguji keamanannya',
+            'Menghapus surel tersebut diam-diam tanpa melapor ke tim TI'
+          ], [5, 2, 3, 1, 4], 'Kewaspadaan terhadap phishing dan pelaporan cepat ke tim keamanan siber melindungi seluruh jaringan instansi.', 278),
+          mkSkQ('TKP', 'Anti-Radikalisme (Arsip 25)', 'Pierluigi Casiraghi mendengar seorang rekan kerja dalam diskusi santai menyebarkan narasi intoleran yang merendahkan kelompok agama tertentu serta menganggap sistem demokrasi Pancasila bertentangan dengan keyakinannya. Sikap Casiraghi yang mencerminkan semangat anti-radikalisme adalah...', [
+            'Meluruskan pandangan tersebut secara tenang dan berargumentasi berdasarkan nilai kebangsaan ASN, serta melaporkan indikasi radikalisme kepada atasan/unit pembinaan kepegawaian jika berlanjut',
+            'Diam saja dan berpura-pura tidak mendengar agar hubungan pertemanan tetap terjaga',
+            'Ikut menyetujui pernyataan tersebut agar dianggap sejalan dengan rekan kerja',
+            'Menyebarkan rekaman pembicaraan tersebut ke media sosial untuk mempermalukan rekannya',
+            'Mengajak rekan-rekan lain memboikot seluruh pekerjaan yang melibatkan pegawai tersebut'
+          ], [5, 4, 1, 2, 3], 'Kewaspadaan dini terhadap paham radikal/intoleran di lingkungan ASN dilakukan melalui dialog konstruktif dan jalur pembinaan resmi.', 279),
+          mkSkQ('TKP', 'Profesionalisme & Anti-Radikalisme (Arsip 25)', 'Walter Zenga menemukan adanya ajakan penggalangan dana di lingkungan kantor untuk organisasi kemasyarakatan yang status badan hukumnya telah dicabut pemerintah karena terbukti menganut paham ekstremisme kekerasan. Tindakan Zenga adalah...', [
+            'Menolak berpartisipasi, mengingatkan rekan kerja mengenai status hukum organisasi tersebut, dan melaporkannya kepada pejabat pembina kepegawaian/keamanan internal',
+            'Menyumbang dalam jumlah kecil sekadar untuk menghormati rekan yang mengajak',
+            'Membiarkan aktivitas penggalangan dana tersebut berjalan bebas di ruang kerja',
+            'Mengkritik keputusan pemerintah yang mencabut izin organisasi tersebut',
+            'Ikut menyebarkan poster penggalangan dana ke grup pegawai instansi lain'
+          ], [5, 3, 4, 2, 1], 'Memutus dukungan finansial dan penyebaran jaringan organisasi terlarang merupakan langkah krusial pencegahan radikalisme.', 280)
+        ];
+
+        // ---- PAKET SK #2: ARSIP 26 (30 SOAL: 10 TWK + 10 TIU + 10 TKP) ----
+        const sk26 = [
+          mkSkQ('TWK', 'Integritas & Konflik Kepentingan (Arsip 26)', 'Franco Causio bertugas sebagai anggota tim seleksi penerimaan pegawai non-ASN. Ketika mengetahui salah satu peserta yang mendaftar adalah keponakannya sendiri, Causio segera mengajukan surat pengunduran diri dari kepanitiaan seleksi dan melaporkannya kepada pimpinan. Tindakan Causio merupakan praktik baik dalam...', [
+            'Pencegahan konflik kepentingan (conflict of interest) untuk menjaga objektivitas seleksi',
+            'Penghindaran tanggung jawab pekerjaan saat beban kepanitiaan meningkat',
+            'Sikap tidak peduli terhadap masa depan karier anggota keluarga besar',
+            'Ketidakmampuan memisahkan penilaian profesional dan hubungan keluarga',
+            'Strategi agar keponakannya mendapatkan perlakuan khusus dari panitia lain'
+          ], 0, 'Mendeklarasikan dan menarik diri dari proses pengambilan keputusan yang melibatkan keluarga adalah standar emas pencegahan konflik kepentingan.', 2601),
+          mkSkQ('TWK', 'Bela Negara Nonmiliter (Arsip 26)', 'Bela negara dalam spektrum ancaman nonmiliter seperti krisis pangan, pandemi penyakit menular, dan serangan siber menuntut keterlibatan aktif seluruh komponen bangsa melalui...', [
+            'Sinergi lintas profesi dan peningkatan ketahanan masyarakat di bidang kesehatan, pangan, serta keamanan digital',
+            'Wajib militer penuh bagi seluruh aparatur sipil negara dan mahasiswa',
+            'Penutupan seluruh akses perdagangan internasional dan pariwisata',
+            'Pengalihan seluruh anggaran pendidikan untuk pembelian alat utama sistem persenjataan',
+            'Pembatasan aktivitas penelitian ilmiah di perguruan tinggi negeri'
+          ], 0, 'Ancaman nonmiliter dihadapi dengan ketahanan nasional di bidang nonpertahanan melalui pengabdian sesuai profesi.', 2602),
+          mkSkQ('TWK', 'Wawasan Nusantara (Arsip 26)', 'Konsepsi Wawasan Nusantara memandang kepulauan Indonesia yang dipisahkan oleh laut sebagai...', [
+            'Satu kesatuan wilayah yang utuh di mana laut berfungsi sebagai penghubung, bukan pemisah antarpulau',
+            'Wilayah-wilayah otonom yang masing-masing memiliki kedaulatan perairan terpisah',
+            'Kawasan strategis yang hanya berfokus pada pembangunan pulau-pulau berpenduduk padat',
+            'Zona penyangga maritim yang pengelolaan sumber dayanya diserahkan kepada negara tetangga',
+            'Kumpulan wilayah administrasi yang dipersatukan hanya oleh jalur transportasi udara'
+          ], 0, 'Deklarasi Djuanda 1957 menegaskan bahwa laut di antara pulau-pulau Indonesia adalah penghubung yang menyatukan wilayah NKRI.', 2603),
+          mkSkQ('TWK', 'Fungsi DPR Pasal 20A (Arsip 26)', 'Berdasarkan Pasal 20A ayat (1) UUD NRI Tahun 1945, Dewan Perwakilan Rakyat memiliki tiga fungsi konstitusional utama, yaitu...', [
+            'Fungsi legislasi, fungsi anggaran, dan fungsi pengawasan',
+            'Fungsi eksekutif, fungsi yudikatif, dan fungsi federatif',
+            'Fungsi pemeriksaan keuangan, fungsi peradilan konstitusi, dan fungsi diplomasi',
+            'Fungsi penetapan kabinet, fungsi pengelolaan moneter, dan fungsi pertahanan',
+            'Fungsi penyidikan tindak pidana, fungsi penuntutan, dan fungsi eksekusi putusan'
+          ], 0, 'Pasal 20A ayat (1) UUD NRI Tahun 1945 secara tegas menetapkan tiga fungsi DPR: legislasi, anggaran, dan pengawasan.', 2604),
+          mkSkQ('TWK', 'Wewenang DPD Pasal 22D (Arsip 26)', 'Menurut Pasal 22D UUD NRI Tahun 1945, Dewan Perwakilan Daerah (DPD) berwenang mengajukan rancangan undang-undang kepada DPR yang berkaitan dengan hal-hal berikut, KECUALI...', [
+            'Otonomi daerah dan hubungan pusat dan daerah',
+            'Pembentukan dan pemekaran serta penggabungan daerah',
+            'Pengelolaan sumber daya alam dan sumber daya ekonomi lainnya',
+            'Perimbangan keuangan pusat dan daerah',
+            'Pernyataan perang, perdamaian, dan perjanjian internasional'
+          ], 4, 'Pernyataan perang, perdamaian, dan perjanjian internasional merupakan kewenangan Presiden dengan persetujuan DPR (Pasal 11), bukan ranah RUU usulan DPD.', 2605),
+          mkSkQ('TWK', 'Kekuasaan Kehakiman Pasal 24 (Arsip 26)', 'Kekuasaan kehakiman di Indonesia menurut Pasal 24 ayat (1) UUD NRI Tahun 1945 merupakan kekuasaan yang merdeka untuk menyelenggarakan peradilan guna menegakkan hukum dan keadilan. Makna "kekuasaan yang merdeka" adalah...', [
+            'Bebas dari campur tangan atau intervensi lembaga eksekutif, legislatif, maupun pihak luar mana pun dalam memutus perkara',
+            'Hakim berwenang memutus perkara berdasarkan keyakinan pribadi tanpa terikat undang-undang',
+            'Putusan pengadilan tidak perlu disertai pertimbangan hukum yang terbuka bagi publik',
+            'Lembaga peradilan tidak tunduk pada pengawasan kode etik profesi hakim',
+            'Setiap putusan pengadilan dapat dibatalkan oleh Presiden melalui keputusan presiden'
+          ], 0, 'Kemandirian kekuasaan kehakiman (judicial independence) menjamin hakim memutus perkara secara objektif berdasarkan hukum dan keadilan tanpa intervensi kekuasaan lain.', 2606),
+          mkSkQ('TWK', 'Kalimat Efektif (Arsip 26)', 'Manakah kalimat berikut yang memenuhi kaidah kalimat efektif?', [
+            'Giancarlo Antognoni menjelaskan mengenai langkah-langkah mitigasi bencana banjir kepada warga.',
+            'Dalam rapat koordinasi kemarin membahas tentang strategi pengendalian inflasi pangan daerah.',
+            'Seluruh pegawai yang mana belum mengumpulkan laporan kinerja agar segera menyerahkannya.',
+            'Kementerian terkait menyusun peta jalan transisi energi bersih guna menekan emisi karbon nasional.',
+            'Meskipun anggaran terbatas, namun pelayanan kesehatan dasar tetap berjalan dengan optimal.'
+          ], 3, 'Kalimat D lugas, hemat, dan berstruktur lengkap. Opsi A mubazir "menjelaskan mengenai"; B tanpa subjek; C "yang mana"; E konjungsi ganda "Meskipun... namun".', 2607),
+          mkSkQ('TWK', 'Tanda Hubung EYD V (Arsip 26)', 'Penulisan tanda hubung (-) yang tepat sesuai kaidah EYD V terdapat pada kalimat...', [
+            'Bruno Giordano meraih peringkat ke 2 dalam kompetisi inovasi pelayanan publik tingkat nasional.',
+            'Kegiatan bimbingan teknis tersebut dilaksanakan pada tanggal 15-17 Oktober 2026 di Surabaya.',
+            'Seluruh dokumen arsip kepegawaian tahun 1990an sedang dalam proses digitalisasi bertahap.',
+            'Peringatan hari ulang tahun ke-81 kemerdekaan Republik Indonesia berlangsung dengan khidmat.',
+            'Para peserta rapat saling bersalam-salaman setelah menyepakati poin perjanjian kerja sama.'
+          ], 3, 'Penulisan "ke-81" menggunakan tanda hubung dengan tepat. A seharusnya "ke-2"; B rentang tanggal pakai tanda pisah (–); C "1990-an"; E "saling bersalam-salaman" pleonasme.', 2608),
+          mkSkQ('TWK', 'Kata Berimbuhan Tidak Baku (Arsip 26)', 'Kata berimbuhan yang penulisannya TIDAK baku terdapat pada kalimat...', [
+            'Alessandro Altobelli memublikasikan hasil penelitiannya di jurnal administrasi publik terakreditasi.',
+            'Tim pemeriksa sedang mengklasifikasikan berkas pengaduan masyarakat berdasarkan tingkat urgensinya.',
+            'Panitia seleksi telah mensosialisasikan jadwal pelaksanaan ujian kepada seluruh peserta.',
+            'Kebijakan baru tersebut diharapkan mampu memengaruhi peningkatan kualitas layanan kesehatan.',
+            'Pemerintah terus berupaya menyukseskan program swasembada pangan nasional.'
+          ], 2, 'Kata dasar "sosialisasi" berawalan huruf "s" yang luluh ketika mendapat awalan meN-, sehingga bentuk bakunya adalah "menyosialisasikan", bukan "mensosialisasikan".', 2609),
+          mkSkQ('TWK', 'Singkatan & Akronim EYD V (Arsip 26)', 'Manakah penulisan singkatan dan akronim yang tepat sesuai kaidah EYD V?', [
+            'Rapat koordinasi tersebut dihadiri oleh perwakilan Bappenas, Kemendagri, dan Pemda setempat.',
+            'Seluruh peserta wajib melampirkan fotokopi K.T.P. dan ijazah terakhir yang telah dilegalisasi.',
+            'Surat keputusan itu ditandatangani a/n Kepala Badan Kepegawaian Daerah.',
+            'Pengiriman paket dokumen melalui jasa ekspedisi memakan waktu sekitar 3 s/d 4 hari kerja.',
+            'Rapat evaluasi anggaran akan dimulai pada pukul 09.00 W.I.B. di ruang rapat utama.'
+          ], 0, 'Akronim nama lembaga (Bappenas, Kemendagri, Pemda) diawali huruf kapital lalu huruf kecil. Kesalahan lain: B "KTP"; C "a.n."; D "s.d."; E "WIB".', 2610),
+          // 10 TIU Arsip 26
+          mkSkQ('TIU', 'Silogisme Modus Tollens (Arsip 26)', 'Jika anggaran pemeliharaan jalan desa dicairkan tepat waktu, maka perbaikan jalan selesai sebelum musim hujan. Jika perbaikan jalan selesai sebelum musim hujan, maka distribusi hasil panen warga berjalan lancar. Faktanya, distribusi hasil panen warga tidak berjalan lancar. Simpulan yang paling tepat adalah...', [
+            'Anggaran pemeliharaan jalan desa tidak dicairkan tepat waktu.',
+            'Perbaikan jalan selesai sebelum musim hujan tetapi tidak dimanfaatkan warga.',
+            'Anggaran pemeliharaan jalan desa dicairkan tepat waktu namun jumlahnya kurang.',
+            'Musim hujan datang lebih awal dari perkiraan badan meteorologi.',
+            'Warga desa tidak menggunakan jalan tersebut untuk distribusi panen.'
+          ], 0, 'Modus tollens berantai: (P → Q) dan (Q → R), diketahui ~R, maka ~P (Anggaran pemeliharaan jalan desa tidak dicairkan tepat waktu).', 2611),
+          mkSkQ('TIU', 'Penalaran Induktif (Arsip 26)', 'Observasi pola konsumsi energi pada empat gedung perkantoran selama 6 bulan menunjukkan bahwa Gedung I dan II yang memasang sensor pencahayaan otomatis serta mengatur suhu AC pada 25°C berhasil menurunkan tagihan listrik 22% dan 24%, sedangkan Gedung III dan IV tanpa pengaturan tersebut mengalami kenaikan tagihan 5% dan 7%. Generalisasi induktif yang paling tepat adalah...', [
+            'Pengaturan suhu pendingin ruangan secara terukur dan penggunaan sensor lampu otomatis efektif menekan konsumsi listrik gedung perkantoran.',
+            'Seluruh gedung perkantoran wajib mematikan pendingin ruangan selama jam kerja berlangsung.',
+            'Kenaikan tagihan listrik pada Gedung III dan IV disebabkan oleh kerusakan instalasi kabel utama.',
+            'Sensor pencahayaan otomatis hanya dapat dipasang pada gedung perkantoran berlantai lebih dari lima.',
+            'Penghematan energi listrik tidak berpengaruh terhadap efisiensi biaya operasional kantor.'
+          ], 0, 'Penalaran induktif menyimpulkan pola umum dari perbandingan empiris keempat gedung tersebut.', 2612),
+          mkSkQ('TIU', 'Penalaran Analitis Urutan (Arsip 26)', 'Dalam jadwal wawancara lima calon pimpinan proyek (Vierchowod, Cabrini, Antognoni, Graziani, Giordano): Cabrini diwawancarai lebih awal daripada Graziani, tetapi setelah Antognoni; Vierchowod pada urutan paling akhir; Giordano tepat sebelum Antognoni. Siapakah peserta yang diwawancarai pada urutan ketiga?', [
+            'Pietro Vierchowod', 'Antonio Cabrini', 'Giancarlo Antognoni', 'Francesco Graziani', 'Bruno Giordano'
+          ], 1, 'Urutan 5 = Vierchowod. Urutan 1–4 wajib: 1. Giordano, 2. Antognoni, 3. Cabrini, 4. Graziani, 5. Vierchowod. Urutan ketiga adalah Antonio Cabrini.', 2613),
+          mkSkQ('TIU', 'Berhitung Cepat (Arsip 26)', 'Hasil dari 87,5% × 160 - (4/7) × 168 + 11² adalah...', [
+            '155', '165', '175', '185', '195'
+          ], 1, '87,5% = 7/8 → (7/8)×160 = 140. Lalu (4/7)×168 = 96. Kemudian 11² = 121. Jadi 140 - 96 + 121 = 165.', 2614),
+          mkSkQ('TIU', 'Deret Angka (Arsip 26)', 'Deret angka: 2, 8, 4, 16, 8, 32, 16, ...', [
+            '32', '48', '64', '72', '80'
+          ], 2, 'Pola berselang-seling: ×4, lalu ÷2. Setelah 32 ÷ 2 = 16, langkah berikutnya adalah 16 × 4 = 64.', 2615),
+          mkSkQ('TIU', 'Aritmetika Sosial Bunga (Arsip 26)', 'Alessandro Altobelli menabung dana pendidikan anak sebesar Rp15.000.000,00 di bank dengan bunga tunggal 6% per tahun. Berapakah total tabungan Altobelli setelah 8 bulan?', [
+            'Rp15.450.000,00', 'Rp15.500.000,00', 'Rp15.600.000,00', 'Rp15.750.000,00', 'Rp15.900.000,00'
+          ], 2, 'Bunga 8 bulan = (8/12) × 6% × 15.000.000 = 4% × 15.000.000 = Rp600.000,00. Total tabungan = Rp15.600.000,00.', 2616),
+          mkSkQ('TIU', 'Perbandingan Senilai (Arsip 26)', 'Suatu tim verifikator beranggotakan 8 orang mampu memeriksa 320 berkas dalam waktu 4 jam. Jika ditambahkan 4 verifikator baru dengan kecepatan kerja yang sama, berapa berkas yang dapat diperiksa dalam waktu 6 jam?', [
+            '600 berkas', '640 berkas', '720 berkas', '800 berkas', '960 berkas'
+          ], 2, 'Kecepatan 1 orang = 320 / (8 × 4) = 10 berkas/jam. Dengan 12 orang selama 6 jam = 12 × 10 × 6 = 720 berkas.', 2617),
+          mkSkQ('TIU', 'Peluang (Arsip 26)', 'Dalam sebuah kantong terdapat 5 bola merah, 4 bola biru, dan 3 bola kuning. Jika diambil 1 bola secara acak, berapakah peluang terambilnya bola berwarna merah atau kuning?', [
+            '1/3', '1/2', '2/3', '3/4', '5/6'
+          ], 2, 'Total bola = 5 + 4 + 3 = 12. Bola merah atau kuning = 5 + 3 = 8. Peluang = 8/12 = 2/3.', 2618),
+          mkSkQ('TIU', 'Penalaran Matriks XOR (Arsip 26)', 'Dalam matriks simbol 3×3, setiap baris mengikuti aturan XOR Visual (garis yang muncul di kedua kolom pertama hilang di kolom ketiga, sedangkan garis yang hanya muncul di salah satu kolom tetap dipertahankan): Kolom 1 Baris 3 berisi bentuk "+" (vertikal + horizontal), Kolom 2 Baris 3 berisi garis horizontal tunggal ("—"). Simbol yang tepat pada Kolom 3 Baris 3 adalah...', [
+            'Garis vertikal tunggal ("|")', 'Bentuk "+" utuh', 'Garis horizontal tunggal ("—")', 'Kotak kosong tanpa garis', 'Tanda silang ("×")'
+          ], 0, 'Garis horizontal muncul di Kolom 1 dan Kolom 2 sehingga saling meniadakan; garis vertikal hanya ada di Kolom 1 sehingga tersisa di Kolom 3.', 2619),
+          mkSkQ('TIU', 'Spasial Lipatan Kertas (Arsip 26)', 'Selembar kertas berbentuk persegi dilipat menjadi dua secara vertikal (kanan ke kiri), lalu dilipat lagi menjadi dua secara horizontal (atas ke bawah). Kemudian sudut lipatan yang tertutup (pusat kertas) digunting membentuk seperempat lingkaran kecil. Ketika kertas dibuka kembali sepenuhnya, lubang yang terbentuk di bagian tengah kertas berbentuk...', [
+            '1 lingkaran utuh di tengah kertas', '4 lingkaran kecil di keempat sudut kertas', '2 setengah lingkaran di tepi kiri dan kanan', '1 persegi panjang di bagian bawah', '4 segitiga kecil di sisi luar'
+          ], 0, 'Memotong seperempat lingkaran pada titik pusat lipatan lipat-empat akan membuka menjadi 1 lingkaran utuh tepat di pusat simetri kertas.', 2620),
+          // 10 TKP Arsip 26 (Skala 1–5 asli PDF)
+          mkSkQ('TKP', 'Pelayanan Publik (Arsip 26)', 'Marco Tardelli bertugas di loket pengesahan dokumen kependudukan. Menjelang jam istirahat siang, masih ada tiga warga yang sedang mengantre setelah menempuh perjalanan jauh dari kecamatan luar. Sikap Tardelli yang paling tepat adalah...', [
+            'Menyelesaikan pelayanan bagi ketiga warga tersebut terlebih dahulu dengan ramah sebelum bergantian beristirahat',
+            'Menutup loket tepat pukul 12.00 dan meminta mereka menunggu selama satu jam',
+            'Meminta rekan bagian kebersihan menjaga loket sementara dirinya makan siang',
+            'Memproses satu berkas saja dan menunda dua berkas lainnya hingga besok',
+            'Menyuruh warga menitipkan berkas tanpa tanda terima resmi'
+          ], [5, 4, 1, 3, 2], 'Komitmen menyelesaikan pelayanan bagi masyarakat yang sudah hadir di antrean mencerminkan dedikasi pelayanan publik.', 2621),
+          mkSkQ('TKP', 'Service Recovery (Arsip 26)', 'Francesco Graziani menerima pengaduan seorang warga yang merasa dirugikan oleh kesalahan input nomor induk pada kartu layanan daerah. Sikap Graziani yang paling profesional adalah...', [
+            'Meminta maaf dengan tulus, segera memverifikasi dokumen asli warga, dan menerbitkan kartu perbaikan pada hari yang sama tanpa pungutan biaya',
+            'Meminta warga mengisi formulir keberatan tertulis dan menunggu proses selama dua minggu',
+            'Menyalahkan warga karena tidak memeriksa ulang kartu saat pertama kali dicetak',
+            'Menyarankan warga menggunakan kartu yang salah tersebut selama masih terbaca',
+            'Meminta warga mengurus surat pengantar baru dari kelurahan'
+          ], [5, 4, 1, 2, 3], 'Pemulihan layanan (service recovery) yang cepat dan tanpa membebani warga memperbaiki kepercayaan masyarakat.', 2622),
+          mkSkQ('TKP', 'Inovasi Layanan (Arsip 26)', 'Gabriele Oriali menemukan bahwa formulir permohonan bantuan usaha kecil di instansinya masih meminta lampiran surat keterangan yang sebenarnya datanya sudah terintegrasi dalam sistem kependudukan. Langkah perbaikan yang diusulkan Oriali adalah...', [
+            'Mengusulkan penyederhanaan persyaratan dengan memanfaatkan integrasi data NIK sehingga pemohon tidak perlu mengurus surat pengantar berulang',
+            'Tetap mempertahankan seluruh persyaratan lama agar berkas terlihat tebal dan lengkap',
+            'Mewajibkan pemohon melampirkan fotokopi dokumen sebanyak lima rangkap',
+            'Menghapus seluruh tahapan verifikasi data pemohon tanpa pengecekan sistem',
+            'Meminta pemohon mencetak sendiri data kependudukannya di warung internet'
+          ], [5, 3, 2, 1, 4], 'Pemangkasan syarat administratif yang tumpang tindih melalui integrasi data mewujudkan birokrasi yang lincah dan melayani.', 2623),
+          mkSkQ('TKP', 'Jejaring Kerja Data (Arsip 26)', 'Dalam penyusunan kajian pengembangan kawasan ekonomi khusus, Alessandro Altobelli membutuhkan data sekunder dari dinas perindustrian dan badan pusat statistik daerah. Cara membangun kolaborasi data yang paling profesional adalah...', [
+            'Mengajukan permohonan data resmi disertai penjelasan tujuan kajian, menjamin kerahasiaan data mikro, dan membagikan hasil akhir kajian kepada instansi penyedia data',
+            'Meminta data secara informal melalui pesan singkat tanpa surat pengantar',
+            'Menggunakan data perkiraan dari media massa agar tidak perlu berkoordinasi dengan instansi lain',
+            'Mendesak staf pengolah data instansi lain agar mengirimkan data di luar prosedur',
+            'Mengkritik instansi lain dalam forum rapat karena dianggap lambat menyediakan data'
+          ], [5, 4, 2, 3, 1], 'Etika pertukaran data antarinstansi dan prinsip timbal balik (sharing results) memperkuat jejaring kerja kelembagaan.', 2624),
+          mkSkQ('TKP', 'Jejaring Kerja & Kerahasiaan (Arsip 26)', 'Giuseppe Bergomi memiliki rekan kerja dari kementerian lain yang sering bertukar informasi mengenai pembaruan regulasi teknis. Suatu hari, rekan tersebut menanyakan informasi internal yang termasuk kategori dokumen rahasia yang belum dipublikasikan. Sikap Bergomi adalah...', [
+            'Menolak secara santun dengan menjelaskan bahwa dokumen tersebut masih bersifat rahasia negara, serta menawarkan untuk membagikan rilis resminya segera setelah diumumkan',
+            'Memberikan salinan dokumen tersebut dengan syarat tidak disebarkan kepada orang lain',
+            'Memutus hubungan komunikasi dengan rekan tersebut karena dianggap tidak etis',
+            'Menceritakan isi pokok dokumen tersebut secara lisan melalui telepon',
+            'Mengirimkan dokumen tersebut melalui akun surel pribadi'
+          ], [5, 2, 4, 3, 1], 'Jejaring kerja yang profesional tetap menjunjung tinggi batas kerahasiaan informasi dan kepatuhan hukum.', 2625),
+          mkSkQ('TKP', 'Sosial Budaya & Kearifan Lokal (Arsip 26)', 'Alessandro Costacurta ditugaskan memimpin proyek pembangunan pasar rakyat di sebuah daerah yang masyarakatnya memiliki hari pasaran adat tertentu dan pantangan mendirikan bangunan pada hari-hari sakral setempat. Sikap Costacurta yang bijak adalah...', [
+            'Berdiskusi dengan tokoh adat setempat untuk menyelaraskan jadwal peletakan batu pertama dan jam operasional pasar dengan kearifan lokal tanpa mengurangi standar konstruksi',
+            'Mengabaikan aturan hari adat tersebut karena proyek menggunakan anggaran negara',
+            'Memindahkan lokasi pembangunan pasar ke luar wilayah kecamatan tanpa musyawarah',
+            'Meminta tokoh adat mengubah kalender adat masyarakat demi kelancaran proyek',
+            'Menunda proyek hingga seluruh tradisi lokal di wilayah tersebut ditinggalkan warga'
+          ], [5, 3, 4, 2, 1], 'Harmoni antara pembangunan fisik dan penghormatan terhadap kearifan lokal memastikan dukungan penuh masyarakat.', 2626),
+          mkSkQ('TKP', 'Sosial Budaya Keberagaman (Arsip 26)', 'Di kantor tempat Mauro Tassotti bekerja, terdapat pegawai dari berbagai latar belakang agama dan suku. Ketika menyusun jadwal rapat kerja atau kegiatan luar kantor (gathering), pertimbangan sosial budaya yang harus diutamakan Tassotti adalah...', [
+            'Memastikan waktu kegiatan tidak berbenturan dengan jadwal ibadah wajib serta menyediakan pilihan konsumsi yang sesuai dengan ketentuan keyakinan seluruh pegawai',
+            'Menetapkan jadwal berdasarkan suara terbanyak tanpa memperhatikan waktu ibadah kelompok minoritas',
+            'Mengadakan kegiatan pada hari besar keagamaan salah satu kelompok agar libur kerja tidak terganggu',
+            'Mewajibkan seluruh pegawai mengikuti seluruh rangkaian acara tanpa pengecualian ibadah',
+            'Menyerahkan pengaturan konsumsi kepada vendor tanpa mengecek kehalalan dan keragaman menu'
+          ], [5, 3, 1, 2, 4], 'Sensitivitas terhadap kebutuhan ibadah dan aturan konsumsi rekan kerja mencerminkan penghormatan keberagaman.', 2627),
+          mkSkQ('TKP', 'Adaptasi TIK & Kolaborasi (Arsip 26)', 'Dalam rapat kerja hibrida, bagaimana seharusnya peserta mengoptimalkan pengelolaan dokumen bersama berbasis cloud agar aman dan efisien?', [
+            'Mengatur hak akses dokumen sesuai peran (lihat/sunting), mengaktifkan riwayat versi, dan memastikan hanya akun resmi instansi yang dapat mengakses dokumen sensitif',
+            'Membagikan tautan terbuka bagi siapa saja di internet agar mudah diakses tanpa login',
+            'Tetap mengirim lampiran versi revisi berulang kali lewat chat pribadi tanpa kontrol versi',
+            'Menolak menggunakan penyimpanan cloud dan hanya menyimpan file di flashdisk pribadi',
+            'Membiarkan semua orang menghapus file master tanpa cadangan'
+          ], [5, 2, 3, 4, 1], 'Pengelolaan hak akses kolaborasi awan yang terstruktur meningkatkan efisiensi sekaligus menjaga keamanan data.', 2628),
+          mkSkQ('TKP', 'Profesionalisme Rekonsiliasi Data (Arsip 26)', 'Gabriele Oriali menemukan adanya perbedaan angka antara laporan realisasi fisik proyek dan laporan realisasi keuangan yang disusun oleh dua staf berbeda sebelum dokumen tersebut ditandatangani pimpinan. Tindakan profesional Oriali adalah...', [
+            'Menahan sementara pengajuan tanda tangan pimpinan, memanggil kedua staf untuk melakukan rekonsiliasi data hingga sinkron, dan memastikan kebenaran dokumen sebelum disahkan',
+            'Tetap mengajukan dokumen tersebut kepada pimpinan agar proses pencairan dana tidak tertunda',
+            'Mengubah sendiri salah satu angka agar terlihat sama tanpa mengecek bukti transaksi',
+            'Menyalahkan kedua staf di hadapan pimpinan saat rapat berlangsung',
+            'Mengembalikan dokumen tanpa memberikan petunjuk bagian mana yang keliru'
+          ], [5, 2, 1, 3, 4], 'Ketelitian verifikasi dan rekonsiliasi data sebelum pengesahan melindungi pimpinan dan organisasi dari kesalahan administratif maupun hukum.', 2629),
+          mkSkQ('TKP', 'Anti-Radikalisme (Arsip 26)', 'Ketika mengelola media publikasi internal instansi, Anda menerima kiriman opini dari seorang pegawai yang memuat narasi intoleransi dan ujaran kebencian terhadap kelompok tertentu. Sikap Anda adalah...', [
+            'Menolak pemuatan konten tersebut sesuai pedoman etika publikasi instansi, memberikan penjelasan objektif kepada penulis, dan melaporkannya kepada pembina kepegawaian jika terdapat indikasi ekstremisme',
+            'Tetap memuatnya dengan alasan kebebasan berpendapat pegawai',
+            'Mengedit sedikit kalimatnya lalu menerbitkannya secara anonim',
+            'Membiarkannya di ruang draf tanpa memberi tahu siapa pun',
+            'Mengunggahnya di forum media sosial pribadi agar dikomentari warganet'
+          ], [5, 2, 3, 4, 1], 'Menutup ruang publikasi bagi narasi intoleransi dan ujaran kebencian merupakan wujud nyata sikap anti-radikalisme.', 2630)
+        ];
+
+        // ---- PAKET SK #3: ARSIP 27 (30 SOAL: 10 TWK + 10 TIU + 10 TKP) ----
+        const sk27 = [
+          mkSkQ('TWK', 'Integritas Pengadaan (Arsip 27)', 'Giuseppe Signori bertugas sebagai ketua panitia pengadaan jasa konsultansi TI. Salah satu peserta lelang mengajaknya bertemu secara pribadi di luar kantor disertai tawaran jamuan makan malam mewah untuk membahas spesifikasi teknis. Signori menolak pertemuan pribadi tersebut dan mengarahkan seluruh pertanyaan melalui forum resmi (aanwijzing). Sikap Signori mencerminkan...', [
+            'Integritas dan keadilan dalam menjaga transparansi serta kesetaraan perlakuan dalam pengadaan publik',
+            'Sikap kurang ramah terhadap mitra penyedia jasa teknologi informasi',
+            'Ketidakmampuan menjelaskan spesifikasi teknis secara mendalam di luar forum',
+            'Keinginan untuk mempersulit perusahaan lokal memenangkan lelang',
+            'Kepatuhan kaku yang menghambat komunikasi efektif antara panitia dan peserta'
+          ], 0, 'Menolak pertemuan informal yang berpotensi menimbulkan konflik kepentingan dan mengarahkan ke forum resmi menjaga keadilan dan integritas.', 2701),
+          mkSkQ('TWK', 'Nasionalisme Globalisasi (Arsip 27)', 'Dalam konteks globalisasi ekonomi dan budaya, sikap nasionalisme yang sehat bagi warga negara Indonesia diwujudkan dengan cara...', [
+            'Bersikap terbuka terhadap kemajuan ilmu pengetahuan dan kerja sama global dengan tetap berpegang pada jati diri dan kepentingan nasional',
+            'Menutup diri dari seluruh perkembangan teknologi dan budaya internasional',
+            'Mengadopsi seluruh nilai budaya asing tanpa penyaringan nilai-nilai Pancasila',
+            'Menganggap bangsa sendiri tidak memerlukan kerja sama dengan negara lain',
+            'Mengutamakan produk luar negeri karena dianggap selalu lebih berkualitas'
+          ], 0, 'Nasionalisme Indonesia bersifat terbuka namun selektif: menyerap kemajuan global untuk memperkuat daya saing bangsa tanpa kehilangan jati diri.', 2702),
+          mkSkQ('TWK', 'Konsistensi Integritas (Arsip 27)', 'Gianfranco Zola adalah seorang bendahara proyek penelitian yang menemukan adanya sisa dana pembelian alat tulis kantor sebesar Rp180.000,00. Meskipun nilainya kecil dan tidak terdeteksi dalam pemeriksaan awal, Zola tetap mencatatnya dalam buku kas dan menyetorkannya kembali ke kas negara. Tindakan Zola mencerminkan...', [
+            'Konsistensi integritas yang tidak memandang besar atau kecilnya nominal uang negara',
+            'Ketakutan berlebihan terhadap sanksi administratif dari atasan langsung',
+            'Ketidakmampuan merencanakan kebutuhan anggaran alat tulis kantor secara tepat',
+            'Upaya mendapatkan pujian dari bagian keuangan instansi',
+            'Sikap kaku yang memperumit penyusunan laporan pertanggungjawaban'
+          ], 0, 'Integritas sejati terlihat dari konsistensi berbuat jujur dalam perkara kecil maupun besar sekalipun tidak ada yang mengawasi.', 2703),
+          mkSkQ('TWK', 'Urusan Absolut Pusat (Arsip 27)', 'Dalam sistem otonomi daerah berdasarkan UUD NRI Tahun 1945, terdapat urusan pemerintahan absolut yang sepenuhnya menjadi kewenangan Pemerintah Pusat dan tidak didesentralisasikan kepada daerah, yaitu...', [
+            'Politik luar negeri, pertahanan, keamanan, yustisi, moneter dan fiskal nasional, serta agama',
+            'Pendidikan dasar, kesehatan masyarakat, pekerjaan umum, dan penataan ruang',
+            'Pengelolaan pariwisata daerah, koperasi, usaha kecil, dan kebudayaan lokal',
+            'Perlindungan lingkungan hidup tingkat kabupaten, perhubungan lokal, dan pertanian',
+            'Pemberdayaan masyarakat desa, administrasi kependudukan, dan ketenteraman umum'
+          ], 0, 'Enam urusan pemerintahan absolut Pemerintah Pusat meliputi politik luar negeri, pertahanan, keamanan, yustisi, moneter/fiskal nasional, dan agama.', 2704),
+          mkSkQ('TWK', 'Komisi Yudisial Pasal 24B (Arsip 27)', 'Menurut Pasal 24B ayat (1) UUD NRI Tahun 1945, Komisi Yudisial bersifat mandiri yang berwenang mengusulkan pengangkatan hakim agung dan mempunyai wewenang lain dalam rangka...', [
+            'Menjaga dan menegakkan kehormatan, keluhuran martabat, serta perilaku hakim',
+            'Mengadili sengketa hasil pemilihan umum kepala daerah',
+            'Menguji peraturan pemerintah pengganti undang-undang terhadap UUD',
+            'Melakukan penyidikan terhadap tindak pidana korupsi di lembaga negara',
+            'Menetapkan anggaran belanja Mahkamah Agung dan peradilan di bawahnya'
+          ], 0, 'Pasal 24B ayat (1) UUD NRI Tahun 1945 mengatur wewenang Komisi Yudisial mengusulkan pengangkatan hakim agung serta menjaga kehormatan, keluhuran martabat, dan perilaku hakim.', 2705),
+          mkSkQ('TWK', 'Hak Angket DPR (Arsip 27)', 'Hak Dewan Perwakilan Rakyat untuk melakukan penyelidikan terhadap pelaksanaan suatu undang-undang dan/atau kebijakan pemerintah yang berkaitan dengan hal penting, strategis, dan berdampak luas yang diduga bertentangan dengan peraturan perundang-undangan disebut...', [
+            'Hak angket', 'Hak interpelasi', 'Hak menyatakan pendapat', 'Hak imunitas', 'Hak inisiatif'
+          ], 0, 'Sesuai Pasal 20A ayat (2) UUD NRI 1945 dan UU MD3, hak menyelidiki kebijakan strategis adalah hak angket (interpelasi = meminta keterangan).', 2706),
+          mkSkQ('TWK', 'Kejelasan Subjek-Predikat (Arsip 27)', 'Manakah kalimat berikut yang memenuhi kaidah kejelasan subjek dan predikat dalam kalimat efektif?', [
+            'Untuk meningkatkan kualitas pelayanan publik memerlukan komitmen seluruh jajaran aparatur.',
+            'Melalui pelatihan kepemimpinan ini diharapkan mampu melahirkan inovator birokrasi yang andal.',
+            'Di dalam draf peraturan menteri tersebut mengatur tentang tata cara penilaian angka kredit.',
+            'Badan Kepegawaian Negara menyelenggarakan simulasi ujian berbasis komputer bagi calon peserta seleksi.',
+            'Kepada para kepala bidang dimohon untuk segera menyerahkan laporan realisasi anggaran bulanan.'
+          ], 3, 'Kalimat D memiliki subjek jelas ("Badan Kepegawaian Negara") dan predikat transitif ("menyelenggarakan"). Opsi lain diawali preposisi sehingga subjek kabur.', 2707),
+          mkSkQ('TWK', 'Penulisan Bilangan EYD V (Arsip 27)', 'Penulisan bilangan dan lambang bilangan yang tepat sesuai kaidah EYD V terdapat pada kalimat...', [
+            '15 orang pegawai dari bagian perencanaan mengikuti bimbingan teknis penyusunan anggaran.',
+            'Dalam rapat koordinasi tersebut hadir tiga puluh lima peserta dari dua belas instansi berbeda.',
+            'Panitia mencetak sebanyak 250 eksemplar buku panduan untuk dibagikan kepada peserta seminar.',
+            'Sebanyak 3 peserta terbaik akan mewakili provinsi ke tingkat nasional bulan depan.',
+            'Gedung arsip baru tersebut memiliki 4 lantai dengan kapasitas penyimpanan ribuan berkas.'
+          ], 2, 'Bilangan 1–2 kata ditulis huruf kecuali perincian; "250" (tiga kata) tepat ditulis angka. A salah angka di awal kalimat; D & E seharusnya "tiga" dan "empat".', 2708),
+          mkSkQ('TWK', 'Kata Depan di/ke (Arsip 27)', 'Penulisan kata depan "di" dan "ke" yang benar seluruhnya terdapat pada kalimat...', [
+            'Berkas permohonan yang masuk di meja pelayanan segera diteruskan ke bagian verifikasi.',
+            'Seluruh peserta diharapkan masuk kedalam aula utama karena acara akan segera dimulai.',
+            'Dokumen perjanjian itu disimpan di dalam brankas besi yang terletak disudut ruangan.',
+            'Kepala dinas berangkat keluar kota untuk menghadiri rapat koordinasi tingkat provinsi.',
+            'Papan pengumuman jadwal ujian dipasang di depan pintu masuk gedung serba guna.'
+          ], 0, 'Pada A, "di meja" dan "ke bagian" dipisah dengan tepat. Kesalahan lain: B "ke dalam"; C "di sudut"; D "ke luar kota"; E "serbaguna".', 2709),
+          mkSkQ('TWK', 'Unsur Serapan Baku (Arsip 27)', 'Penulisan unsur serapan yang baku sesuai kaidah bahasa Indonesia terdapat pada kalimat...', [
+            'Penyusunan rencana strategis instansi harus dilakukan secara komprehensif dan terukur.',
+            'Seluruh pegawai wajib mematuhi hirarki pengambilan keputusan di lingkungan birokrasi.',
+            'Tim penyidik telah mengumpulkan bukti-bukti kongkret terkait dugaan penyimpangan dana.',
+            'Kwalitas pelayanan kesehatan di puskesmas terus ditingkatkan secara berkesinambungan.',
+            'Efektifitas program bantuan sosial dievaluasi setiap akhir triwulan oleh tim independen.'
+          ], 0, 'Kata "komprehensif" dan "strategis" baku. Perbaikan opsi lain: B "hierarki"; C "konkret"; D "kualitas"; E "efektivitas".', 2710),
+          // 10 TIU Arsip 27
+          mkSkQ('TIU', 'Silogisme (Arsip 27)', 'Semua calon pejabat fungsional ahli madya wajib lulus uji kompetensi manajerial. Sebagian analis kebijakan muda adalah calon pejabat fungsional ahli madya. Simpulan yang sah adalah...', [
+            'Semua analis kebijakan muda wajib lulus uji kompetensi manajerial.',
+            'Sebagian analis kebijakan muda wajib lulus uji kompetensi manajerial.',
+            'Tidak ada analis kebijakan muda yang lulus uji kompetensi manajerial.',
+            'Semua yang lulus uji kompetensi manajerial adalah analis kebijakan muda.',
+            'Sebagian calon pejabat fungsional ahli madya tidak wajib mengikuti uji kompetensi.'
+          ], 1, 'Premis 1: Semua A adalah B. Premis 2: Sebagian C adalah A. Simpulan: Sebagian C adalah B.', 2711),
+          mkSkQ('TIU', 'Penalaran Induktif (Arsip 27)', 'Berdasarkan catatan evaluasi selama 4 semester, kelas pelatihan analisis data yang menerapkan metode studi kasus berbasis data riil instansi menghasilkan tingkat kelulusan proyek akhir 94%, sedangkan kelas yang hanya menggunakan ceramah teoritis menghasilkan kelulusan 68%. Prinsip umum yang paling kuat adalah...', [
+            'Pembelajaran berbasis praktik studi kasus riil secara signifikan meningkatkan penguasaan kompetensi terapan peserta pelatihan.',
+            'Metode ceramah teoritis tidak memiliki manfaat sama sekali dalam pendidikan aparatur.',
+            'Tingkat kelulusan 100% dapat dicapai dengan menghapus ujian proyek akhir.',
+            'Peserta pelatihan analisis data tidak perlu mempelajari konsep dasar statistik.',
+            'Seluruh pelatihan aparatur harus dilaksanakan tanpa kehadiran instruktur di kelas.'
+          ], 0, 'Data konsisten selama 4 semester (94% vs 68%) mendukung generalisasi mengenai efektivitas pembelajaran berbasis kasus riil.', 2712),
+          mkSkQ('TIU', 'Penalaran Analitis Sesi (Arsip 27)', 'Lima tim kerja (Alpha, Beta, Gamma, Delta, Epsilon) presentasi pada Sesi 1–5: Gamma tepat setelah Alpha; Delta sebelum Beta tetapi setelah Epsilon; Epsilon bukan Sesi 1. Jika Beta tampil pada Sesi 5, tim manakah yang tampil pada Sesi 3?', [
+            'Tim Alpha', 'Tim Beta', 'Tim Gamma', 'Tim Delta', 'Tim Epsilon'
+          ], 4, 'Sesi 5 = Beta. Karena Epsilon bukan Sesi 1 dan (Alpha-Gamma) berurutan, maka Sesi 1=Alpha, 2=Gamma, 3=Epsilon, 4=Delta, 5=Beta. Jadi Sesi 3 = Tim Epsilon.', 2713),
+          mkSkQ('TIU', 'Berhitung Cepat (Arsip 27)', 'Hasil dari 12,5% × 480 + (3/5) × 225 - 12² adalah...', [
+            '41', '46', '51', '56', '61'
+          ], 2, '12,5% = 1/8 → (1/8)×480 = 60. Lalu (3/5)×225 = 135. Kemudian 12² = 144. Jadi 60 + 135 - 144 = 51.', 2714),
+          mkSkQ('TIU', 'Deret Faktorial (Arsip 27)', 'Deret angka: 1, 2, 6, 24, 120, 720, ...', [
+            '1.440', '2.880', '4.320', '5.040', '5.760'
+          ], 3, 'Deret faktorial (n!): ×2, ×3, ×4, ×5, ×6, ×7. Jadi 720 × 7 = 5.040.', 2715),
+          mkSkQ('TIU', 'Kecepatan Menyusul (Arsip 27)', 'Nicola Berti berangkat dari Kota P pukul 06.30 menuju Kota Q dengan kecepatan 50 km/jam. Setengah jam kemudian, Aldo Serena menyusul dari Kota P melalui rute yang sama dengan kecepatan 60 km/jam. Pada pukul berapakah Aldo Serena berhasil menyusul Nicola Berti?', [
+            '08.30', '09.00', '09.30', '10.00', '10.30'
+          ], 2, 'Selisih jarak awal = 50 × 0,5 = 25 km. Selisih kecepatan = 60 - 50 = 10 km/jam. Waktu menyusul = 25/10 = 2,5 jam setelah 07.00 = 09.30.', 2716),
+          mkSkQ('TIU', 'Kerja Bersama (Arsip 27)', 'Sebuah pekerjaan digitalisasi 600 berkas dapat diselesaikan oleh Sistem Pemindai A dalam 10 jam, sedangkan oleh Sistem Pemindai B dalam 15 jam. Jika kedua sistem dioperasikan bersamaan, berapa jam waktu yang dibutuhkan untuk menyelesaikan seluruh berkas?', [
+            '4 jam', '5 jam', '6 jam', '7,5 jam', '8 jam'
+          ], 2, 'Kecepatan gabungan = 1/10 + 1/15 = 5/30 = 1/6 pekerjaan/jam. Waktu total = 6 jam.', 2717),
+          mkSkQ('TIU', 'Peluang Kombinasi (Arsip 27)', 'Dari 6 orang kandidat pimpinan tim (4 pria dan 2 wanita), akan dipilih 2 orang secara acak untuk mewakili instansi. Berapakah peluang terpilihnya kedua orang tersebut berjenis kelamin pria?', [
+            '1/5', '2/5', '3/5', '2/3', '4/5'
+          ], 1, 'Total cara = C(6,2) = 15. Cara pilih 2 pria = C(4,2) = 6. Peluang = 6/15 = 2/5.', 2718),
+          mkSkQ('TIU', 'Penalaran Matriks 3×3 (Arsip 27)', 'Dalam matriks bangun 3×3, setiap baris memuat tiga ukuran (Kecil, Sedang, Besar) dan tiga bentuk (Lingkaran, Persegi, Segitiga): Baris 1: Lingkaran Kecil, Persegi Sedang, Segitiga Besar; Baris 2: Persegi Besar, Segitiga Kecil, Lingkaran Sedang; Baris 3: Segitiga Sedang, Lingkaran Besar, [ ? ]. Bangun pada sel [ ? ] adalah...', [
+            'Persegi Kecil', 'Persegi Sedang', 'Persegi Besar', 'Lingkaran Kecil', 'Segitiga Kecil'
+          ], 0, 'Pada Baris 3 sudah ada Segitiga dan Lingkaran → kurang Persegi. Ukuran sudah ada Sedang dan Besar → kurang Kecil. Jadi Persegi Kecil.', 2719),
+          mkSkQ('TIU', 'Spasial Dadu (Arsip 27)', 'Dua buah dadu standar (jumlah titik pada dua sisi berhadapan selalu 7) diletakkan berdampingan di atas meja dengan sisi atas masing-masing menunjukkan angka 5 dan angka 2. Berapakah jumlah titik pada sisi bawah (yang menempel di meja) dari kedua dadu tersebut?', [
+            '7', '8', '9', '10', '12'
+          ], 0, 'Dadu 1: atas 5 → bawah 7 - 5 = 2. Dadu 2: atas 2 → bawah 7 - 2 = 5. Jumlah sisi bawah = 2 + 5 = 7.', 2720),
+          // 10 TKP Arsip 27 (Skala 1–5 asli PDF)
+          mkSkQ('TKP', 'Pelayanan Publik Humanis (Arsip 27)', 'Giuseppe Signori bertugas di unit layanan bantuan hukum gratis bagi masyarakat tidak mampu. Seorang warga datang dengan membawa surat keterangan tidak mampu yang masa berlakunya habis dua hari lalu karena sakit. Sikap Signori yang paling humanis dan solutif adalah...', [
+            'Tetap memberikan konsultasi hukum awal hari itu juga sambil memandu warga mengurus pembaruan surat keterangan secara daring ke kelurahan',
+            'Menolak memberikan layanan sama sekali hingga surat keterangan baru diterbitkan',
+            'Meminta warga membayar tarif konsultasi komersial karena suratnya kedaluwarsa',
+            'Menyuruh warga pulang dan kembali minggu depan',
+            'Mengabaikan berkas warga tersebut di meja pendaftaran'
+          ], [5, 3, 1, 4, 2], 'Memberikan pelayanan substansial sambil memfasilitasi pemenuhan syarat administratif menunjukkan empati tinggi dalam pelayanan publik.', 2721),
+          mkSkQ('TKP', 'Pelayanan Lansia Digital (Arsip 27)', 'Sebagai petugas loket pelayanan Samsat daerah, Gianfranco Zola mendapati seorang wajib pajak lansia mengalami kesulitan saat melakukan pemindaian kode pembayaran nontunai di ponselnya. Sikap Zola yang tepat adalah...', [
+            'Membantu memandu langkah demi langkah pemindaian pembayaran pada ponsel wajib pajak tersebut secara transparan di hadapan yang bersangkutan',
+            'Meminta wajib pajak tersebut keluar dari antrean untuk mencari bantuan orang lain',
+            'Menyarankan pembayaran tunai melalui perantara di luar gedung',
+            'Mengambil ponsel wajib pajak lalu mengoperasikannya sendiri tanpa menjelaskan',
+            'Menunda pelayanan wajib pajak tersebut hingga antrean kosong'
+          ], [5, 2, 1, 4, 3], 'Pendampingan literasi transaksi digital secara transparan membantu kelompok lansia beradaptasi dengan layanan modern.', 2722),
+          mkSkQ('TKP', 'Jejaring Kerja Riset (Arsip 27)', 'Gabriele Oriali memiliki kenalan profesional di lembaga riset kebijakan yang memiliki data kajian terbaru mengenai pengelolaan sampah perkotaan. Ketika tim di kantornya sedang menyusun rancangan peraturan daerah tentang persampahan, langkah Oriali adalah...', [
+            'Menghubungkan tim penyusun dengan lembaga riset tersebut melalui mekanisme resmi untuk sesi diskusi pakar dan pertukaran referensi',
+            'Menyimpan informasi kontak tersebut karena tidak diminta secara langsung oleh ketua tim',
+            'Mengutip data lembaga riset tersebut tanpa mencantumkan sumber maupun izin',
+            'Meminta lembaga riset tersebut menyusun seluruh draf peraturan secara gratis',
+            'Menyarankan tim hanya menggunakan data internal tahun-tahun sebelumnya'
+          ], [5, 3, 1, 2, 4], 'Menghubungkan jejaring eksternal yang kredibel secara resmi memperkaya kualitas perumusan kebijakan publik.', 2723),
+          mkSkQ('TKP', 'Sosial Budaya Bahasa Persatuan (Arsip 27)', 'Saat memimpin rapat tim yang beranggotakan pegawai dari berbagai daerah, Giuseppe Bergomi mendapati beberapa anggota menggunakan istilah bahasa daerah masing-masing dalam diskusi sehingga anggota lain kurang memahami maksudnya. Tindakan Bergomi adalah...', [
+            'Mengingatkan dengan ramah agar seluruh peserta menggunakan bahasa Indonesia yang baik selama rapat resmi supaya semua anggota dapat berpartisipasi setara',
+            'Membiarkan penggunaan bahasa daerah masing-masing meskipun memicu kesalahpahaman',
+            'Menegur pegawai yang memakai bahasa daerah dengan nada keras di depan forum',
+            'Hanya mengizinkan pegawai dari daerah tertentu yang berbicara dalam rapat',
+            'Mengakhiri rapat lebih cepat karena komunikasi tidak berjalan lancar'
+          ], [5, 3, 2, 1, 4], 'Penggunaan bahasa Indonesia sebagai bahasa persatuan dalam forum resmi menjamin keterbukaan dan kesetaraan komunikasi.', 2724),
+          mkSkQ('TKP', 'Sosial Budaya Mediasi Adat (Arsip 27)', 'Ketika mendampingi proses mediasi sengketa batas lahan fasilitas umum antarwarga desa, Christian Panucci memahami bahwa masyarakat setempat lebih menghormati penyelesaian kekeluargaan melalui lembaga adat sebelum menempuh jalur pengadilan. Langkah Panucci adalah...', [
+            'Memfasilitasi musyawarah mediasi yang melibatkan tetua adat, perangkat desa, dan para pihak dengan tetap memastikan kesepakatan akhir tercatat sah secara hukum pertanahan',
+            'Langsung membawa perkara tersebut ke pengadilan negeri tanpa membuka ruang musyawarah desa',
+            'Menyerahkan keputusan batas tanah sepenuhnya kepada ucapan lisan tanpa berita acara tertulis',
+            'Membiarkan kedua pihak bertikai hingga ada yang mengalah',
+            'Mengabaikan peran lembaga adat karena dianggap tidak memiliki kewenangan formal'
+          ], [5, 4, 3, 1, 2], 'Mengintegrasikan mekanisme resolusi konflik adat dengan kepastian hukum nasional menghasilkan penyelesaian damai yang berkelanjutan.', 2725),
+          mkSkQ('TKP', 'Adaptasi TIK Enkripsi (Arsip 27)', 'Saat mengirim dokumen kontrak kerja sama bernilai strategis kepada instansi mitra melalui surel, Marco Amelia ingin memastikan dokumen tidak dapat diubah secara tidak sah dan hanya dapat dibuka oleh penerima yang berwenang. Langkah pengamanan digital yang tepat adalah...', [
+            'Mengonversi dokumen ke format PDF terenkripsi dengan kata sandi, membubuhkan tanda tangan elektronik tersertifikasi, dan mengirimkan kata sandi melalui saluran terpisah',
+            'Mengirimkan dokumen dalam format pengolah kata yang dapat diedit bebas tanpa perlindungan',
+            'Mengunggah dokumen kontrak tersebut ke situs berbagi berkas publik tanpa kata sandi',
+            'Menuliskan kata sandi pembuka berkas di dalam badan surel yang sama',
+            'Mengirimkan foto tangkapan layar kontrak melalui grup percakapan umum'
+          ], [5, 3, 1, 4, 2], 'Enkripsi dokumen, tanda tangan elektronik, dan pemisahan jalur kredensial menjamin integritas dan kerahasiaan dokumen resmi.', 2726),
+          mkSkQ('TKP', 'Adaptasi TIK Keamanan Akun (Arsip 27)', 'Antonio Cassano menemukan bahwa komputer bersama di ruang pelayanan publik sering ditinggalkan dalam kondisi akun pengguna masih masuk (logged in) oleh petugas yang berganti shift. Tindakan pengamanan TIK yang harus segera dibiasakan adalah...', [
+            'Mengunci layar (lock screen) setiap kali meninggalkan meja kerja, keluar (logout) saat pergantian shift, dan mengaktifkan penguncian layar otomatis setelah beberapa menit tidak aktif',
+            'Membiarkan akun tetap masuk agar petugas shift berikutnya tidak perlu repot mengetik kata sandi',
+            'Menggunakan satu akun bersama untuk seluruh petugas loket sepanjang tahun',
+            'Mematikan aliran listrik komputer secara paksa setiap kali selesai melayani warga',
+            'Menutup jendela peramban saja tanpa keluar dari sistem aplikasi layanan'
+          ], [5, 2, 1, 3, 4], 'Disiplin penguncian layar dan pemisahan akun petugas menjaga jejak audit (audit trail) dan mencegah akses tidak sah.', 2727),
+          mkSkQ('TKP', 'Anti-Radikalisme Digital (Arsip 27)', 'Pierluigi Casiraghi mendapati adanya pegawai baru yang aktif membagikan tautan situs web yang memuat propaganda kelompok terorisme dan ajakan menolak keutuhan NKRI di grup percakapan informal antarpegawai. Tindakan tegas dan profesional Casiraghi adalah...', [
+            'Mengingatkan di grup bahwa penyebaran konten ekstremisme melanggar hukum dan kode etik ASN, menyimpan bukti tangkapan layar, serta melaporkannya kepada atasan dan unit pengawasan internal',
+            'Keluar dari grup percakapan tersebut secara diam-diam tanpa melakukan tindakan apa pun',
+            'Menganggap tautan tersebut sekadar bahan bacaan biasa yang tidak perlu ditanggapi',
+            'Berdebat panjang lebar menggunakan kata-kata kasar di dalam grup percakapan',
+            'Ikut membagikan tautan tersebut ke grup lain untuk menanyakan pendapat teman'
+          ], [5, 4, 2, 3, 1], 'Tindakan cepat memutus penyebaran propaganda ekstremisme dan melaporkannya melalui jalur resmi melindungi institusi negara.', 2728),
+          mkSkQ('TKP', 'Anti-Radikalisme Hibah (Arsip 27)', 'Walter Zenga bertugas memverifikasi proposal bantuan hibah organisasi kemasyarakatan. Ia menemukan satu proposal dari organisasi yang dalam anggaran dasarnya tidak mencantumkan Pancasila sebagai asas berorganisasi serta memiliki rekam jejak kegiatan intoleran. Sikap Zenga adalah...', [
+            'Menyatakan proposal tersebut tidak memenuhi syarat administratif maupun substantif sesuai peraturan perundang-undangan tentang organisasi kemasyarakatan',
+            'Meloloskan proposal tersebut demi menjaga kerukunan dengan pengurus organisasi',
+            'Meminta pengurus organisasi mengubah dokumen secara diam-diam tanpa verifikasi lapangan',
+            'Menyetujui sebagian dana hibah sebagai bentuk kompromi sosial',
+            'Mengalihkan berkas proposal tersebut ke meja rekan kerja lain'
+          ], [5, 1, 2, 3, 4], 'Kepatuhan terhadap syarat ideologis dan hukum dalam penyaluran dana publik mencegah pembiayaan negara terhadap paham radikal.', 2729),
+          mkSkQ('TKP', 'Profesionalisme Pengadaan (Arsip 27)', 'Aldo Serena bekerja pada unit layanan pengadaan barang dan jasa. Ia menyadari bahwa spesifikasi teknis yang disusun oleh unit pengguna terlalu mengarah pada satu merek produk tertentu tanpa alasan teknis yang dapat dipertanggungjawabkan. Sikap profesional Serena adalah...', [
+            'Memberikan catatan reviu resmi agar spesifikasi teknis disusun berbasis fungsi dan standar kinerja umum sehingga membuka persaingan usaha yang sehat dan adil',
+            'Tetap memproses tender sesuai spesifikasi tersebut karena merupakan permintaan unit pengguna',
+            'Mengubah sendiri spesifikasi teknis tanpa berkoordinasi dengan unit pengguna',
+            'Membocorkan informasi spesifikasi tersebut kepada distributor merek tertentu',
+            'Menghentikan seluruh proses pengadaan hingga akhir tahun anggaran'
+          ], [5, 4, 3, 1, 2], 'Menjaga persaingan usaha yang sehat dan bebas dari penguncian merek merupakan wujud integritas dan profesionalisme pengadaan.', 2730)
+        ];
+
+        // ---- PAKET SK #4: ARSIP 02 HOTS (20 SOAL: 12 TWK HOTS + 8 TKP) ----
+        const sk02 = [
+          mkSkQ('TWK', 'Negara Integralistik (Arsip 02)', 'Dalam sidang BPUPKI pada 31 Mei 1945, Mr. Soepomo mengemukakan konsep negara integralistik (staatsidee). Implikasi utama dari gagasan negara integralistik dalam konteks keindonesiaan modern adalah...', [
+            'Negara berhak mengintervensi seluruh kehidupan pribadi warga negara demi stabilitas nasional',
+            'Kepentingan individu ditiadakan sepenuhnya demi kepentingan kolektif negara',
+            'Negara menyatu dengan seluruh rakyatnya dan mengatasi segala golongan tanpa memihak pada golongan terkuat',
+            'Kekuasaan eksekutif bersifat absolut dan tidak dapat dibatasi oleh lembaga legislatif maupun yudikatif',
+            'Negara menjamin kebebasan liberal setiap warga negara tanpa batas intervensi pemerintah'
+          ], 2, 'Gagasan negara integralistik Soepomo memandang negara menyatu dengan seluruh rakyat dan mengatasi segala golongan (bukan negara kelas/golongan tertentu).', 201),
+          mkSkQ('TWK', 'Piagam Jakarta (Arsip 02)', 'Perubahan rumusan sila pertama Piagam Jakarta pada 18 Agustus 1945 menunjukkan bahwa para pendiri bangsa mengedepankan prinsip...', [
+            'Mayoritas mutlak dalam pengambilan keputusan kenegaraan',
+            'Sekularisme murni dengan memisahkan agama dari urusan negara',
+            'Kompromi politik demi menjaga keutuhan integrasi nasional yang majemuk',
+            'Dominasi kelompok nasionalis sekuler atas kelompok nasionalis religius',
+            'Penghapusan nilai-nilai ketuhanan dalam konstitusi negara'
+          ], 2, 'Perubahan 7 kata Piagam Jakarta menjadi "Ketuhanan Yang Maha Esa" adalah teladan kompromi luhur pendiri bangsa demi menjaga keutuhan integrasi nasional.', 202),
+          mkSkQ('TWK', 'Pasal 28J Ayat (2) (Arsip 02)', 'Pasal 28J ayat (2) UUD 1945 menegaskan bahwa dalam menjalankan hak dan kebebasannya, setiap orang wajib tunduk kepada pembatasan yang ditetapkan dengan undang-undang. Filosofi utama dari pasal ini dalam sistem hukum Indonesia adalah...', [
+            'Hak Asasi Manusia di Indonesia bersifat absolut dan tidak dapat dikurangi dalam keadaan apa pun',
+            'Negara memiliki kewenangan tanpa batas untuk mencabut hak sipil warga negara',
+            'Kebebasan individu dibatasi oleh hak orang lain, moral, nilai agama, keamanan, dan ketertiban umum',
+            'Undang-undang dapat membatasi hak hidup dan hak untuk tidak disiksa demi keamanan negara',
+            'Pelaksanaan HAM sepenuhnya diserahkan pada kebijakan diskresi aparat penegak hukum'
+          ], 2, 'HAM di Indonesia bersifat tidak absolut (kecuali non-derogable rights Pasal 28I) — kebebasan dibatasi oleh penghormatan hak orang lain, moral, nilai agama, keamanan, dan ketertiban umum.', 203),
+          mkSkQ('TWK', 'Kewenangan MK (Arsip 02)', 'Apabila terjadi sengketa kewenangan antarlembaga negara yang kewenangannya diberikan oleh UUD 1945, maka lembaga yang berwenang memutus sengketa tersebut pada tingkat pertama dan terakhir adalah...', [
+            'Mahkamah Agung', 'Majelis Permusyawaratan Rakyat', 'Mahkamah Konstitusi', 'Komisi Yudisial', 'Dewan Perwakilan Rakyat'
+          ], 2, 'Pasal 24C ayat (1) UUD 1945 menetapkan Mahkamah Konstitusi berwenang memutus sengketa kewenangan lembaga negara yang kewenangannya diberikan UUD.', 204),
+          mkSkQ('TWK', 'Pelaporan Gratifikasi KPK (Arsip 02)', 'Batas waktu maksimal bagi seorang Pegawai Negeri Sipil atau Penyelenggara Negara untuk melaporkan penerimaan gratifikasi kepada Komisi Pemberantasan Korupsi (KPK) agar terbebas dari ancaman pidana suap adalah...', [
+            '7 hari kerja sejak tanggal gratifikasi diterima',
+            '14 hari kerja sejak tanggal gratifikasi diterima',
+            '30 hari kerja sejak tanggal gratifikasi diterima',
+            '60 hari kalender sejak tanggal gratifikasi diterima',
+            '90 hari kerja sejak akhir tahun anggaran berjalan'
+          ], 2, 'Sesuai Pasal 12C UU No. 20 Tahun 2001, laporan gratifikasi ke KPK wajib disampaikan paling lambat 30 hari kerja sejak tanggal gratifikasi diterima.', 205),
+          mkSkQ('TWK', 'Kedudukan Perppu (Arsip 02)', 'Dalam tata urutan peraturan perundang-undangan di Indonesia berdasarkan UU No. 12 Tahun 2011 jo. UU No. 13 Tahun 2022, kedudukan Peraturan Pemerintah Pengganti Undang-Undang (Perppu) adalah...', [
+            'Berada di bawah Undang-Undang dan di atas Peraturan Pemerintah',
+            'Setara dengan Undang-Undang, namun harus mendapat persetujuan DPR dalam persidangan berikutnya',
+            'Setara dengan Ketetapan MPR apabila dikeluarkan dalam keadaan ihwal kegentingan yang memaksa',
+            'Berada di bawah Peraturan Presiden dan hanya berlaku di wilayah darurat militer',
+            'Setara dengan Peraturan Pemerintah dan tidak memerlukan persetujuan lembaga legislatif'
+          ], 1, 'Dalam hierarki UU No. 12/2011 Pasal 7, UU dan Perppu berada pada tingkat yang setara; Perppu wajib mendapat persetujuan DPR pada persidangan berikutnya.', 206),
+          mkSkQ('TWK', 'Uji Materiil Perda (Arsip 02)', 'Apabila sebuah Peraturan Daerah (Perda) Provinsi diduga bertentangan dengan Undang-Undang di atasnya, maka upaya hukum yang dapat ditempuh masyarakat adalah mengajukan permohonan uji materiil (judicial review) kepada...', [
+            'Mahkamah Konstitusi', 'Kementerian Dalam Negeri', 'Mahkamah Agung', 'Pengadilan Tata Usaha Negara', 'Dewan Perwakilan Rakyat Daerah'
+          ], 2, 'Mahkamah Agung berwenang menguji peraturan perundang-undangan di bawah undang-undang (termasuk PP, Perpres, Perda) terhadap undang-undang (Pasal 24A UUD 1945).', 207),
+          mkSkQ('TWK', 'Politik Luar Negeri Bebas Aktif (Arsip 02)', 'Peran strategis Indonesia dalam meredakan ketegangan geopolitik di kawasan Asia Tenggara pada akhir dekade 1980-an hingga awal 1990-an diwujudkan melalui penyelenggaraan Jakarta Informal Meeting (JIM) yang bertujuan menyelesaikan konflik di...', [
+            'Timor Timur', 'Kamboja', 'Mindanao (Filipina Selatan)', 'Myanmar', 'Laut China Selatan'
+          ], 1, 'Jakarta Informal Meeting (JIM I tahun 1988 & JIM II tahun 1989) diprakarsai Indonesia untuk mendamaikan faksi-faksi yang bertikai di Kamboja.', 208),
+          mkSkQ('TWK', 'Core Values BerAKHLAK (Arsip 02)', 'Seorang ASN di bagian pelayanan publik mendapati bahwa sistem antrean digital sering menyulitkan warga lanjut usia yang tidak memiliki ponsel pintar. Ia kemudian mengusulkan loket pendampingan khusus lansia kepada atasannya. Perilaku ASN tersebut mencerminkan perpaduan nilai BerAKHLAK yaitu...', [
+            'Loyal dan Harmonis', 'Berorientasi Pelayanan dan Adaptif', 'Akuntabel dan Kompeten', 'Kompeten dan Loyal', 'Harmonis dan Kolaboratif'
+          ], 1, 'Peka terhadap kebutuhan warga lansia mencerminkan Berorientasi Pelayanan, sedangkan inovasi loket pendampingan di tengah digitalisasi mencerminkan Adaptif.', 209),
+          mkSkQ('TWK', 'Pasal 33 Ayat (3) Tafsir MK (Arsip 02)', 'Pasal 33 ayat (3) UUD 1945 menyatakan bahwa bumi, air, dan kekayaan alam di dalamnya dikuasai negara untuk sebesar-besar kemakmuran rakyat. Makna frasa "dikuasai oleh negara" menurut tafsir Mahkamah Konstitusi mencakup lima fungsi negara, yaitu...', [
+            'Memiliki secara privat, menjual kepada asing, memonopoli, memungut pajak, dan menghibahkan',
+            'Mengadakan kebijakan (beleid), tindakan pengurusan (bestuursdaad), pengaturan (regelendaad), pengelolaan (beheersdaad), dan pengawasan (toezichthoudensdaad)',
+            'Mengeksploitasi tanpa batas, menetapkan harga pasar bebas, membatasi akses rakyat, mengimpor, dan mengekspor',
+            'Menyerahkan pengelolaan penuh kepada swasta asing tanpa kewajiban divestasi saham',
+            'Menghapus hak ulayat masyarakat hukum adat atas tanah dan sumber daya alam'
+          ], 1, 'Putusan MK menafsirkan "dikuasai oleh negara" sebagai 5 fungsi: kebijakan (beleid), pengurusan (bestuursdaad), pengaturan (regelendaad), pengelolaan (beheersdaad), dan pengawasan (toezichthoudensdaad).', 210),
+          mkSkQ('TWK', 'Kalimat Baku EYD V (Arsip 02)', 'Perhatikan kalimat: "Meskipun telah dilakukan sosialisasi secara masif, namun masih banyak masyarakat yang belum memahami prosedur layanan daring tersebut." Perbaikan yang tepat agar kalimat tersebut baku dan efektif adalah...', [
+            'Menghilangkan kata "Meskipun" di awal kalimat',
+            'Menghilangkan kata "namun" setelah tanda koma',
+            'Mengganti kata "secara masif" menjadi "dengan sangat masif sekali"',
+            'Mengganti kata "daring" menjadi "online"',
+            'Menambahkan kata "bahwa" setelah kata "memahami"'
+          ], 1, 'Konjungsi subordinatif "Meskipun" tidak boleh dipasangkan dengan konjungsi pertentangan "namun/tetapi" dalam satu kalimat. Hilangkan "namun".', 211),
+          mkSkQ('TWK', 'Deklarasi Djuanda 1957 (Arsip 02)', 'Deklarasi Djuanda pada 13 Desember 1957 merupakan tonggak sejarah geopolitik Indonesia yang kemudian diakui dalam Konvensi Hukum Laut PBB (UNCLOS 1982). Dampak strategis dari deklarasi ini adalah...', [
+            'Laut di antara pulau-pulau Indonesia berubah dari perairan internasional menjadi perairan pedalaman yang menyatukan wilayah NKRI',
+            'Indonesia berhak mengklaim seluruh wilayah Laut China Selatan sebagai zona teritorial',
+            'Kapal-kapal asing dilarang melintasi seluruh perairan Indonesia termasuk untuk lintas damai',
+            'Batas Zona Ekonomi Eksklusif Indonesia menyusut menjadi 12 mil laut dari garis pantai',
+            'Wilayah daratan Indonesia bertambah luas melalui reklamasi pantai di seluruh provinsi'
+          ], 0, 'Deklarasi Djuanda melahirkan asas Negara Kepulauan (Archipelagic State) yang menyatukan laut antarpulau sebagai perairan pedalaman NKRI.', 212),
+          // 8 TKP Arsip 02
+          mkSkQ('TKP', 'Keamanan Siber (Arsip 02)', 'Saat mengakses data internal instansi, Anda tidak sengaja menemukan celah keamanan pada portal layanan publik yang memungkinkan data pribadi pemohon diakses tanpa otorisasi. Langkah paling bertanggung jawab adalah...', [
+            'Mengunduh data tersebut sebagai bukti untuk dibagikan di media sosial agar instansi segera memperbaikinya',
+            'Mengabaikannya karena keamanan siber bukan merupakan tugas pokok dan fungsi jabatan Anda',
+            'Segera melaporkan temuan celah keamanan tersebut secara rahasia dan resmi kepada unit pengelola IT dan pimpinan terkait untuk segera ditutup',
+            'Memberitahukan celah tersebut kepada rekan-rekan kerja di ruangan untuk dicoba bersama',
+            'Menunggu hingga ada laporan kebocoran data dari masyarakat sebelum mengambil tindakan'
+          ], 2, 'Melaporkan celah keamanan secara bertanggung jawab (responsible disclosure) ke unit IT/pimpinan melindungi data pribadi masyarakat.', 213),
+          mkSkQ('TKP', 'Adaptasi TIK Daring (Arsip 02)', 'Dalam pertemuan daring penting dengan mitra eksternal, koneksi internet di rumah Anda tiba-tiba tidak stabil saat Anda memaparkan bagian krusial. Tindakan antisipatif dan solutif yang Anda lakukan adalah...', [
+            'Langsung keluar dari ruang rapat daring tanpa memberi kabar dan menunggu koneksi pulih',
+            'Tetap memaksakan berbicara meskipun suara terputus-putus dan tidak dapat dipahami peserta lain',
+            'Mematikan fitur kamera untuk menghemat bandwidth, beralih ke jaringan cadangan (tethering), dan berkoordinasi dengan rekan tim melalui pesan singkat untuk melanjutkan paparan jika diperlukan',
+            'Menyalahkan penyedia layanan internet di hadapan mitra eksternal selama beberapa menit',
+            'Membatalkan rapat secara sepihak dan menjadwalkannya ulang pada minggu berikutnya'
+          ], 2, 'Menghemat bandwidth, memakai koneksi cadangan, dan berkoordinasi dengan tim menjaga kelancaran rapat secara profesional.', 214),
+          mkSkQ('TKP', 'Integritas Audit Internal (Arsip 02)', 'Saat melakukan audit internal, Anda menemukan ketidaksesuaian laporan pertanggungjawaban perjalanan dinas rekan dekat Anda. Nominal selisihnya kecil, namun jelas melanggar aturan administrasi keuangan. Sikap Anda adalah...', [
+            'Menutupi temuan tersebut demi menjaga hubungan baik dan solidaritas sesama rekan kerja',
+            'Meminta rekan tersebut mengganti selisih dana secara diam-diam tanpa mencatatnya dalam laporan audit',
+            'Mencatat temuan tersebut secara objektif sesuai fakta dan prosedur audit yang berlaku serta menyampaikannya secara profesional',
+            'Membesar-besarkan kesalahan tersebut di hadapan rekan kerja lain agar ia merasa jera',
+            'Mengembalikan berkas tanpa pemeriksaan lanjutan agar tidak menimbulkan konflik internal'
+          ], 2, 'Objektivitas dan kepatuhan pada prosedur audit tanpa memandang kedekatan personal adalah inti integritas ASN.', 215),
+          mkSkQ('TKP', 'Anti-Radikalisme Rekrutmen (Arsip 02)', 'Dalam seleksi penerimaan pegawai baru, Anda mendapati kandidat berkompetensi teknis sangat tinggi ternyata aktif menyuarakan penolakan terhadap prinsip NKRI di akun media sosial publiknya. Sebagai tim penilai, keputusan Anda adalah...', [
+            'Tetap meluluskannya karena kemampuan teknis adalah satu-satunya indikator kinerja yang dibutuhkan',
+            'Merekomendasikan ketidaklulusan kandidat tersebut karena kesetiaan pada Pancasila dan NKRI merupakan syarat mutlak aparatur negara',
+            'Meluluskannya dengan syarat ia bersedia menghapus seluruh unggahan media sosialnya',
+            'Mengabaikan temuan jejak digital tersebut karena ranah media sosial dianggap urusan pribadi',
+            'Memberikan nilai tinggi pada aspek teknis dan menyerahkan keputusan akhir tanpa catatan'
+          ], 1, 'Kesetiaan pada Pancasila, UUD 1945, dan NKRI adalah syarat mutlak (non-negotiable) bagi setiap aparatur negara.', 216),
+          mkSkQ('TKP', 'Anti-Radikalisme Rekan Kerja (Arsip 02)', 'Seorang rekan kerja mulai menunjukkan perubahan perilaku ekstrem, sering mengkafirkan rekan lain yang berbeda pandangan, dan menolak mengikuti upacara bendera dengan alasan bertentangan dengan keyakinannya. Langkah bijak yang Anda lakukan adalah...', [
+            'Mengucilkan rekan tersebut dari seluruh pergaulan kantor agar pahamnya tidak menyebar',
+            'Mengajaknya berdialog secara persuasif dan empatik untuk memahami latar belakang pemikirannya, sekaligus berkoordinasi dengan atasan dan bagian pembinaan pegawai untuk pendampingan lebih lanjut',
+            'Memaksa rekan tersebut mengikuti upacara bendera dengan ancaman pemecatan langsung',
+            'Menyebarkan rumor ke seluruh bagian kantor bahwa rekan tersebut terlibat jaringan teroris',
+            'Membiarkan perilakunya selama ia masih menyelesaikan tugas administratif hariannya'
+          ], 1, 'Pendekatan dialog persuasif disertai koordinasi jalur pembinaan pegawai adalah penanganan anti-radikalisme yang tepat dan terukur.', 217),
+          mkSkQ('TKP', 'Jejaring & Kolaborasi Tim (Arsip 02)', 'Ketika mempresentasikan rancangan inovasi pelayanan di hadapan pimpinan, salah satu rekan satu tim memotong pembicaraan dan mengklaim ide utama inovasi berasal dari gagasannya sendiri. Sikap Anda yang paling bijaksana adalah...', [
+            'Langsung membantah klaim tersebut dengan nada tinggi di hadapan pimpinan agar kebenaran terungkap',
+            'Menghentikan presentasi dan meminta rekan tersebut melanjutkan seluruh sisa materi',
+            'Tetap tenang menyelesaikan presentasi dengan menekankan bahwa inovasi tersebut merupakan hasil kerja kolaboratif seluruh tim, lalu meluruskan komunikasi secara personal setelah rapat',
+            'Mengeluarkan rekan tersebut dari tim inovasi setelah rapat selesai',
+            'Menyindir tindakan rekan tersebut melalui status media sosial kantor'
+          ], 2, 'Menjaga marwah forum resmi sambil menekankan kerja tim dan menyelesaikan konflik secara personal menunjukkan kedewasaan profesional.', 218),
+          mkSkQ('TKP', 'Pelayanan Inklusif Disabilitas (Arsip 02)', 'Seorang warga penyandang disabilitas netra datang ke kantor Anda untuk mengurus dokumen kependudukan seorang diri, sementara kantor belum memiliki fasilitas pemandu huruf Braille yang memadai. Tindakan Anda adalah...', [
+            'Meminta warga tersebut pulang dan kembali lagi dengan membawa pendamping',
+            'Memberikan pendampingan secara langsung dengan penuh empati, membacakan setiap poin formulir dengan jelas, dan mengusulkan pengadaan fasilitas ramah disabilitas kepada pimpinan',
+            'Mengisikan seluruh data formulir tanpa membacakannya terlebih dahulu agar proses lebih cepat',
+            'Mengarahkannya ke bagian keamanan untuk menunggu hingga antrean reguler selesai',
+            'Menjelaskan bahwa kantor belum memiliki fasilitas untuk penyandang disabilitas sehingga layanan tidak dapat diproses'
+          ], 1, 'Pendampingan empatik dan inisiatif perbaikan fasilitas aksesibilitas adalah wujud nyata pelayanan publik inklusif.', 219),
+          mkSkQ('TKP', 'Akuntabilitas Anggaran (Arsip 02)', 'Anda dipercaya mengelola anggaran kegiatan sosialisasi publik. Setelah kegiatan selesai, masih terdapat sisa anggaran cukup signifikan karena efisiensi negosiasi vendor. Tindakan yang mencerminkan integritas dan akuntabilitas adalah...', [
+            'Menggunakan sisa anggaran tersebut untuk acara makan bersama seluruh panitia sebagai bentuk apresiasi',
+            'Membuat kuitansi fiktif agar penyerapan anggaran terlihat mencapai 100 persen',
+            'Menyetorkan kembali seluruh sisa anggaran ke kas negara sesuai prosedur pertanggungjawaban keuangan yang berlaku',
+            'Membagikan sisa dana secara merata kepada anggota tim yang bekerja lembur',
+            'Menyimpan sisa anggaran tersebut sebagai dana cadangan pribadi tim untuk kegiatan mendatang'
+          ], 2, 'Setiap sisa anggaran negara wajib dipertanggungjawabkan secara riil dan disetorkan kembali ke kas negara.', 220)
+        ];
+
+        // ---- PAKET SK #5: ARSIP 79 KOMPILASI (20 SOAL: 10 TWK + 10 TIU) ----
+        const sk79 = [
+          mkSkQ('TWK', 'Nasionalisme Ekonomi (Arsip 79)', 'Dalam menghadapi derasnya arus informasi global, Bergomi tetap mengutamakan penggunaan produk dalam negeri dalam pengadaan operasional kantor. Tindakan ini mencerminkan pengamalan nilai...', [
+            'Eksklusivisme daerah', 'Nasionalisme ekonomi dan cinta tanah air', 'Individualisme birokrasi', 'Pragmatisme anggaran semata', 'Liberalisme pasar bebas'
+          ], 1, 'Mengutamakan produk dalam negeri dalam operasional instansi adalah wujud nasionalisme ekonomi dan cinta tanah air.', 7901),
+          mkSkQ('TWK', 'Nasionalisme Sivik (Arsip 79)', 'Dalam perumusan kebijakan publik, Costacurta memastikan tidak ada aturan yang mendiskriminasi kelompok minoritas. Hal ini sejalan dengan konsep nasionalisme...', [
+            'Sempit dan eksklusif', 'Sivik (kewarganegaraan) yang inklusif', 'Etnis yang berbasis keturunan', 'Militeristik dan tertutup', 'Sentralistik tanpa partisipasi'
+          ], 1, 'Nasionalisme sivik (civic nationalism) menjamin kesetaraan hak seluruh warga negara tanpa diskriminasi asal-usul.', 7902),
+          mkSkQ('TWK', 'Integritas Verifikasi (Arsip 79)', 'Saat memverifikasi berkas pengadaan, Rivera menemukan selisih nominal kecil yang tidak sesuai bukti kuitansi. Rekan kerjanya menyarankan agar dibiarkan saja. Tindakan berintegritas yang harus diambil Rivera adalah...', [
+            'Menyetujui berkas tersebut karena nilainya kecil', 'Mengembalikan berkas untuk diperbaiki sesuai bukti riil', 'Menutup selisih tersebut menggunakan uang pribadi', 'Mengabaikan temuan asalkan laporan cepat selesai', 'Melaporkan rekannya ke media sosial tanpa konfirmasi'
+          ], 1, 'Integritas menuntut kesesuaian dokumen pertanggungjawaban dengan bukti riil tanpa memandang besar kecilnya selisih.', 7903),
+          mkSkQ('TWK', 'Nilai Antikorupsi (Arsip 79)', 'Nilai antikorupsi yang menekankan pada keberanian untuk menolak praktik kecurangan meskipun berada dalam lingkungan yang permisif disebut...', [
+            'Kesederhanaan', 'Keberanian', 'Kepedulian', 'Kemandirian', 'Kerja keras'
+          ], 1, 'Salah satu dari 9 nilai antikorupsi KPK adalah Keberanian: tegas menolak dan melaporkan kecurangan di tengah tekanan lingkungan.', 7904),
+          mkSkQ('TWK', 'Bela Negara Siber (Arsip 79)', 'Sebagai ASN di bidang teknologi informasi, Totti melakukan audit keamanan siber secara rutin untuk mencegah kebocoran data kependudukan. Tindakan ini merupakan bentuk bela negara pada aspek...', [
+            'Pertahanan militer konvensional', 'Ancaman non-militer di bidang siber dan informasi', 'Diplomasi luar negeri bilateral', 'Penegakan hukum pidana umum', 'Penguatan tradisi lokal'
+          ], 1, 'Perlindungan data kependudukan dari kebocoran siber merupakan bela negara menghadapi ancaman non-militer bidang siber.', 7905),
+          mkSkQ('TWK', 'Pasal 27 Ayat (3) (Arsip 79)', 'Pasal 27 ayat (3) UUD NRI Tahun 1945 menegaskan bahwa setiap warga negara berhak dan wajib ikut serta dalam upaya...', [
+            'Pemilihan umum secara langsung', 'Pembelaan negara', 'Pendidikan dasar sembilan tahun', 'Pengelolaan sumber daya alam', 'Pembentukan organisasi politik'
+          ], 1, 'Pasal 27 ayat (3) UUD 1945 berbunyi: Setiap warga negara berhak dan wajib ikut serta dalam upaya pembelaan negara.', 7906),
+          mkSkQ('TWK', 'Kata Baku Naskah Dinas (Arsip 79)', 'Penulisan kata baku yang tepat untuk digunakan Rivera dalam naskah dinas resmi adalah...', [
+            'Analisa, resiko, sistem', 'Analisis, risiko, sistem', 'Analis, resiko, sistim', 'Analisis, risiko, sistim', 'Analisa, risiko, sistem'
+          ], 1, 'Bentuk baku KBBI adalah "analisis" (bukan analisa), "risiko" (bukan resiko), dan "sistem" (bukan sistim).', 7907),
+          mkSkQ('TWK', 'Kalimat Efektif Undangan (Arsip 79)', 'Kalimat efektif yang tepat untuk surat undangan rapat resmi yang disusun oleh Inzaghi adalah...', [
+            'Kepada para seluruh peserta rapat diharapkan hadir tepat waktu.',
+            'Semua para peserta rapat dimohon hadir tepat pada waktunya.',
+            'Seluruh peserta rapat dimohon hadir tepat waktu.',
+            'Bagi peserta rapat agar supaya hadir tepat waktu.',
+            'Para peserta-peserta rapat diharap hadir tepat waktu.'
+          ], 2, '"Seluruh peserta rapat dimohon hadir tepat waktu." hemat, jelas subjek-predikatnya, dan bebas pleonasme.', 7908),
+          mkSkQ('TWK', 'Penulisan Tanggal Surat (Arsip 79)', 'Penggunaan tanda baca yang benar pada penulisan tempat dan tanggal surat dinas adalah...', [
+            'Jakarta, 12 Mei 2026.', 'Jakarta 12 Mei 2026', 'Jakarta, 12 Mei 2026', 'Jakarta: 12 Mei 2026', 'Jakarta - 12 Mei 2026.'
+          ], 2, 'Penulisan tempat dan tanggal surat dipisahkan tanda koma dan tidak diakhiri tanda titik: "Jakarta, 12 Mei 2026".', 7909),
+          mkSkQ('TWK', 'Gabungan Kata Baku (Arsip 79)', 'Penulisan gabungan kata yang tepat dalam dokumen perencanaan adalah...', [
+            'Kerjasama dan tandatangan', 'Kerja sama dan tanda tangan', 'Kerja-sama dan tanda-tangan', 'Kerjasama dan tanda tangan', 'Kerja sama dan tandatangan'
+          ], 1, 'Gabungan kata "kerja sama" dan "tanda tangan" ditulis terpisah karena tidak mendapat awalan dan akhiran sekaligus.', 7910),
+          // 10 TIU Arsip 79
+          mkSkQ('TIU', 'Analogi Kata (Arsip 79)', 'Hubungan kata yang setara dengan Kacamata : Mata adalah...', [
+            'Sepatu : Tangan', 'Topi : Leher', 'Jam : Saku', 'Helm : Kepala', 'Dasi : Pinggang'
+          ], 3, 'Kacamata melindungi/dipakai pada Mata, sebagaimana Helm melindungi/dipakai pada Kepala.', 7911),
+          mkSkQ('TIU', 'Analogi Kata (Arsip 79)', 'Hubungan kata yang setara dengan Kertas : Pena adalah...', [
+            'Hujan : Payung', 'Meja : Kursi', 'Batu : Air', 'Buku : Rak', 'Kanvas : Kuas'
+          ], 4, 'Kertas adalah media yang digores dengan Pena, sebagaimana Kanvas adalah media yang digores dengan Kuas.', 7912),
+          mkSkQ('TIU', 'Analogi Profesi (Arsip 79)', 'Hubungan kata yang setara dengan Dokter : Stetoskop adalah...', [
+            'Pelukis : Palet', 'Koki : Restoran', 'Supir : Jalan', 'Guru : Murid', 'Petani : Sawah'
+          ], 0, 'Dokter menggunakan alat kerja Stetoskop, sebagaimana Pelukis menggunakan alat kerja Palet.', 7913),
+          mkSkQ('TIU', 'Analogi Negara (Arsip 79)', 'Hubungan kata yang setara dengan Indonesia : Jakarta adalah...', [
+            'Jepang : Osaka', 'Spanyol : Sevilla', 'Italia : Roma', 'Prancis : Lyon', 'Jerman : Munich'
+          ], 2, 'Jakarta adalah ibu kota Indonesia, sebagaimana Roma adalah ibu kota Italia.', 7914),
+          mkSkQ('TIU', 'Silogisme (Arsip 79)', 'Tidak ada peserta ujian yang lulus tanpa memenuhi nilai ambang batas. Cambiaso lulus ujian seleksi. Kesimpulan yang benar adalah...', [
+            'Cambiaso tidak memenuhi nilai ambang batas',
+            'Cambiaso memenuhi nilai ambang batas',
+            'Cambiaso mendapatkan nilai sempurna di semua materi',
+            'Nilai ambang batas tidak berlaku bagi semua peserta',
+            'Cambiaso mengikuti ujian susulan'
+          ], 1, 'Syarat mutlak lulus adalah memenuhi ambang batas. Karena Cambiaso lulus, pasti ia memenuhi nilai ambang batas.', 7915),
+          mkSkQ('TIU', 'Silogisme Sebagian (Arsip 79)', 'Semua anggota tim kerja Gentile mengikuti pelatihan digital. Sebagian peserta pelatihan digital mendapatkan sertifikat kompetensi. Kesimpulan yang paling tepat adalah...', [
+            'Semua anggota tim kerja mendapatkan sertifikat kompetensi',
+            'Sebagian anggota tim kerja mungkin mendapatkan sertifikat kompetensi',
+            'Tidak ada anggota tim kerja yang mendapatkan sertifikat kompetensi',
+            'Hanya anggota tim kerja yang mendapatkan sertifikat',
+            'Pelatihan digital tidak memberikan sertifikat'
+          ], 1, 'Karena tidak dipastikan irisan antara himpunan tim kerja dan penerima sertifikat, simpulan yang sah adalah "mungkin sebagian".', 7916),
+          mkSkQ('TIU', 'Modus Tollens (Arsip 79)', 'Jika anggaran disetujui, maka Cabrini memulai renovasi gedung. Saat ini Cabrini tidak memulai renovasi gedung. Kesimpulan yang sah adalah...', [
+            'Anggaran disetujui tetapi terlambat', 'Renovasi gedung dibatalkan selamanya', 'Anggaran tidak disetujui', 'Cabrini mengundurkan diri dari proyek', 'Anggaran dialihkan ke proyek lain'
+          ], 2, 'Modus Tollens: P → Q, diketahui ~Q, maka ~P (Anggaran tidak disetujui).', 7917),
+          mkSkQ('TIU', 'Analitis Antrean (Arsip 79)', 'Dalam antrean pelayanan, Verratti berada di depan Vialli. Bastoni berada di belakang Vialli, dan Pagliuca berada paling depan. Urutan dari yang paling depan hingga paling belakang adalah...', [
+            'Verratti - Pagliuca - Vialli - Bastoni', 'Pagliuca - Verratti - Vialli - Bastoni', 'Pagliuca - Vialli - Verratti - Bastoni', 'Verratti - Vialli - Bastoni - Pagliuca', 'Pagliuca - Verratti - Bastoni - Vialli'
+          ], 1, 'Pagliuca paling depan, lalu Verratti di depan Vialli, dan Bastoni di belakang Vialli → Pagliuca - Verratti - Vialli - Bastoni.', 7918),
+          mkSkQ('TIU', 'Berhitung Cepat (Arsip 79)', 'Hasil dari (24 × 12) + 58 adalah...', [
+            '334', '336', '358', '356', '346'
+          ], 4, '24 × 12 = 288. Lalu 288 + 58 = 346.', 7919),
+          mkSkQ('TIU', 'Berhitung Cepat (Arsip 79)', 'Hasil dari (26 × 8) + 37 adalah...', [
+            '253', '237', '245', '235', '255'
+          ], 2, '26 × 8 = 208. Lalu 208 + 37 = 245.', 7920)
+        ];
+
+        return [
+          {
+            id: 'sk-25',
+            category: 'sebelah-kampus',
+            badge: 'Arsip Sebelah Kampus #25',
+            title: 'TO Sebelah Kampus #1 — Simulasi SKD Arsip 25',
+            desc: '10 TWK + 10 TIU + 10 TKP (Skala 1–5) • Kisi-Kisi KepmenPANRB 2026 lengkap pembahasan.',
+            minutes: 30,
+            questions: sk25
+          },
+          {
+            id: 'sk-26',
+            category: 'sebelah-kampus',
+            badge: 'Arsip Sebelah Kampus #26',
+            title: 'TO Sebelah Kampus #2 — Simulasi SKD Arsip 26',
+            desc: '10 TWK + 10 TIU (termasuk Induktif, XOR & Spasial) + 10 TKP Skala 1–5 • Lengkap pembahasan.',
+            minutes: 30,
+            questions: sk26
+          },
+          {
+            id: 'sk-27',
+            category: 'sebelah-kampus',
+            badge: 'Arsip Sebelah Kampus #27',
+            title: 'TO Sebelah Kampus #3 — Simulasi SKD Arsip 27',
+            desc: '10 TWK + 10 TIU (Faktorial, Matriks, Spasial Dadu) + 10 TKP Anti-Radikalisme & TIK.',
+            minutes: 30,
+            questions: sk27
+          },
+          {
+            id: 'sk-02',
+            category: 'sebelah-kampus',
+            badge: 'Arsip Sebelah Kampus #02',
+            title: 'TO Sebelah Kampus #4 — Drill TWK HOTS & TKP (Arsip 02)',
+            desc: '12 TWK HOTS (Soepomo, MK vs MA, Gratifikasi, EYD V) + 8 TKP Siber & Anti-Radikalisme.',
+            minutes: 20,
+            questions: sk02
+          },
+          {
+            id: 'sk-79',
+            category: 'sebelah-kampus',
+            badge: 'Arsip Sebelah Kampus #79',
+            title: 'TO Sebelah Kampus #5 — Drill Cepat TWK & TIU (Arsip 79)',
+            desc: '10 TWK Nasionalisme/Bahasa + 10 TIU Analogi, Silogisme, Analitis & Berhitung Cepat.',
+            minutes: 20,
+            questions: sk79
+          }
+        ];
+      }
+
       function buildTryoutPackages() {
         const pool = { TWK: [], TIU: [], TKP: [] };
         DATA.syllabus.forEach(s => {
@@ -4583,23 +5454,30 @@
           });
         });
         return [
+          ...buildSebelahKampusPackages(),
           {
             id: 'to-1',
-            title: 'Paket TO #1 — Mini SKD Lengkap',
-            desc: '5 TWK + 5 TIU + 5 TKP • Cocok untuk latihan paket campuran cepat.',
+            category: 'mini-skd',
+            badge: 'Mini SKD',
+            title: 'Paket Mini #1 — SKD Campuran Cepat',
+            desc: '5 TWK + 5 TIU + 5 TKP • Cocok untuk pemanasan harian 15 menit.',
             minutes: 15,
             questions: [...pool.TWK.slice(0, 5), ...pool.TIU.slice(0, 5), ...pool.TKP.slice(0, 5)]
           },
           {
             id: 'to-2',
-            title: 'Paket TO #2 — Fokus TWK & TIU 2026',
+            category: 'mini-skd',
+            badge: 'Mini SKD',
+            title: 'Paket Mini #2 — Fokus TWK & TIU 2026',
             desc: '5 TWK + 10 TIU (termasuk Penalaran Induktif, Deret & Matriks).',
             minutes: 18,
             questions: [...pool.TWK.slice(5, 10), ...pool.TIU.slice(5, 15)]
           },
           {
             id: 'to-3',
-            title: 'Paket TO #3 — Fokus TKP 6 Pilar & Campuran',
+            category: 'mini-skd',
+            badge: 'Mini SKD',
+            title: 'Paket Mini #3 — Fokus TKP 6 Pilar & Campuran',
             desc: '10 TKP (Pelayanan, Profesional, Jejaring, Sosbud, TIK, Anti Radikalisme) + 5 TWK/TIU.',
             minutes: 15,
             questions: [...pool.TKP.slice(0, 10), ...pool.TWK.slice(0, 2), ...pool.TIU.slice(15, 18)]
@@ -4609,6 +5487,7 @@
 
       const TRYOUT_PACKAGES = buildTryoutPackages();
       let activeTo = null; // { pkg, idx, answers: {}, secLeft, interval, finished, result }
+      let activeToCategory = 'all';
 
       function stopToTimer() {
         if (activeTo && activeTo.interval) {
@@ -4630,19 +5509,32 @@
           const chosen = activeTo.answers[i];
           const isUnanswered = chosen === undefined;
           const isCorrect = chosen === q.answer;
-          if (isCorrect) {
-            correctCnt++;
-            if (q.subtes === 'TWK') twk += 5;
-            else if (q.subtes === 'TIU') tiu += 5;
-            else tkp += 5;
+          let earnedPts = 0;
+          if (q.subtes === 'TKP') {
+            if (!isUnanswered) {
+              earnedPts = Array.isArray(q.scores) ? (q.scores[chosen] || 1) : (isCorrect ? 5 : 3);
+              tkp += earnedPts;
+            }
+            if (earnedPts === 5) {
+              correctCnt++;
+            } else {
+              const cause = isUnanswered ? 'Kehabisan Waktu / Terburu-buru' : 'Belum Paham Konsep';
+              const added = autoLogError(q.subtes, `${activeTo.pkg.title} — ${q.topic}`, q.exp, cause, 'TO Web');
+              if (added) autoLoggedCnt++;
+            }
           } else {
-            // TKP skala 1-5: jika terjawab tapi bukan opsi 5, beri poin 3; kosong = 0
-            if (q.subtes === 'TKP' && !isUnanswered) tkp += 3;
-            const cause = isUnanswered ? 'Kehabisan Waktu / Terburu-buru' : 'Belum Paham Konsep';
-            const added = autoLogError(q.subtes, `${activeTo.pkg.title} — ${q.topic}`, q.exp, cause, 'TO Web');
-            if (added) autoLoggedCnt++;
+            if (isCorrect) {
+              earnedPts = 5;
+              correctCnt++;
+              if (q.subtes === 'TWK') twk += 5;
+              else tiu += 5;
+            } else {
+              const cause = isUnanswered ? 'Kehabisan Waktu / Terburu-buru' : 'Belum Paham Konsep';
+              const added = autoLogError(q.subtes, `${activeTo.pkg.title} — ${q.topic}`, q.exp, cause, 'TO Web');
+              if (added) autoLoggedCnt++;
+            }
           }
-          reviewItems.push({ idx: i, q, chosen, isCorrect, isUnanswered });
+          reviewItems.push({ idx: i, q, chosen, isCorrect, isUnanswered, earnedPts });
         });
 
         const total = twk + tiu + tkp;
@@ -4653,18 +5545,18 @@
         // Otomatis simpan ke Riwayat Tryout
         state.scoreHistory.unshift({
           id: 'hist-' + Date.now(),
-          label: `${activeTo.pkg.title} (${pct}% benar)`,
+          label: `${activeTo.pkg.title} (${pct}% optimal)`,
           twk, tiu, tkp, total, passed,
           date: todayStr()
         });
-        saveState('SAVE_TRYOUT', `[TO Web] ${activeTo.pkg.title}: ${correctCnt}/${qs.length} benar (${pct}%), ${autoLoggedCnt} soal masuk Error Log`);
+        saveState('SAVE_TRYOUT', `[TO Web] ${activeTo.pkg.title}: ${correctCnt}/${qs.length} optimal (${pct}%), ${autoLoggedCnt} soal masuk Error Log`);
         renderScoreHistory();
         renderErrorLogs();
         renderDashboard();
         renderTryout();
         showToast(autoByTime
-          ? `Waktu TO habis! ${autoLoggedCnt} soal salah otomatis masuk Error Log.`
-          : `TO selesai! ${autoLoggedCnt} soal salah otomatis dicatat ke Error Log.`
+          ? `Waktu TO habis! ${autoLoggedCnt} soal salah/kurang optimal otomatis masuk Error Log.`
+          : `TO selesai! ${autoLoggedCnt} soal salah/kurang optimal otomatis dicatat ke Error Log.`
         );
       }
 
@@ -4691,23 +5583,64 @@
 
         // 1. Pilih Paket TO
         if (!activeTo) {
+          const skCount = TRYOUT_PACKAGES.filter(p => p.category === 'sebelah-kampus').length;
+          const miniCount = TRYOUT_PACKAGES.filter(p => p.category === 'mini-skd').length;
+          const filtered = activeToCategory === 'all'
+            ? TRYOUT_PACKAGES
+            : TRYOUT_PACKAGES.filter(p => p.category === activeToCategory);
+
           el.innerHTML = `
             <div class="to-auto-banner">
               <div>
-                <strong>🏆 Simulasi Tryout (TO) SKD Langsung di Web</strong>
-                <div class="muted-sm">Setelah selesai mengerjakan, skor otomatis tersimpan ke Riwayat &amp; semua soal salah <strong>otomatis masuk Error Log</strong>!</div>
+                <strong>🏆 Simulasi Tryout (TO) SKD Langsung di Web • Arsip Sebelah Kampus 2026</strong>
+                <div class="muted-sm">Tersedia <strong>${TRYOUT_PACKAGES.length} Paket TO (${TRYOUT_PACKAGES.reduce((a, p) => a + p.questions.length, 0)} soal interaktif)</strong> dengan skoring TKP 1–5 asli &amp; otomatis mencatat soal salah ke <strong>Error Log</strong>!</div>
               </div>
             </div>
+
+            <div class="chip-row" style="margin-bottom:14px;">
+              <button type="button" class="chip ${activeToCategory === 'all' ? 'active' : ''}" data-to-cat="all">Semua Paket (${TRYOUT_PACKAGES.length})</button>
+              <button type="button" class="chip ${activeToCategory === 'sebelah-kampus' ? 'active' : ''}" data-to-cat="sebelah-kampus">📚 Arsip Sebelah Kampus (${skCount})</button>
+              <button type="button" class="chip ${activeToCategory === 'mini-skd' ? 'active' : ''}" data-to-cat="mini-skd">⚡ Mini SKD Cepat (${miniCount})</button>
+            </div>
+
             <div class="to-pack-grid">
-              ${TRYOUT_PACKAGES.map(p => `
+              ${filtered.map(p => `
                 <div class="to-pack-card">
-                  <span class="badge-soft" style="align-self:flex-start;">${p.questions.length} Soal • ${p.minutes} Menit</span>
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;">
+                    <span class="badge-soft">${p.questions.length} Soal • ${p.minutes} Menit</span>
+                    <span style="font-size:11px;font-weight:700;color:${p.category === 'sebelah-kampus' ? 'var(--primary)' : 'var(--tkp)'};">${escapeHtml(p.badge || 'SKD 2026')}</span>
+                  </div>
                   <h4>${escapeHtml(p.title)}</h4>
                   <p class="to-pack-meta" style="flex:1;">${escapeHtml(p.desc)}</p>
                   <button type="button" class="btn btn-primary btn-sm btn-block" data-to-start="${p.id}">▶ Mulai Tryout</button>
                 </div>
               `).join('')}
             </div>
+
+            <details class="card" style="margin-top:16px;padding:16px;">
+              <summary style="cursor:pointer;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                <span>📂 Arsip Lengkap 33 PDF Sebelah Kampus 2026 (Google Drive)</span>
+                <span class="badge-soft">33 File PDF</span>
+              </summary>
+              <p class="muted-sm" style="margin:10px 0 12px;">Ingin latihan paket penuh 110 soal/bab secara offline? Buka langsung folder atau pilih salah satu dari 33 file PDF arsip di bawah ini:</p>
+              <div style="margin-bottom:12px;">
+                <a href="https://drive.google.com/drive/folders/1nbXbWIZuGHuSdGVuiZLHAiUfzH-BTB7U" target="_blank" rel="noopener" class="btn btn-outline btn-xs">🔗 Buka Folder Google Drive Sebelah Kampus</a>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:12px;">
+                ${SEBELAH_KAMPUS_PDFS.map(g => `
+                  <div>
+                    <div style="font-size:12px;font-weight:800;color:var(--primary);margin-bottom:6px;">${escapeHtml(g.group)}</div>
+                    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;">
+                      ${g.items.map(f => `
+                        <a href="https://drive.google.com/file/d/${f.id}/view" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:8px;padding:9px 11px;border-radius:10px;border:1px solid var(--border);background:var(--surface-2);text-decoration:none;color:var(--text);font-size:12.5px;font-weight:600;">
+                          <span>📄</span><span style="flex:1;line-height:1.3;">${escapeHtml(f.name)}</span><span style="color:var(--primary);font-size:11px;">↗</span>
+                        </a>
+                      `).join('')}
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            </details>
           `;
           return;
         }
@@ -4720,7 +5653,7 @@
               <div class="card-head">
                 <div>
                   <h3>🏁 Hasil ${escapeHtml(activeTo.pkg.title)}</h3>
-                  <p>Benar ${r.correctCnt} dari ${r.totalQ} soal (${r.pct}%) • <strong>${r.autoLoggedCnt} soal salah otomatis masuk Error Log!</strong></p>
+                  <p>Optimal ${r.correctCnt} dari ${r.totalQ} soal (${r.pct}%) • <strong>${r.autoLoggedCnt} soal salah/kurang optimal otomatis masuk Error Log!</strong></p>
                 </div>
                 <div style="display:flex;gap:8px;flex-wrap:wrap;">
                   <button type="button" class="btn btn-primary btn-sm" id="toGoErrorLogBtn">📝 Lihat Error Log →</button>
@@ -4731,25 +5664,31 @@
                 <div class="cb-item"><span>TWK</span><strong>${r.twk}</strong></div>
                 <div class="cb-item"><span>TIU</span><strong>${r.tiu}</strong></div>
                 <div class="cb-item"><span>TKP</span><strong>${r.tkp}</strong></div>
+                <div class="cb-item"><span>TOTAL</span><strong>${r.total}</strong></div>
               </div>
               <div style="display:flex;flex-direction:column;gap:10px;">
-                ${r.reviewItems.map(it => `
-                  <div class="mini-quiz-item" style="border-left:4px solid ${it.isCorrect ? 'var(--tkp)' : 'var(--twk)'};">
+                ${r.reviewItems.map(it => {
+                  const isTkp = it.q.subtes === 'TKP';
+                  const statusLabel = isTkp
+                    ? (it.earnedPts === 5 ? '✓ Poin 5 (Terbaik)' : (it.isUnanswered ? '✗ Kosong (0 • Error Log)' : `⚠ Poin ${it.earnedPts}/5 (Error Log)`))
+                    : (it.isCorrect ? '✓ Benar (+5)' : (it.isUnanswered ? '✗ Kosong (Error Log)' : '✗ Salah (Error Log)'));
+                  const borderCol = (isTkp ? it.earnedPts === 5 : it.isCorrect) ? 'var(--tkp)' : 'var(--twk)';
+                  return `
+                  <div class="mini-quiz-item" style="border-left:4px solid ${borderCol};">
                     <div style="display:flex;align-items:center;gap:6px;margin-bottom:6px;flex-wrap:wrap;">
                       <span class="subtes-badge ${it.q.subtes.toLowerCase()}">${it.q.subtes}</span>
                       <span class="muted-sm">${escapeHtml(it.q.topic)}</span>
-                      <span style="margin-left:auto;font-size:12px;font-weight:800;color:${it.isCorrect ? 'var(--tkp)' : 'var(--twk)'};">
-                        ${it.isCorrect ? '✓ Benar' : (it.isUnanswered ? '✗ Kosong (Masuk Error Log)' : '✗ Salah (Masuk Error Log)')}
-                      </span>
+                      <span style="margin-left:auto;font-size:12px;font-weight:800;color:${borderCol};">${statusLabel}</span>
                     </div>
                     <div class="mini-quiz-q">${it.idx + 1}. ${escapeHtml(it.q.q)}</div>
                     <div class="muted-sm" style="margin-bottom:6px;">
                       Jawabanmu: <strong>${it.isUnanswered ? 'Tidak dijawab' : String.fromCharCode(65 + it.chosen) + '. ' + escapeHtml(it.q.options[it.chosen])}</strong>
-                      ${!it.isCorrect ? ` • Kunci: <strong style="color:var(--tkp);">${String.fromCharCode(65 + it.q.answer)}. ${escapeHtml(it.q.options[it.q.answer])}</strong>` : ''}
+                      ${!(isTkp ? it.earnedPts === 5 : it.isCorrect) ? ` • ${isTkp ? 'Opsi Poin 5' : 'Kunci'}: <strong style="color:var(--tkp);">${String.fromCharCode(65 + it.q.answer)}. ${escapeHtml(it.q.options[it.q.answer])}</strong>` : ''}
                     </div>
                     <div class="mini-exp"><strong>Pembahasan:</strong> ${escapeHtml(it.q.exp)}</div>
                   </div>
-                `).join('')}
+                `;
+                }).join('')}
               </div>
             </div>
           `;
@@ -5392,6 +6331,8 @@
         });
 
         document.getElementById('tryoutContainer').addEventListener('click', e => {
+          const cat = e.target.closest('[data-to-cat]');
+          if (cat) { activeToCategory = cat.dataset.toCat; renderTryout(); return; }
           const st = e.target.closest('[data-to-start]');
           if (st) { startTryoutPackage(st.dataset.toStart); return; }
           const jmp = e.target.closest('[data-to-jump]');
