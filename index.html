@@ -1852,14 +1852,18 @@
                 <div class="lb-head">
                   <div>
                     <h3>🏆 Peringkat Pejuang NIP</h3>
-                    <p id="lbSubMeta">Peringkat pengguna berdasarkan total XP</p>
+                    <p id="lbSubMeta">Top 5 pengguna dengan XP tertinggi</p>
                   </div>
-                  <button type="button" class="btn btn-ghost btn-xs" id="refreshLbBtn" title="Muat ulang peringkat">↻ Segarkan</button>
+                  <div style="display:flex;align-items:center;gap:6px;">
+                    <button type="button" class="btn btn-ghost btn-xs" id="refreshLbBtn" title="Muat ulang peringkat">↻</button>
+                    <button type="button" class="btn btn-primary btn-xs" id="openAllLbBtn" title="Lihat semua peringkat Pejuang NIP">Semua &rsaquo;</button>
+                  </div>
                 </div>
                 <div class="lb-list" id="dashLeaderboardList">
                   <div class="muted-sm" style="text-align:center;padding:18px;">Memuat peringkat XP...</div>
                 </div>
                 <div class="lb-me-footer" id="dashLeaderboardMe" hidden></div>
+                <button type="button" class="btn btn-ghost btn-xs btn-block" id="openAllLbFootBtn" hidden style="margin-top:9px;font-weight:700;color:var(--primary);">Lihat semua peringkat &rsaquo;</button>
               </div>
 
               <!-- Schedule Calendar Widget -->
@@ -2696,6 +2700,23 @@
           <button type="button" class="btn btn-danger-ghost btn-sm" id="logoutBtn" style="flex:1;">Keluar (Logout)</button>
         </div>
       </div>
+    </div>
+  </div>
+
+  <!-- Modal Semua Peringkat Pejuang NIP -->
+  <div class="modal-backdrop" id="allLeaderboardModal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="allLbModalTitle" style="max-width:520px;">
+      <div class="modal-head">
+        <div>
+          <h3 id="allLbModalTitle">🏆 Semua Peringkat Pejuang NIP</h3>
+          <div class="muted-sm" id="allLbModalSub">Urutan seluruh pengguna berdasarkan total XP</div>
+        </div>
+        <button type="button" class="icon-btn" id="closeAllLbModal" aria-label="Tutup">✕</button>
+      </div>
+      <div style="margin-bottom:10px;">
+        <input type="search" id="allLbSearchInput" placeholder="Cari nama atau @username..." style="width:100%;" />
+      </div>
+      <div class="lb-list" id="allLeaderboardList" style="max-height:60vh;"></div>
     </div>
   </div>
 
@@ -4799,75 +4820,111 @@
         }
       }
 
+      function buildLeaderboardRowHtml(u) {
+        const medal = u.rank === 1 ? '🥇' : u.rank === 2 ? '🥈' : u.rank === 3 ? '🥉' : `#${u.rank}`;
+        const avCls = u.rank <= 3 ? `r${u.rank}` : '';
+        const initials = String(u.displayName || u.username || 'P').trim().slice(0, 2).toUpperCase();
+        const av = u.avatar || (u.isMe ? state.avatar : null);
+        let avInner = escapeHtml(initials);
+        let avExtraCls = avCls;
+        let avStyle = '';
+        if (av && av.type === 'photo' && isSafeAvatarPhoto(av.value)) {
+          avInner = `<img src="${av.value}" alt="Avatar" />`;
+        } else if (av && av.type === 'icon' && av.value) {
+          avExtraCls = 'is-icon';
+          avInner = escapeHtml(av.value);
+          if (av.bg) avStyle = ` style="background:${escapeHtml(av.bg)};"`;
+        }
+        return `
+          <div class="lb-row ${u.isMe ? 'me' : ''}">
+            <div class="lb-rank ${u.rank <= 3 ? 'top' : ''}">${medal}</div>
+            <div class="lb-avatar ${avExtraCls}"${avStyle}>${avInner}</div>
+            <div class="lb-info">
+              <div class="lb-name">${escapeHtml(u.displayName || u.username)}${u.isMe ? '<span class="lb-me-badge">Kamu</span>' : ''}</div>
+              <div class="lb-sub">Lv.${u.level || 1} ${escapeHtml(u.levelName || 'Pejuang Pemula')} • ${u.tryoutCount || 0} TO</div>
+            </div>
+            <div class="lb-right">
+              <span class="lb-xp-pill">💎 ${u.xp || 0} XP</span>
+              <span class="lb-streak-mini">🔥 ${u.streak || 0} hr</span>
+            </div>
+          </div>
+        `;
+      }
+
+      function getFallbackLocalRow() {
+        const localXp = getLocalUserXp();
+        const localName = currentUser ? (currentUser.displayName || currentUser.username) : 'Pejuang Lokal';
+        let lv = 1, lvName = 'Pejuang Pemula';
+        if (localXp >= 800) { lv = 4; lvName = 'Kandidat NIP'; }
+        else if (localXp >= 450) { lv = 3; lvName = 'Siap Tempur SKD'; }
+        else if (localXp >= 150) { lv = 2; lvName = 'Pembelajar Konsisten'; }
+        return {
+          rank: 1, displayName: localName, username: currentUser?.username || 'lokal',
+          avatar: state.avatar || null, xp: localXp, level: lv, levelName: lvName,
+          streak: state.streak || 0, tryoutCount: (state.scoreHistory || []).length, isMe: true
+        };
+      }
+
+      function renderAllLeaderboardModal() {
+        const listEl = document.getElementById('allLeaderboardList');
+        const subEl = document.getElementById('allLbModalSub');
+        const q = (document.getElementById('allLbSearchInput')?.value || '').trim().toLowerCase();
+        if (!listEl) return;
+        const allRows = (lbCache && Array.isArray(lbCache.leaderboard) && lbCache.leaderboard.length)
+          ? lbCache.leaderboard
+          : [getFallbackLocalRow()];
+        const filtered = q
+          ? allRows.filter(u => `${u.displayName || ''} ${u.username || ''}`.toLowerCase().includes(q))
+          : allRows;
+        if (subEl) subEl.textContent = `Menampilkan ${filtered.length} dari ${allRows.length} pejuang terdaftar`;
+        listEl.innerHTML = filtered.length
+          ? filtered.map(buildLeaderboardRowHtml).join('')
+          : '<div class="muted-sm" style="text-align:center;padding:20px;">Tidak ada pejuang yang cocok dengan pencarian.</div>';
+      }
+
       function renderLeaderboard(data) {
         const listEl = document.getElementById('dashLeaderboardList');
         const meEl = document.getElementById('dashLeaderboardMe');
         const subEl = document.getElementById('lbSubMeta');
+        const footBtn = document.getElementById('openAllLbFootBtn');
         if (!listEl) return;
 
         const rows = (data && Array.isArray(data.leaderboard)) ? data.leaderboard : [];
         if (subEl) {
           subEl.textContent = data && data.totalUsers
-            ? `${data.totalUsers} pejuang terdaftar • Diurutkan dari XP tertinggi`
-            : 'Peringkat pengguna berdasarkan total XP';
+            ? `Top 5 dari ${data.totalUsers} pejuang • Berdasarkan XP`
+            : 'Top 5 pengguna dengan XP tertinggi';
         }
 
-        const renderRow = (u) => {
-          const medal = u.rank === 1 ? '🥇' : u.rank === 2 ? '🥈' : u.rank === 3 ? '🥉' : `#${u.rank}`;
-          const avCls = u.rank <= 3 ? `r${u.rank}` : '';
-          const initials = String(u.displayName || u.username || 'P').trim().slice(0, 2).toUpperCase();
-          const av = u.avatar || (u.isMe ? state.avatar : null);
-          let avInner = escapeHtml(initials);
-          let avExtraCls = avCls;
-          let avStyle = '';
-          if (av && av.type === 'photo' && isSafeAvatarPhoto(av.value)) {
-            avInner = `<img src="${av.value}" alt="Avatar" />`;
-          } else if (av && av.type === 'icon' && av.value) {
-            avExtraCls = 'is-icon';
-            avInner = escapeHtml(av.value);
-            if (av.bg) avStyle = ` style="background:${escapeHtml(av.bg)};"`;
-          }
-          return `
-            <div class="lb-row ${u.isMe ? 'me' : ''}">
-              <div class="lb-rank ${u.rank <= 3 ? 'top' : ''}">${medal}</div>
-              <div class="lb-avatar ${avExtraCls}"${avStyle}>${avInner}</div>
-              <div class="lb-info">
-                <div class="lb-name">${escapeHtml(u.displayName || u.username)}${u.isMe ? '<span class="lb-me-badge">Kamu</span>' : ''}</div>
-                <div class="lb-sub">Lv.${u.level || 1} ${escapeHtml(u.levelName || 'Pejuang Pemula')} • ${u.tryoutCount || 0} TO</div>
-              </div>
-              <div class="lb-right">
-                <span class="lb-xp-pill">💎 ${u.xp || 0} XP</span>
-                <span class="lb-streak-mini">🔥 ${u.streak || 0} hr</span>
-              </div>
-            </div>
-          `;
-        };
-
         if (!rows.length) {
-          const localXp = getLocalUserXp();
-          const localName = currentUser ? (currentUser.displayName || currentUser.username) : 'Pejuang Lokal';
-          let lv = 1, lvName = 'Pejuang Pemula';
-          if (localXp >= 800) { lv = 4; lvName = 'Kandidat NIP'; }
-          else if (localXp >= 450) { lv = 3; lvName = 'Siap Tempur SKD'; }
-          else if (localXp >= 150) { lv = 2; lvName = 'Pembelajar Konsisten'; }
-          listEl.innerHTML = renderRow({
-            rank: 1, displayName: localName, xp: localXp, level: lv, levelName: lvName,
-            streak: state.streak || 0, tryoutCount: (state.scoreHistory || []).length, isMe: true
-          });
+          listEl.innerHTML = buildLeaderboardRowHtml(getFallbackLocalRow());
           if (meEl) meEl.hidden = true;
+          if (footBtn) footBtn.hidden = true;
           return;
         }
 
-        listEl.innerHTML = rows.map(renderRow).join('');
+        const top5 = rows.slice(0, 5);
+        listEl.innerHTML = top5.map(buildLeaderboardRowHtml).join('');
         if (meEl) {
-          const inTop = rows.some(r => r.isMe);
-          if (!inTop && data && data.me) {
+          const inTop5 = top5.some(r => r.isMe);
+          if (!inTop5 && data && data.me) {
             meEl.hidden = false;
-            meEl.innerHTML = renderRow(data.me);
+            meEl.innerHTML = buildLeaderboardRowHtml(data.me);
           } else {
             meEl.hidden = true;
             meEl.innerHTML = '';
           }
+        }
+        if (footBtn) {
+          if (rows.length > 5) {
+            footBtn.hidden = false;
+            footBtn.textContent = `Lihat semua ${rows.length} pejuang ›`;
+          } else {
+            footBtn.hidden = true;
+          }
+        }
+        if (!document.getElementById('allLeaderboardModal')?.hidden) {
+          renderAllLeaderboardModal();
         }
       }
 
@@ -6909,6 +6966,27 @@
           if (b) b.disabled = false;
           showToast('Peringkat XP diperbarui!');
         });
+
+        const openAllLb = async () => {
+          const modal = document.getElementById('allLeaderboardModal');
+          if (!modal) return;
+          const inp = document.getElementById('allLbSearchInput');
+          if (inp) inp.value = '';
+          modal.hidden = false;
+          renderAllLeaderboardModal();
+          await loadLeaderboard();
+          renderAllLeaderboardModal();
+        };
+        document.getElementById('openAllLbBtn')?.addEventListener('click', openAllLb);
+        document.getElementById('openAllLbFootBtn')?.addEventListener('click', openAllLb);
+        document.getElementById('closeAllLbModal')?.addEventListener('click', () => {
+          const m = document.getElementById('allLeaderboardModal');
+          if (m) m.hidden = true;
+        });
+        document.getElementById('allLeaderboardModal')?.addEventListener('click', e => {
+          if (e.target.id === 'allLeaderboardModal') e.target.hidden = true;
+        });
+        document.getElementById('allLbSearchInput')?.addEventListener('input', renderAllLeaderboardModal);
 
         // Profile Avatar (Photo / Icon) Picker Events
         document.getElementById('uploadAvatarBtn')?.addEventListener('click', () => {
