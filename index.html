@@ -1835,7 +1835,15 @@
           </div>
 
           <div id="resView-flashcards" hidden>
-            <div class="card flashcard-shell">
+            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+              <div class="segmented" id="fcSubModeSwitch">
+                <button type="button" class="seg-btn active" data-fc-sub="cards">🃏 Mode Kartu Flip</button>
+                <button type="button" class="seg-btn" data-fc-sub="quiz">🎯 Mode Kuis Flashcard</button>
+              </div>
+              <span class="muted-sm">Uji hafalan 67 kartu Pasal UUD, Sistematika &amp; Sinonim–Antonim</span>
+            </div>
+
+            <div class="card flashcard-shell" id="fcCardShell">
               <div class="fc-header">
                 <span class="badge-soft" id="fcTopicBadge">Topik</span>
                 <span class="fc-counter" id="fcCounter">1 / 67</span>
@@ -1861,6 +1869,8 @@
                 <button type="button" class="btn btn-primary" id="fcNextBtn">Berikutnya →</button>
               </div>
             </div>
+
+            <div class="card quiz-shell" id="fcQuizShell" hidden></div>
           </div>
         </section>
 
@@ -4793,6 +4803,89 @@
         mBtn.className = isMastered ? 'btn btn-success' : 'btn btn-ghost';
       }
 
+      let fcSubMode = 'cards';
+      let fcQuizState = null; // { items: [{card, opts, ansIdx}], idx, score, chosen }
+
+      function startFcQuizRound() {
+        const pool = [...fcList];
+        for (let i = pool.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [pool[i], pool[j]] = [pool[j], pool[i]];
+        }
+        const selected = pool.slice(0, Math.min(10, pool.length));
+        const items = selected.map(card => {
+          const sameTopic = DATA.flashcards.filter(f => f.topic === card.topic && f.id !== card.id);
+          const distractPool = sameTopic.length >= 3 ? [...sameTopic] : DATA.flashcards.filter(f => f.id !== card.id);
+          for (let i = distractPool.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [distractPool[i], distractPool[j]] = [distractPool[j], distractPool[i]];
+          }
+          const opts = [card.back, ...distractPool.slice(0, 3).map(d => d.back)];
+          for (let i = opts.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [opts[i], opts[j]] = [opts[j], opts[i]];
+          }
+          return { card, opts, ansIdx: opts.indexOf(card.back) };
+        });
+        fcQuizState = { items, idx: 0, score: 0, chosen: null };
+        renderFcQuiz();
+      }
+
+      function renderFcQuiz() {
+        const el = document.getElementById('fcQuizShell');
+        if (!el) return;
+        if (!fcQuizState || !fcQuizState.items.length) {
+          startFcQuizRound();
+          return;
+        }
+        const st = fcQuizState;
+        if (st.idx >= st.items.length) {
+          const pct = Math.round((st.score / st.items.length) * 100);
+          el.innerHTML = `
+            <div style="text-align:center;padding:18px 10px;">
+              <div style="font-size:38px;margin-bottom:6px;">${pct >= 80 ? '🏆' : pct >= 60 ? '🎯' : '💪'}</div>
+              <h3>Kuis Flashcard Selesai!</h3>
+              <p class="muted-sm" style="margin:6px 0 16px;">Skor kamu: <strong>${st.score} / ${st.items.length} benar (${pct}%)</strong> • Kartu benar otomatis ditandai dikuasai &amp; kartu salah masuk Error Log.</p>
+              <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+                <button type="button" class="btn btn-primary btn-sm" id="fcQuizRestartBtn">🔁 Kuis 10 Soal Acak Lagi</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="fcQuizBackCardsBtn">🃏 Kembali ke Mode Kartu</button>
+              </div>
+            </div>
+          `;
+          return;
+        }
+        const cur = st.items[st.idx];
+        const isAns = st.chosen !== null;
+        const isCorrect = st.chosen === cur.ansIdx;
+        el.innerHTML = `
+          <div class="quiz-meta">
+            <span class="badge-soft">${escapeHtml(topicTitleById(cur.card.topic))}</span>
+            <span class="fc-counter">Soal ${st.idx + 1} / ${st.items.length} • Benar: ${st.score}</span>
+          </div>
+          <div class="quiz-q">${escapeHtml(cur.card.front)}</div>
+          <div class="quiz-options">
+            ${cur.opts.map((opt, oi) => {
+              let cls = '';
+              if (isAns) {
+                if (oi === cur.ansIdx) cls = 'correct';
+                else if (oi === st.chosen) cls = 'wrong';
+              }
+              return `<button type="button" class="quiz-opt ${cls}" data-fcq-opt="${oi}" ${isAns ? 'disabled' : ''}><strong>${String.fromCharCode(65 + oi)}.</strong> ${escapeHtml(opt).replace(/\n/g, ' • ')}</button>`;
+            }).join('')}
+          </div>
+          ${isAns ? `
+            <div class="mini-exp" style="margin-top:12px;">
+              <strong>${isCorrect ? '✓ Tepat! (+Dikuasai)' : '✗ Belum tepat (Dicatat ke Error Log).'}</strong><br>
+              ${escapeHtml(cur.card.back).replace(/\n/g, '<br>')}
+            </div>
+            <div class="quiz-footer" style="margin-top:14px;">
+              <button type="button" class="btn btn-ghost btn-xs" id="fcQuizRestartBtn">🔀 Ulangi Sesi Baru</button>
+              <button type="button" class="btn btn-primary btn-sm" id="fcQuizNextBtn">${st.idx + 1 < st.items.length ? 'Soal Berikutnya →' : 'Lihat Skor Akhir →'}</button>
+            </div>
+          ` : ''}
+        `;
+      }
+
       function renderQuiz() {
         const el = document.getElementById('quizContainer');
         if (!el) return;
@@ -5817,6 +5910,51 @@
           activeStudyTopic = e.target.value;
           fcList = activeStudyTopic === 'all' ? [...DATA.flashcards] : DATA.flashcards.filter(f => f.topic === activeStudyTopic); fcIndex = 0;
           renderFlashcard();
+          if (fcSubMode === 'quiz') startFcQuizRound();
+        });
+        document.getElementById('fcSubModeSwitch')?.addEventListener('click', e => {
+          const b = e.target.closest('[data-fc-sub]'); if (!b) return;
+          fcSubMode = b.dataset.fcSub;
+          document.querySelectorAll('#fcSubModeSwitch .seg-btn').forEach(x => x.classList.toggle('active', x === b));
+          const cardEl = document.getElementById('fcCardShell');
+          const quizEl = document.getElementById('fcQuizShell');
+          if (cardEl) cardEl.hidden = fcSubMode !== 'cards';
+          if (quizEl) quizEl.hidden = fcSubMode !== 'quiz';
+          if (fcSubMode === 'quiz') startFcQuizRound();
+          else renderFlashcard();
+        });
+        document.getElementById('fcQuizShell')?.addEventListener('click', e => {
+          const opt = e.target.closest('[data-fcq-opt]');
+          if (opt && fcQuizState && fcQuizState.chosen === null) {
+            const idx = Number(opt.dataset.fcqOpt);
+            fcQuizState.chosen = idx;
+            const cur = fcQuizState.items[fcQuizState.idx];
+            if (idx === cur.ansIdx) {
+              fcQuizState.score++;
+              state.masteredFlashcards[cur.card.id] = true;
+              saveState();
+              renderDashboard();
+            } else {
+              const sub = cur.card.topic === 'sinonim-antonim' ? 'TIU' : 'TWK';
+              autoLogError(sub, `Flashcard — ${cur.card.front}`, cur.card.back.replace(/\n/g, ' | '), 'Lupa Hafalan / Pasal / Kosakata', 'Kuis Flashcard');
+            }
+            renderFcQuiz();
+            return;
+          }
+          if (e.target.id === 'fcQuizNextBtn' && fcQuizState) {
+            fcQuizState.idx++;
+            fcQuizState.chosen = null;
+            renderFcQuiz();
+            return;
+          }
+          if (e.target.id === 'fcQuizRestartBtn') { startFcQuizRound(); return; }
+          if (e.target.id === 'fcQuizBackCardsBtn') {
+            fcSubMode = 'cards';
+            document.querySelectorAll('#fcSubModeSwitch .seg-btn').forEach(x => x.classList.toggle('active', x.dataset.fcSub === 'cards'));
+            document.getElementById('fcCardShell').hidden = false;
+            document.getElementById('fcQuizShell').hidden = true;
+            renderFlashcard();
+          }
         });
         const flip = () => document.getElementById('fcCard').classList.toggle('flipped');
         document.getElementById('fcStage').addEventListener('click', flip);
