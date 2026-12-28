@@ -1802,7 +1802,8 @@
           <div class="study-mode-bar" style="margin-bottom:14px;">
             <div class="segmented" id="resModeSwitch">
               <button type="button" class="seg-btn active" data-res-mode="topics">📚 21 Topik Materi &amp; Kuis</button>
-              <button type="button" class="seg-btn" data-res-mode="flashcards">🃏 Flashcard Cepat (67)</button>
+              <button type="button" class="seg-btn" data-res-mode="flashcards">🃏 Flashcard (67)</button>
+              <button type="button" class="seg-btn" data-res-mode="fcquiz">🎯 Kuis Flashcard</button>
             </div>
             <div class="topic-select-wrap" id="resFcFilterWrap" hidden>
               <label for="studyTopicFilter" class="sr-only">Filter Topik Flashcard</label>
@@ -4283,15 +4284,24 @@
       }
 
       function setResViewMode(mode = 'topics') {
-        const isFc = mode === 'flashcards';
-        document.querySelectorAll('#resModeSwitch .seg-btn').forEach(x => x.classList.toggle('active', x.dataset.resMode === (isFc ? 'flashcards' : 'topics')));
+        const isFc = mode === 'flashcards' || mode === 'fcquiz';
+        document.querySelectorAll('#resModeSwitch .seg-btn').forEach(x => x.classList.toggle('active', x.dataset.resMode === mode));
         const vT = document.getElementById('resView-topics');
         const vF = document.getElementById('resView-flashcards');
         const fW = document.getElementById('resFcFilterWrap');
         if (vT) vT.hidden = isFc;
         if (vF) vF.hidden = !isFc;
         if (fW) fW.hidden = !isFc;
-        if (isFc) renderFlashcard();
+        if (isFc) {
+          fcSubMode = mode === 'fcquiz' ? 'quiz' : 'cards';
+          document.querySelectorAll('#fcSubModeSwitch .seg-btn').forEach(x => x.classList.toggle('active', x.dataset.fcSub === fcSubMode));
+          const cardEl = document.getElementById('fcCardShell');
+          const quizEl = document.getElementById('fcQuizShell');
+          if (cardEl) cardEl.hidden = fcSubMode !== 'cards';
+          if (quizEl) quizEl.hidden = fcSubMode !== 'quiz';
+          if (fcSubMode === 'quiz') startFcQuizRound();
+          else renderFlashcard();
+        }
       }
 
       function switchTab(tabId) {
