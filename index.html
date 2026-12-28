@@ -5818,11 +5818,16 @@
           }, 120);
         }
       }
-      setInterval(() => {
-        if (document.getElementById('tab-timer')?.classList.contains('active') && !activeTo) {
-          renderToMotivation(1);
-        }
-      }, 8000);
+      let toMotivInterval = null;
+      function startToMotivInterval() {
+        if (toMotivInterval) clearInterval(toMotivInterval);
+        toMotivInterval = setInterval(() => {
+          if (document.getElementById('tab-timer')?.classList.contains('active') && !activeTo) {
+            renderToMotivation(1);
+          }
+        }, 60000);
+      }
+      startToMotivInterval();
 
       // ===================== TIMER CAT =====================
       let timerTotalSec = 6000, timerRemainingSec = 6000, timerRunning = false, timerEndTs = null, timerInt = null, lastSegId = 'twk', checkpointRecords = {};
@@ -6468,7 +6473,7 @@
           renderTryout();
         });
 
-        document.getElementById('toMotivNextBtn')?.addEventListener('click', () => renderToMotivation(1));
+        document.getElementById('toMotivNextBtn')?.addEventListener('click', () => { renderToMotivation(1); startToMotivInterval(); });
         renderToMotivation(0);
         document.getElementById('tryoutContainer').addEventListener('click', e => {
           const grp = e.target.closest('[data-to-group]');
