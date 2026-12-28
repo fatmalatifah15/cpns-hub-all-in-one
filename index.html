@@ -869,6 +869,46 @@
     .fc-tap-hint { font-size: 12px; color: var(--text-soft); margin-top: 20px; }
     .fc-controls { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
 
+    /* Tryout CAT Engine in-app */
+    .to-pack-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 16px; }
+    .to-pack-card {
+      background: var(--surface); border: 1.5px solid var(--border); border-radius: 16px;
+      padding: 16px; display: flex; flex-direction: column; gap: 8px;
+      transition: transform 0.15s, border-color 0.15s;
+    }
+    .to-pack-card:hover { transform: translateY(-2px); border-color: var(--primary); }
+    .to-pack-card h4 { font-size: 15px; font-weight: 800; }
+    .to-pack-meta { font-size: 12px; color: var(--text-soft); }
+    .to-cat-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      padding: 12px 14px; border-radius: 13px; background: var(--primary-soft);
+      margin-bottom: 14px;
+    }
+    .to-timer-badge {
+      font-family: 'JetBrains Mono', monospace; font-size: 16px; font-weight: 800;
+      color: var(--primary); background: var(--surface); padding: 5px 12px; border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+    .to-nav-nums { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+    .to-num-btn {
+      width: 34px; height: 34px; border-radius: 9px; border: 1px solid var(--border);
+      background: var(--surface-2); font-family: 'JetBrains Mono', monospace;
+      font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .to-num-btn.current { border-color: var(--primary); background: var(--primary); color: #fff; }
+    .to-num-btn.answered { background: var(--tkp-soft); border-color: var(--tkp); color: var(--tkp); }
+    .to-num-btn.current.answered { background: var(--primary); color: #fff; }
+    .to-auto-banner {
+      background: linear-gradient(135deg, #f0f9ff, #e0f2fe); border: 1px solid rgba(14,165,233,0.28);
+      border-radius: 12px; padding: 12px 14px; margin-bottom: 12px; font-size: 12.8px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+    [data-theme="dark"] .to-auto-banner { background: rgba(14,165,233,0.14); border-color: rgba(56,189,248,0.28); }
+    .err-cause-select {
+      padding: 4px 8px; border-radius: 7px; border: 1px solid var(--border);
+      background: var(--surface); font-size: 11.5px; font-weight: 700; color: var(--warn);
+    }
+
     /* Quiz */
     .quiz-shell { max-width: 780px; margin: 0 auto; }
     .quiz-meta { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; gap: 10px; flex-wrap: wrap; }
@@ -1320,12 +1360,12 @@
       .kpi-value { font-size: 24px; }
       .pg-cards { grid-template-columns: 1fr 1fr; gap: 10px; }
       .pg-num { font-size: 22px; }
-      .topic-grid, .resource-grid, .seleksi-grid, .badges-grid { grid-template-columns: 1fr; }
+      .topic-grid, .resource-grid, .seleksi-grid, .badges-grid, .to-pack-grid { grid-template-columns: 1fr; }
       .sscasn-grid { grid-template-columns: repeat(2, 1fr); }
       .admin-kpi-grid { grid-template-columns: repeat(2, 1fr); }
       .calc-inputs, .form-row-2, .quick-launch-grid { grid-template-columns: 1fr; }
       .study-mode-bar { flex-direction: column; align-items: stretch; }
-      .segmented { display: grid; grid-template-columns: repeat(3, 1fr); width: 100%; }
+      .segmented { display: grid; grid-template-columns: repeat(2, 1fr); width: 100%; }
       .seg-btn { padding: 9px 6px; font-size: 12px; text-align: center; }
       .topic-select-wrap select { width: 100%; }
       .fc-controls { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
@@ -1778,9 +1818,10 @@
         <section class="tab-panel" id="tab-study">
           <div class="study-mode-bar">
             <div class="segmented" id="studyModeSwitch">
-              <button type="button" class="seg-btn active" data-mode="notes">📖 Catatan Cepat</button>
+              <button type="button" class="seg-btn active" data-mode="notes">📖 Catatan</button>
               <button type="button" class="seg-btn" data-mode="flashcards">🃏 Flashcard (18)</button>
-              <button type="button" class="seg-btn" data-mode="quiz">✅ Kuis Interaktif (14)</button>
+              <button type="button" class="seg-btn" data-mode="quiz">✅ Kuis (14)</button>
+              <button type="button" class="seg-btn" data-mode="tryout">🏆 Tryout (3 Paket)</button>
             </div>
             <div class="topic-select-wrap">
               <label for="studyTopicFilter" class="sr-only">Filter Topik</label>
@@ -1831,6 +1872,10 @@
 
           <div class="study-view" id="study-quiz">
             <div class="card quiz-shell" id="quizContainer"></div>
+          </div>
+
+          <div class="study-view" id="study-tryout">
+            <div id="tryoutContainer"></div>
           </div>
         </section>
 
@@ -2019,12 +2064,22 @@
             <div class="card">
               <div class="card-head">
                 <div>
-                  <h3>Error Log Pasca-Tryout</h3>
-                  <p>Catat penyebab kesalahan agar tidak terulang di tryout berikutnya</p>
+                  <h3>Error Log Otomatis Pasca-Tryout</h3>
+                  <p>Terisi otomatis setiap kali ada jawaban salah di Tryout (TO) atau Kuis dalam web</p>
                 </div>
+                <button type="button" class="btn btn-ghost btn-xs" id="toggleManualErrBtn">+ Catat Manual</button>
               </div>
 
-              <form id="errorLogForm" class="error-form">
+              <div class="to-auto-banner">
+                <div>
+                  <strong>⚡ Sinkron Otomatis dari Tryout Web</strong>
+                  <div class="muted-sm">Kerjakan paket Tryout langsung di sini — semua soal yang salah otomatis masuk ke daftar di bawah.</div>
+                </div>
+                <button type="button" class="btn btn-primary btn-xs" id="jumpToTryoutBtn">🏆 Mulai Tryout →</button>
+              </div>
+
+              <form id="errorLogForm" class="error-form" hidden style="margin-bottom:14px;padding:12px;border-radius:12px;background:var(--surface-2);border:1px solid var(--border);">
+                <div style="font-size:12px;font-weight:800;color:var(--primary);">Catatan Manual (Untuk Tryout di Luar Web)</div>
                 <div class="form-row-2">
                   <div class="field-group">
                     <label for="errSubtes">Subtes</label>
@@ -2047,7 +2102,7 @@
                   <label for="errFix">Catatan Perbaikan / Konsep Benar</label>
                   <textarea id="errFix" rows="2" placeholder="Tuliskan rumus, kata kunci, atau jebakan soal yang harus diingat..." required></textarea>
                 </div>
-                <button type="submit" class="btn btn-primary btn-block">+ Tambah ke Error Log</button>
+                <button type="submit" class="btn btn-primary btn-block">+ Simpan Catatan Manual</button>
               </form>
 
               <div class="error-stats" id="errorStatsBox"></div>
@@ -4481,18 +4536,262 @@
             exp.innerHTML = `<strong>${ok ? '✓ Benar!' : '✗ Kurang Tepat.'}</strong> ${escapeHtml(q.explanation)}`;
             document.getElementById('quizNextBtn').hidden = false;
             if (!ok) {
-              const logBtn = document.getElementById('quizLogErrBtn');
-              logBtn.hidden = false;
-              logBtn.addEventListener('click', () => {
-                state.errorLogs.unshift({ id: 'err-' + Date.now(), subtes: q.subtes, cause: 'Belum Paham Konsep', topic: `${topicTitleById(q.topic)} — Kuis`, fix: q.explanation, resolved: false, date: todayStr() });
-                saveState(); renderErrorLogs(); renderDashboard();
-                logBtn.disabled = true; logBtn.textContent = '✓ Tersimpan di Error Log';
-                showToast('Ditambahkan ke Error Log!');
-              });
+              autoLogError(q.subtes, `${topicTitleById(q.topic)} — Kuis`, q.explanation, 'Belum Paham Konsep', 'Kuis');
             }
           });
         });
         document.getElementById('quizNextBtn').addEventListener('click', () => { quizIndex++; quizAnswered = false; renderQuiz(); });
+      }
+
+      // ===================== AUTO ERROR LOG & TRYOUT (TO) ENGINE =====================
+      function autoLogError(subtes, topic, fix, cause = 'Belum Paham Konsep', source = 'Tryout') {
+        const exists = state.errorLogs.find(e => !e.resolved && e.topic === topic && e.fix === fix);
+        if (exists) return false;
+        state.errorLogs.unshift({
+          id: 'err-' + Date.now() + '-' + Math.floor(Math.random() * 999),
+          subtes, cause, topic, fix, source, resolved: false, date: todayStr()
+        });
+        saveState('ADD_ERROR_LOG', `[Auto ${source} • ${subtes}] ${topic}`);
+        renderErrorLogs();
+        renderDashboard();
+        return true;
+      }
+
+      function buildTryoutPackages() {
+        const pool = { TWK: [], TIU: [], TKP: [] };
+        DATA.syllabus.forEach(s => {
+          (s.quiz || []).forEach((q, idx) => {
+            pool[s.subtes].push({
+              subtes: s.subtes,
+              topic: `${s.title} (${s.sheets || 'SKD 2026'})`,
+              q: q.q,
+              options: q.options,
+              answer: q.answer,
+              exp: q.exp
+            });
+          });
+        });
+        return [
+          {
+            id: 'to-1',
+            title: 'Paket TO #1 — Mini SKD Lengkap',
+            desc: '5 TWK + 5 TIU + 5 TKP • Cocok untuk latihan paket campuran cepat.',
+            minutes: 15,
+            questions: [...pool.TWK.slice(0, 5), ...pool.TIU.slice(0, 5), ...pool.TKP.slice(0, 5)]
+          },
+          {
+            id: 'to-2',
+            title: 'Paket TO #2 — Fokus TWK & TIU 2026',
+            desc: '5 TWK + 10 TIU (termasuk Penalaran Induktif, Deret & Matriks).',
+            minutes: 18,
+            questions: [...pool.TWK.slice(5, 10), ...pool.TIU.slice(5, 15)]
+          },
+          {
+            id: 'to-3',
+            title: 'Paket TO #3 — Fokus TKP 6 Pilar & Campuran',
+            desc: '10 TKP (Pelayanan, Profesional, Jejaring, Sosbud, TIK, Anti Radikalisme) + 5 TWK/TIU.',
+            minutes: 15,
+            questions: [...pool.TKP.slice(0, 10), ...pool.TWK.slice(0, 2), ...pool.TIU.slice(15, 18)]
+          }
+        ];
+      }
+
+      const TRYOUT_PACKAGES = buildTryoutPackages();
+      let activeTo = null; // { pkg, idx, answers: {}, secLeft, interval, finished, result }
+
+      function stopToTimer() {
+        if (activeTo && activeTo.interval) {
+          clearInterval(activeTo.interval);
+          activeTo.interval = null;
+        }
+      }
+
+      function finishActiveTryout(autoByTime = false) {
+        if (!activeTo || activeTo.finished) return;
+        stopToTimer();
+        activeTo.finished = true;
+
+        const qs = activeTo.pkg.questions;
+        let twk = 0, tiu = 0, tkp = 0, correctCnt = 0, autoLoggedCnt = 0;
+        const reviewItems = [];
+
+        qs.forEach((q, i) => {
+          const chosen = activeTo.answers[i];
+          const isUnanswered = chosen === undefined;
+          const isCorrect = chosen === q.answer;
+          if (isCorrect) {
+            correctCnt++;
+            if (q.subtes === 'TWK') twk += 5;
+            else if (q.subtes === 'TIU') tiu += 5;
+            else tkp += 5;
+          } else {
+            // TKP skala 1-5: jika terjawab tapi bukan opsi 5, beri poin 3; kosong = 0
+            if (q.subtes === 'TKP' && !isUnanswered) tkp += 3;
+            const cause = isUnanswered ? 'Kehabisan Waktu / Terburu-buru' : 'Belum Paham Konsep';
+            const added = autoLogError(q.subtes, `${activeTo.pkg.title} — ${q.topic}`, q.exp, cause, 'TO Web');
+            if (added) autoLoggedCnt++;
+          }
+          reviewItems.push({ idx: i, q, chosen, isCorrect, isUnanswered });
+        });
+
+        const total = twk + tiu + tkp;
+        const pct = Math.round((correctCnt / qs.length) * 100);
+        const passed = pct >= 70;
+        activeTo.result = { twk, tiu, tkp, total, correctCnt, totalQ: qs.length, pct, passed, autoLoggedCnt, reviewItems };
+
+        // Otomatis simpan ke Riwayat Tryout
+        state.scoreHistory.unshift({
+          id: 'hist-' + Date.now(),
+          label: `${activeTo.pkg.title} (${pct}% benar)`,
+          twk, tiu, tkp, total, passed,
+          date: todayStr()
+        });
+        saveState('SAVE_TRYOUT', `[TO Web] ${activeTo.pkg.title}: ${correctCnt}/${qs.length} benar (${pct}%), ${autoLoggedCnt} soal masuk Error Log`);
+        renderScoreHistory();
+        renderErrorLogs();
+        renderDashboard();
+        renderTryout();
+        showToast(autoByTime
+          ? `Waktu TO habis! ${autoLoggedCnt} soal salah otomatis masuk Error Log.`
+          : `TO selesai! ${autoLoggedCnt} soal salah otomatis dicatat ke Error Log.`
+        );
+      }
+
+      function startTryoutPackage(pkgId) {
+        const pkg = TRYOUT_PACKAGES.find(p => p.id === pkgId);
+        if (!pkg) return;
+        stopToTimer();
+        activeTo = {
+          pkg, idx: 0, answers: {}, secLeft: pkg.minutes * 60, interval: null, finished: false, result: null
+        };
+        activeTo.interval = setInterval(() => {
+          if (!activeTo || activeTo.finished) return;
+          activeTo.secLeft--;
+          const el = document.getElementById('toLiveTimer');
+          if (el) el.textContent = fmtMMSS(activeTo.secLeft);
+          if (activeTo.secLeft <= 0) finishActiveTryout(true);
+        }, 1000);
+        renderTryout();
+      }
+
+      function renderTryout() {
+        const el = document.getElementById('tryoutContainer');
+        if (!el) return;
+
+        // 1. Pilih Paket TO
+        if (!activeTo) {
+          el.innerHTML = `
+            <div class="to-auto-banner">
+              <div>
+                <strong>🏆 Simulasi Tryout (TO) SKD Langsung di Web</strong>
+                <div class="muted-sm">Setelah selesai mengerjakan, skor otomatis tersimpan ke Riwayat &amp; semua soal salah <strong>otomatis masuk Error Log</strong>!</div>
+              </div>
+            </div>
+            <div class="to-pack-grid">
+              ${TRYOUT_PACKAGES.map(p => `
+                <div class="to-pack-card">
+                  <span class="badge-soft" style="align-self:flex-start;">${p.questions.length} Soal • ${p.minutes} Menit</span>
+                  <h4>${escapeHtml(p.title)}</h4>
+                  <p class="to-pack-meta" style="flex:1;">${escapeHtml(p.desc)}</p>
+                  <button type="button" class="btn btn-primary btn-sm btn-block" data-to-start="${p.id}">▶ Mulai Tryout</button>
+                </div>
+              `).join('')}
+            </div>
+          `;
+          return;
+        }
+
+        // 2. Hasil & Pembahasan Pasca-TO
+        if (activeTo.finished && activeTo.result) {
+          const r = activeTo.result;
+          el.innerHTML = `
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h3>🏁 Hasil ${escapeHtml(activeTo.pkg.title)}</h3>
+                  <p>Benar ${r.correctCnt} dari ${r.totalQ} soal (${r.pct}%) • <strong>${r.autoLoggedCnt} soal salah otomatis masuk Error Log!</strong></p>
+                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <button type="button" class="btn btn-primary btn-sm" id="toGoErrorLogBtn">📝 Lihat Error Log →</button>
+                  <button type="button" class="btn btn-ghost btn-sm" id="toBackListBtn">← Pilih Paket Lain</button>
+                </div>
+              </div>
+              <div class="calc-breakdown" style="margin-bottom:16px;">
+                <div class="cb-item"><span>TWK</span><strong>${r.twk}</strong></div>
+                <div class="cb-item"><span>TIU</span><strong>${r.tiu}</strong></div>
+                <div class="cb-item"><span>TKP</span><strong>${r.tkp}</strong></div>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:10px;">
+                ${r.reviewItems.map(it => `
+                  <div class="mini-quiz-item" style="border-left:4px solid ${it.isCorrect ? 'var(--tkp)' : 'var(--twk)'};">
+                    <div style="display:flex;align-items:center;gap:6px;margin-bottom:6px;flex-wrap:wrap;">
+                      <span class="subtes-badge ${it.q.subtes.toLowerCase()}">${it.q.subtes}</span>
+                      <span class="muted-sm">${escapeHtml(it.q.topic)}</span>
+                      <span style="margin-left:auto;font-size:12px;font-weight:800;color:${it.isCorrect ? 'var(--tkp)' : 'var(--twk)'};">
+                        ${it.isCorrect ? '✓ Benar' : (it.isUnanswered ? '✗ Kosong (Masuk Error Log)' : '✗ Salah (Masuk Error Log)')}
+                      </span>
+                    </div>
+                    <div class="mini-quiz-q">${it.idx + 1}. ${escapeHtml(it.q.q)}</div>
+                    <div class="muted-sm" style="margin-bottom:6px;">
+                      Jawabanmu: <strong>${it.isUnanswered ? 'Tidak dijawab' : String.fromCharCode(65 + it.chosen) + '. ' + escapeHtml(it.q.options[it.chosen])}</strong>
+                      ${!it.isCorrect ? ` • Kunci: <strong style="color:var(--tkp);">${String.fromCharCode(65 + it.q.answer)}. ${escapeHtml(it.q.options[it.q.answer])}</strong>` : ''}
+                    </div>
+                    <div class="mini-exp"><strong>Pembahasan:</strong> ${escapeHtml(it.q.exp)}</div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          `;
+          return;
+        }
+
+        // 3. Layar Pengerjaan CAT Aktif
+        const qs = activeTo.pkg.questions;
+        const cur = qs[activeTo.idx];
+        const chosen = activeTo.answers[activeTo.idx];
+        const answeredCount = Object.keys(activeTo.answers).length;
+
+        el.innerHTML = `
+          <div class="card quiz-shell">
+            <div class="to-cat-bar">
+              <div>
+                <strong style="font-size:14px;">${escapeHtml(activeTo.pkg.title)}</strong>
+                <div class="muted-sm">Terjawab ${answeredCount} / ${qs.length} soal</div>
+              </div>
+              <div style="display:flex;align-items:center;gap:8px;">
+                <span class="to-timer-badge" id="toLiveTimer">${fmtMMSS(activeTo.secLeft)}</span>
+                <button type="button" class="btn btn-success btn-xs" id="toFinishBtn">✓ Selesai &amp; Nilai</button>
+              </div>
+            </div>
+
+            <div class="to-nav-nums">
+              ${qs.map((_, i) => `
+                <button type="button" class="to-num-btn ${i === activeTo.idx ? 'current' : ''} ${activeTo.answers[i] !== undefined ? 'answered' : ''}" data-to-jump="${i}">${i + 1}</button>
+              `).join('')}
+            </div>
+
+            <div class="quiz-meta">
+              <span class="subtes-badge ${cur.subtes.toLowerCase()}">${cur.subtes} • ${escapeHtml(cur.topic)}</span>
+              <span class="fc-counter">Soal ${activeTo.idx + 1} / ${qs.length}</span>
+            </div>
+            <div class="quiz-q">${escapeHtml(cur.q)}</div>
+            <div class="quiz-options">
+              ${cur.options.map((opt, oi) => `
+                <button type="button" class="quiz-opt ${chosen === oi ? 'correct' : ''}" data-to-opt="${oi}">
+                  <strong>${String.fromCharCode(65 + oi)}.</strong> ${escapeHtml(opt)}
+                </button>
+              `).join('')}
+            </div>
+
+            <div class="quiz-footer">
+              <button type="button" class="btn btn-ghost btn-sm" id="toPrevBtn" ${activeTo.idx === 0 ? 'disabled' : ''}>← Sebelumnya</button>
+              <button type="button" class="btn btn-danger-ghost btn-xs" id="toCancelBtn">Keluar TO</button>
+              <button type="button" class="btn btn-primary btn-sm" id="toNextBtn">
+                ${activeTo.idx + 1 < qs.length ? 'Berikutnya →' : 'Selesai & Nilai →'}
+              </button>
+            </div>
+          </div>
+        `;
       }
 
       // ===================== TIMER CAT =====================
@@ -4657,7 +4956,14 @@
         if (!filtered.length) { listEl.innerHTML = `<p class="muted-sm">Tidak ada item Error Log pada filter ini.</p>`; return; }
         listEl.innerHTML = filtered.map(e => `
           <div class="err-item ${e.resolved ? 'resolved' : ''}">
-            <div class="err-top"><span class="subtes-badge ${e.subtes.toLowerCase()}">${e.subtes}</span><span class="err-cause-pill">${escapeHtml(e.cause)}</span><span class="muted-sm" style="margin-left:auto;">${escapeHtml(e.date || '')}</span></div>
+            <div class="err-top">
+              <span class="subtes-badge ${e.subtes.toLowerCase()}">${e.subtes}</span>
+              ${e.source ? `<span class="badge-soft" style="font-size:10.5px;padding:2px 7px;">⚡ ${escapeHtml(e.source)}</span>` : ''}
+              <select class="err-cause-select" data-err-cause="${e.id}" title="Ubah penyebab salah">
+                ${DATA.errorCauses.map(c => `<option value="${escapeHtml(c)}" ${c === e.cause ? 'selected' : ''}>${escapeHtml(c)}</option>`).join('')}
+              </select>
+              <span class="muted-sm" style="margin-left:auto;">${escapeHtml(e.date || '')}</span>
+            </div>
             <div class="err-topic">${escapeHtml(e.topic)}</div>
             <div class="err-fix">${escapeHtml(e.fix)}</div>
             <div class="err-actions">
@@ -4915,6 +5221,12 @@
             const idx = Number(optBtn.dataset.mqIdx);
             const opt = Number(optBtn.dataset.mqOpt);
             topicQuizAnswers[idx] = opt;
+            const s = DATA.syllabus.find(x => x.id === activeTopicModalId);
+            const q = s && s.quiz ? s.quiz[idx] : null;
+            if (q && opt !== q.answer) {
+              const added = autoLogError(s.subtes, `${s.title} (${s.sheets || 'Kisi-Kisi'})`, q.exp, 'Belum Paham Konsep', 'Kuis Materi');
+              if (added) showToast('Soal salah otomatis dicatat ke Error Log!');
+            }
             renderTopicModalBody();
             return;
           }
@@ -5048,6 +5360,43 @@
         });
         document.getElementById('errFilterSubtes').addEventListener('change', renderErrorLogs);
         document.getElementById('errFilterStatus').addEventListener('change', renderErrorLogs);
+        document.getElementById('toggleManualErrBtn').addEventListener('click', () => {
+          const f = document.getElementById('errorLogForm');
+          f.hidden = !f.hidden;
+        });
+        document.getElementById('jumpToTryoutBtn').addEventListener('click', () => {
+          switchTab('study');
+          activeStudyMode = 'tryout';
+          document.querySelectorAll('#studyModeSwitch .seg-btn').forEach(x => x.classList.toggle('active', x.dataset.mode === 'tryout'));
+          document.querySelectorAll('.study-view').forEach(v => v.classList.toggle('active', v.id === 'study-tryout'));
+          renderTryout();
+        });
+
+        document.getElementById('tryoutContainer').addEventListener('click', e => {
+          const st = e.target.closest('[data-to-start]');
+          if (st) { startTryoutPackage(st.dataset.toStart); return; }
+          const jmp = e.target.closest('[data-to-jump]');
+          if (jmp && activeTo) { activeTo.idx = Number(jmp.dataset.toJump); renderTryout(); return; }
+          const opt = e.target.closest('[data-to-opt]');
+          if (opt && activeTo && !activeTo.finished) { activeTo.answers[activeTo.idx] = Number(opt.dataset.toOpt); renderTryout(); return; }
+          if (e.target.id === 'toPrevBtn' && activeTo && activeTo.idx > 0) { activeTo.idx--; renderTryout(); return; }
+          if (e.target.id === 'toNextBtn' && activeTo) {
+            if (activeTo.idx + 1 < activeTo.pkg.questions.length) { activeTo.idx++; renderTryout(); }
+            else finishActiveTryout(false);
+            return;
+          }
+          if (e.target.id === 'toFinishBtn') { finishActiveTryout(false); return; }
+          if (e.target.id === 'toCancelBtn' || e.target.id === 'toBackListBtn') { stopToTimer(); activeTo = null; renderTryout(); return; }
+          if (e.target.id === 'toGoErrorLogBtn') { switchTab('evaluator'); return; }
+        });
+
+        document.getElementById('errorLogList').addEventListener('change', e => {
+          const sel = e.target.closest('[data-err-cause]');
+          if (!sel) return;
+          const it = state.errorLogs.find(x => x.id === sel.dataset.errCause);
+          if (it) { it.cause = sel.value; saveState(); renderErrorLogs(); }
+        });
+
         document.getElementById('errorLogList').addEventListener('click', e => {
           const t = e.target.closest('[data-err-toggle]');
           if (t) { const it = state.errorLogs.find(x => x.id === t.dataset.errToggle); if (it) it.resolved = !it.resolved; saveState(); renderErrorLogs(); renderDashboard(); return; }
@@ -5265,7 +5614,7 @@
         });
       }
 
-      applyTheme(); bindEvents(); renderDashboard(); renderResources(); renderStudyNotes(); renderFlashcard(); renderQuiz(); updateTimerUI(); renderCheckpoints(); renderScoreHistory(); renderErrorLogs(); initAuthSession();
+      applyTheme(); bindEvents(); renderDashboard(); renderResources(); renderStudyNotes(); renderFlashcard(); renderQuiz(); renderTryout(); updateTimerUI(); renderCheckpoints(); renderScoreHistory(); renderErrorLogs(); initAuthSession();
     })();
   </script>
 </body>
