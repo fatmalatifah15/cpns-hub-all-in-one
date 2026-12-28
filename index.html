@@ -446,6 +446,64 @@
       border-radius: 10px; padding: 9px 12px;
     }
 
+    /* Streak Goal Onboarding & SSCASN Timeline */
+    .goal-options { display: flex; flex-direction: column; gap: 10px; margin: 14px 0; }
+    .goal-opt-btn {
+      width: 100%; text-align: left; padding: 14px 15px; border-radius: 14px;
+      border: 1.5px solid var(--border-strong); background: var(--surface-2);
+      cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      transition: all 0.15s;
+    }
+    .goal-opt-btn:hover, .goal-opt-btn.selected {
+      border-color: var(--primary); background: var(--primary-soft);
+      box-shadow: 0 4px 14px -6px rgba(14, 165, 233, 0.35);
+    }
+    .goal-opt-btn strong { display: block; font-size: 14.5px; color: var(--text); }
+    .goal-opt-btn small { display: block; font-size: 12px; color: var(--text-soft); margin-top: 2px; }
+    .goal-days-pill {
+      font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 800;
+      padding: 4px 10px; border-radius: 999px; background: var(--surface);
+      border: 1px solid var(--border); color: var(--primary); white-space: nowrap;
+    }
+
+    .sscasn-card { margin-bottom: 18px; }
+    .sscasn-countdown-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      background: linear-gradient(135deg, #e0f2fe, #f0f9ff);
+      border: 1px solid rgba(14, 165, 233, 0.28); border-radius: 14px;
+      padding: 12px 15px; margin-bottom: 14px;
+    }
+    [data-theme="dark"] .sscasn-countdown-bar { background: rgba(14, 165, 233, 0.14); border-color: rgba(56, 189, 248, 0.25); }
+    .sscasn-hminus {
+      font-family: 'JetBrains Mono', monospace; font-size: 18px; font-weight: 800;
+      color: #0284c7; background: var(--surface); padding: 4px 12px; border-radius: 10px;
+      border: 1px solid rgba(14, 165, 233, 0.25);
+    }
+    .sscasn-grid {
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px;
+    }
+    .sscasn-step {
+      background: var(--surface-2); border: 1.5px solid var(--border);
+      border-radius: 14px; padding: 12px 10px; text-align: center;
+      position: relative; transition: transform 0.15s, border-color 0.15s;
+    }
+    .sscasn-step.done { border-color: rgba(13, 148, 136, 0.35); background: var(--tkp-soft); }
+    .sscasn-step.next { border-color: var(--primary); background: var(--primary-soft); box-shadow: 0 6px 16px -8px rgba(14, 165, 233, 0.4); }
+    .sscasn-step.cat-highlight { border-color: #f97316; background: #fff7ed; }
+    [data-theme="dark"] .sscasn-step.cat-highlight { background: rgba(249, 115, 22, 0.16); border-color: rgba(251, 146, 60, 0.4); }
+    .sscasn-step-badge {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 26px; height: 26px; border-radius: 50%; margin-bottom: 6px;
+      font-size: 11px; font-weight: 800;
+      background: var(--surface); border: 1.5px solid var(--border-strong); color: var(--text-soft);
+    }
+    .sscasn-step.done .sscasn-step-badge { background: var(--tkp); border-color: var(--tkp); color: #fff; }
+    .sscasn-step.next .sscasn-step-badge { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .sscasn-step.cat-highlight .sscasn-step-badge { background: #ea580c; border-color: #ea580c; color: #fff; }
+    .sscasn-step-title { font-size: 11.8px; font-weight: 800; color: var(--text); line-height: 1.3; margin-bottom: 4px; }
+    .sscasn-step-date { font-size: 11px; font-weight: 700; color: #e11d48; }
+    [data-theme="dark"] .sscasn-step-date { color: #fb7185; }
+
     /* KPI Grid */
     .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 18px; }
     .kpi-card { padding: 17px 18px; position: relative; overflow: hidden; }
@@ -1158,6 +1216,7 @@
     /* iPad Portrait & Tablet Kecil (<= 900px) */
     @media (max-width: 900px) {
       .kpi-grid, .pg-cards, .skills-strip { grid-template-columns: repeat(2, 1fr); }
+      .sscasn-grid { grid-template-columns: repeat(3, 1fr); }
       .sidebar { display: none; }
       .main-wrap { margin-left: 0; padding-bottom: calc(var(--bottom-nav-h) + 20px); }
       .mobile-brand .brand-mark { display: grid; }
@@ -1205,6 +1264,7 @@
       .pg-cards { grid-template-columns: 1fr 1fr; gap: 10px; }
       .pg-num { font-size: 22px; }
       .topic-grid, .resource-grid, .seleksi-grid { grid-template-columns: 1fr; }
+      .sscasn-grid { grid-template-columns: repeat(2, 1fr); }
       .admin-kpi-grid { grid-template-columns: repeat(2, 1fr); }
       .calc-inputs, .form-row-2, .quick-launch-grid { grid-template-columns: 1fr; }
       .study-mode-bar { flex-direction: column; align-items: stretch; }
@@ -1425,8 +1485,11 @@
                 </div>
               </div>
               <div>
-                <div style="font-size:12px;font-weight:800;color:var(--primary);text-transform:uppercase;letter-spacing:0.04em;">Target Harian</div>
-                <strong style="font-size:16px;display:block;margin:2px 0;" id="heroStreakTitle">🔥 0 Hari Streak</strong>
+                <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                  <span style="font-size:11.5px;font-weight:800;color:var(--primary);text-transform:uppercase;letter-spacing:0.04em;" id="heroGoalLabel">Target Harian</span>
+                  <button type="button" class="btn btn-ghost btn-xs" id="openStreakGoalBtn" style="padding:2px 7px;font-size:11px;min-height:auto;">⚙ Atur</button>
+                </div>
+                <strong style="font-size:16px;display:block;margin:2px 0;" id="heroStreakTitle">🔥 0 / 7 Hari Streak</strong>
                 <span class="muted-sm" id="heroRingHint">Selesaikan ritme hari ini!</span>
               </div>
             </div>
@@ -1450,6 +1513,25 @@
               <div class="skill-icon-circle"><svg class="hi hi-lg"><use href="#hi-stopwatch"/></svg></div>
               <div><strong>Simulasi CAT</strong><span>Timer 100 Mnt + Checkpoint</span></div>
             </button>
+          </div>
+
+          <!-- Timeline SSCASN 2026–2027 Reminder -->
+          <div class="card sscasn-card" id="sscasnTimelineCard">
+            <div class="card-head">
+              <div>
+                <h3>📅 Timeline Resmi SSCASN 2026–2027</h3>
+                <p>Pengingat jadwal tahapan seleksi dari pendaftaran hingga Pengisian DRH</p>
+              </div>
+              <span class="badge-soft" id="sscasnNextBadge">Tahap Berikutnya</span>
+            </div>
+            <div class="sscasn-countdown-bar">
+              <div>
+                <strong style="font-size:13.8px;display:block;">🎯 Hitung Mundur Pelaksanaan SKD / Selkom CAT</strong>
+                <span class="muted-sm" id="sscasnCountdownSub">Jadwal SKD CAT: 2 – 21 Februari 2027</span>
+              </div>
+              <div class="sscasn-hminus" id="sscasnHMinus">H-36</div>
+            </div>
+            <div class="sscasn-grid" id="sscasnGrid"></div>
           </div>
 
           <!-- Pengingat Sistem Seleksi CPNS -->
@@ -2125,6 +2207,46 @@
           <button type="button" class="btn btn-primary btn-sm" id="openAdminFromAccountBtn" hidden style="flex:1;">🛡️ Buka Admin Panel</button>
           <button type="button" class="btn btn-danger-ghost btn-sm" id="logoutBtn" style="flex:1;">Keluar (Logout)</button>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Setting Target Konsistensi Streak (Muncul di Awal Login / Bisa Diubah Kapan Saja) -->
+  <div class="modal-backdrop" id="streakGoalModal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="streakGoalTitle">
+      <div class="modal-head">
+        <div>
+          <h3 id="streakGoalTitle">🔥 Atur Target Konsistensi Streak</h3>
+          <p class="muted-sm" style="margin-top:2px;">Pilih berapa lama kamu ingin konsisten belajar CPNS setiap hari</p>
+        </div>
+        <button type="button" class="icon-btn" id="closeStreakGoalModal" aria-label="Tutup">✕</button>
+      </div>
+      <div class="goal-options" id="streakGoalOptions">
+        <button type="button" class="goal-opt-btn" data-goal-type="week">
+          <div>
+            <strong>🗓️ Konsisten 1 Minggu</strong>
+            <small>Cocok untuk membangun ritme belajar awal tanpa beban</small>
+          </div>
+          <span class="goal-days-pill">7 Hari</span>
+        </button>
+        <button type="button" class="goal-opt-btn" data-goal-type="month">
+          <div>
+            <strong>📆 Konsisten 1 Bulan</strong>
+            <small>Kuasai pondasi materi inti &amp; drilling bank soal rutin</small>
+          </div>
+          <span class="goal-days-pill">30 Hari</span>
+        </button>
+        <button type="button" class="goal-opt-btn" data-goal-type="until_cat">
+          <div>
+            <strong>🎯 Sampai Sebelum Ujian CAT SKD</strong>
+            <small>Otomatis menghitung hari menuju Pelaksanaan SKD (2 Feb 2027)</small>
+          </div>
+          <span class="goal-days-pill" id="goalUntilCatDays">H-36</span>
+        </button>
+      </div>
+      <div class="modal-actions">
+        <div class="spacer"></div>
+        <button type="button" class="btn btn-primary btn-block" id="saveStreakGoalBtn">Simpan Target Streak</button>
       </div>
     </div>
   </div>
@@ -3188,6 +3310,24 @@
           'Belum Paham Konsep',
           'Terkecoh Opsi Pengecoh',
           'Lupa Hafalan / Pasal / Kosakata'
+        ],
+        catExamDate: '2027-02-02',
+        sscasnTimeline: [
+          { no: 1, title: 'Pengumuman Lowongan', dateText: '25 Nov – 9 Des 2026', start: '2026-11-25', end: '2026-12-09' },
+          { no: 2, title: 'Pendaftaran', dateText: '27 Nov – 27 Des 2026', start: '2026-11-27', end: '2026-12-27' },
+          { no: 3, title: 'Pengumuman Hasil Seleksi Administrasi', dateText: '5 – 8 Jan 2027', start: '2027-01-05', end: '2027-01-08' },
+          { no: 4, title: 'Masa Sanggah Administrasi', dateText: '9 – 11 Jan 2027', start: '2027-01-09', end: '2027-01-11' },
+          { no: 5, title: 'Pengumuman Pasca Sanggah Administrasi', dateText: '14 – 16 Jan 2027', start: '2027-01-14', end: '2027-01-16' },
+          { no: 6, title: 'Pengumuman Jadwal SKD/Selkom', dateText: '27 Jan – 1 Feb 2027', start: '2027-01-27', end: '2027-02-01' },
+          { no: 7, title: 'Pelaksanaan SKD/Selkom (CAT)', dateText: '2 – 21 Feb 2027', start: '2027-02-02', end: '2027-02-21', isCat: true },
+          { no: 8, title: 'Pengumuman Hasil SKD/Selkom', dateText: '1 – 7 Mar 2027', start: '2027-03-01', end: '2027-03-07' },
+          { no: 9, title: 'Pengumuman Jadwal SKB/SKT/SKTT', dateText: '24 – 29 Mar 2027', start: '2027-03-24', end: '2027-03-29' },
+          { no: 10, title: 'Pelaksanaan SKB CAT/SKT CAT Metode CAT', dateText: '30 Mar – 6 Apr 2027', start: '2027-03-30', end: '2027-04-06' },
+          { no: 11, title: 'Pelaksanaan SKB Tambahan / Non CAT', dateText: '3 – 12 Apr 2027', start: '2027-04-03', end: '2027-04-12' },
+          { no: 12, title: 'Pengumuman Pra Sanggah Integrasi Akhir', dateText: '15 – 20 Apr 2027', start: '2027-04-15', end: '2027-04-20' },
+          { no: 13, title: 'Masa Sanggah Hasil Integrasi Akhir', dateText: '21 – 23 Apr 2027', start: '2027-04-21', end: '2027-04-23' },
+          { no: 14, title: 'Pengumuman Pasca Sanggah Integrasi Akhir', dateText: '29 Apr – 2 Mei 2027', start: '2027-04-29', end: '2027-05-02' },
+          { no: 15, title: 'Pengisian DRH', dateText: '3 – 17 Mei 2027', start: '2027-05-03', end: '2027-05-17' }
         ]
       };
 
@@ -3217,6 +3357,8 @@
           streak: 0,
           lastStreakDate: null,
           streakHistory: [],
+          streakGoalType: null, // 'week' | 'month' | 'until_cat'
+          streakGoalDays: 7,
           reminderEnabled: false,
           reminderTime: '19:30',
           lastReminderDate: null,
@@ -3344,11 +3486,74 @@
         applyTheme(); renderDashboard(); renderResources(); renderFlashcard(); renderScoreHistory(); renderErrorLogs();
       }
 
+      function getDaysUntilCat() {
+        const now = new Date();
+        const todayMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        const target = new Date(DATA.catExamDate + 'T00:00:00');
+        const diff = Math.ceil((target - todayMidnight) / 86400000);
+        return Math.max(1, diff);
+      }
+
+      function getActiveStreakGoalInfo() {
+        const type = state.streakGoalType || 'week';
+        if (type === 'month') return { type: 'month', days: 30, label: 'Target 1 Bulan' };
+        if (type === 'until_cat') {
+          const days = state.streakGoalDays || getDaysUntilCat();
+          return { type: 'until_cat', days, label: 'Menuju CAT SKD' };
+        }
+        return { type: 'week', days: 7, label: 'Target 1 Minggu' };
+      }
+
+      let pendingGoalType = 'until_cat';
+      function openStreakGoalModal() {
+        const untilDays = getDaysUntilCat();
+        document.getElementById('goalUntilCatDays').textContent = `${untilDays} Hari (H-${untilDays})`;
+        pendingGoalType = state.streakGoalType || 'until_cat';
+        document.querySelectorAll('#streakGoalOptions .goal-opt-btn').forEach(b => {
+          b.classList.toggle('selected', b.dataset.goalType === pendingGoalType);
+        });
+        document.getElementById('streakGoalModal').hidden = false;
+      }
+
+      function renderSscasnTimeline() {
+        const grid = document.getElementById('sscasnGrid');
+        if (!grid) return;
+        const today = todayStr();
+        const daysLeft = getDaysUntilCat();
+        const hEl = document.getElementById('sscasnHMinus');
+        if (hEl) hEl.textContent = today >= DATA.catExamDate ? 'SEDANG CAT!' : `H-${daysLeft}`;
+
+        let nextStep = null;
+        grid.innerHTML = DATA.sscasnTimeline.map(step => {
+          const isDone = today > step.end;
+          const isActive = today >= step.start && today <= step.end;
+          const isUpcomingFirst = !isDone && !isActive && !nextStep;
+          if (isActive || isUpcomingFirst) nextStep = step;
+          const cls = step.isCat ? 'cat-highlight' : (isDone ? 'done' : ((isActive || isUpcomingFirst) ? 'next' : ''));
+          const icon = isDone ? '✓' : (step.isCat ? '🎯' : step.no);
+          return `
+            <div class="sscasn-step ${cls}">
+              <div class="sscasn-step-badge">${icon}</div>
+              <div class="sscasn-step-title">${escapeHtml(step.title)}</div>
+              <div class="sscasn-step-date">${escapeHtml(step.dateText)}</div>
+            </div>
+          `;
+        }).join('');
+
+        const badge = document.getElementById('sscasnNextBadge');
+        if (badge && nextStep) {
+          badge.textContent = `Berikutnya: ${nextStep.title} (${nextStep.dateText})`;
+        }
+      }
+
       function setAppUnlocked(unlocked) {
         const gate = document.getElementById('authGateScreen');
         const shell = document.getElementById('appShell');
         if (gate) gate.hidden = !!unlocked;
         if (shell) shell.hidden = !unlocked;
+        if (unlocked && !state.streakGoalType) {
+          setTimeout(openStreakGoalModal, 250);
+        }
       }
 
       async function initAuthSession() {
@@ -3530,14 +3735,18 @@
         document.getElementById('kpiStreakMeta').textContent = `Streak aktif: ${state.streak} hari`;
 
         // Update Hero Ring, Greeting, Topbar Streak & XP
+        const goalInfo = getActiveStreakGoalInfo();
         const heroRing = document.getElementById('heroDailyRing');
         if (heroRing) heroRing.style.setProperty('--ring-pct', `${dailyPct}%`);
         const ringText = document.getElementById('heroRingText');
         if (ringText) ringText.textContent = `${doneDaily}/${totalDaily}`;
+        const goalLbl = document.getElementById('heroGoalLabel');
+        if (goalLbl) goalLbl.textContent = goalInfo.label;
         const stTitle = document.getElementById('heroStreakTitle');
-        if (stTitle) stTitle.textContent = `🔥 ${state.streak || 0} Hari Streak`;
+        if (stTitle) stTitle.textContent = `🔥 ${state.streak || 0} / ${goalInfo.days} Hari Streak`;
         const ringHint = document.getElementById('heroRingHint');
         if (ringHint) ringHint.textContent = dailyPct >= 100 ? 'Hebat! Target hari ini tuntas!' : `Sisa ${Math.max(0, totalDaily - doneDaily)} rutinitas lagi hari ini`;
+        renderSscasnTimeline();
 
         const greetEl = document.getElementById('heroGreeting');
         if (greetEl) {
@@ -4199,6 +4408,27 @@
       function bindEvents() {
         document.querySelectorAll('#desktopNav .nav-item, #mobileNav .bnav-item').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
         document.querySelectorAll('[data-goto]').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.goto)));
+
+        // Streak Goal Onboarding / Edit Modal
+        document.getElementById('openStreakGoalBtn').addEventListener('click', openStreakGoalModal);
+        document.getElementById('closeStreakGoalModal').addEventListener('click', () => { document.getElementById('streakGoalModal').hidden = true; });
+        document.getElementById('streakGoalModal').addEventListener('click', e => {
+          if (e.target.id === 'streakGoalModal') document.getElementById('streakGoalModal').hidden = true;
+        });
+        document.getElementById('streakGoalOptions').addEventListener('click', e => {
+          const btn = e.target.closest('[data-goal-type]');
+          if (!btn) return;
+          pendingGoalType = btn.dataset.goalType;
+          document.querySelectorAll('#streakGoalOptions .goal-opt-btn').forEach(x => x.classList.toggle('selected', x === btn));
+        });
+        document.getElementById('saveStreakGoalBtn').addEventListener('click', () => {
+          state.streakGoalType = pendingGoalType;
+          state.streakGoalDays = pendingGoalType === 'month' ? 30 : (pendingGoalType === 'until_cat' ? getDaysUntilCat() : 7);
+          saveState();
+          renderDashboard();
+          document.getElementById('streakGoalModal').hidden = true;
+          showToast(`Target konsistensi diatur: ${state.streakGoalDays} hari!`);
+        });
         document.querySelectorAll('[data-skill-cat]').forEach(b => b.addEventListener('click', () => {
           activeResCat = b.dataset.skillCat;
           document.querySelectorAll('#resourceFilters .pill').forEach(x => x.classList.toggle('active', x.dataset.cat === activeResCat));
