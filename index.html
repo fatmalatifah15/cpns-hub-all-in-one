@@ -4794,7 +4794,7 @@
           if (tryoutDateSet.has(schedSelectedIso)) notes.push('📝 Tryout dikerjakan');
           const evs = DATA.sscasnTimeline.filter(ev => schedSelectedIso >= ev.start && schedSelectedIso <= ev.end);
           if (evs.length) notes.push(`📅 ${evs.map(e => e.title).join(' & ')}`);
-          if (!notes.length) notes.push(schedSelectedIso === todayIso ? 'Yuk selesaikan Quest Harian hari ini!' : 'Belum ada catatan aktivitas');
+          if (!notes.length) notes.push(schedSelectedIso === todayIso ? 'Yuk kerjain tantangan hari ini!' : 'Belum ada catatan aktivitas');
           detailEl.innerHTML = `<strong>${niceDate}</strong><span>${notes.join(' • ')}</span>`;
         }
       }
