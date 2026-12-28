@@ -934,6 +934,53 @@
     .cp-status-tag.ahead { background: var(--tkp); color: #fff; }
     .cp-status-tag.behind { background: var(--twk); color: #fff; }
 
+    /* Capaian & Badges Section */
+    .capaian-hero {
+      background: linear-gradient(135deg, #0284c7 0%, #0ea5e9 55%, #38bdf8 100%);
+      color: #fff; border-radius: 22px; padding: 22px 24px; margin-bottom: 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap;
+      box-shadow: 0 14px 30px -14px rgba(14, 165, 233, 0.42);
+    }
+    .capaian-level-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(255,255,255,0.22); padding: 4px 12px; border-radius: 999px;
+      font-size: 11.5px; font-weight: 800; letter-spacing: 0.04em; margin-bottom: 8px;
+    }
+    .capaian-hero h2 { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; }
+    .capaian-hero p { font-size: 13.2px; color: rgba(255,255,255,0.9); margin-top: 4px; }
+    .capaian-stats-box {
+      display: flex; gap: 12px; flex-wrap: wrap;
+    }
+    .capaian-stat-pill {
+      background: rgba(255,255,255,0.2); backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.32); border-radius: 14px;
+      padding: 10px 16px; text-align: center; min-width: 115px;
+    }
+    .capaian-stat-pill strong { display: block; font-family: 'JetBrains Mono', monospace; font-size: 20px; }
+    .capaian-stat-pill span { font-size: 11px; color: rgba(255,255,255,0.9); font-weight: 600; }
+
+    .badges-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 12px; }
+    .ach-badge {
+      display: flex; align-items: center; gap: 10px;
+      padding: 12px; border-radius: 14px; border: 1.5px solid var(--border);
+      background: var(--surface-2); opacity: 0.56; filter: grayscale(0.65);
+      transition: all 0.2s;
+    }
+    .ach-badge.unlocked {
+      opacity: 1; filter: none;
+      background: linear-gradient(135deg, #f0f9ff, #e0f2fe);
+      border-color: rgba(14, 165, 233, 0.38);
+      box-shadow: 0 6px 16px -10px rgba(2, 132, 199, 0.32);
+    }
+    [data-theme="dark"] .ach-badge.unlocked { background: rgba(14, 165, 233, 0.16); border-color: rgba(56, 189, 248, 0.35); }
+    .ach-icon {
+      width: 40px; height: 40px; border-radius: 12px; flex-shrink: 0;
+      display: grid; place-items: center; font-size: 20px;
+      background: var(--surface); border: 1px solid var(--border);
+    }
+    .ach-badge strong { display: block; font-size: 13px; font-weight: 800; }
+    .ach-badge small { display: block; font-size: 11.2px; color: var(--text-soft); line-height: 1.35; }
+
     /* ===================== EVALUATOR ===================== */
     .eval-grid { display: grid; grid-template-columns: 1fr 1.08fr; gap: 18px; align-items: start; }
     .mode-mini-switch { display: inline-flex; background: var(--surface-2); border: 1px solid var(--border); border-radius: 9px; padding: 3px; }
@@ -1217,6 +1264,7 @@
     @media (max-width: 900px) {
       .kpi-grid, .pg-cards, .skills-strip { grid-template-columns: repeat(2, 1fr); }
       .sscasn-grid { grid-template-columns: repeat(3, 1fr); }
+      .badges-grid { grid-template-columns: repeat(2, 1fr); }
       .sidebar { display: none; }
       .main-wrap { margin-left: 0; padding-bottom: calc(var(--bottom-nav-h) + 20px); }
       .mobile-brand .brand-mark { display: grid; }
@@ -1272,7 +1320,7 @@
       .kpi-value { font-size: 24px; }
       .pg-cards { grid-template-columns: 1fr 1fr; gap: 10px; }
       .pg-num { font-size: 22px; }
-      .topic-grid, .resource-grid, .seleksi-grid { grid-template-columns: 1fr; }
+      .topic-grid, .resource-grid, .seleksi-grid, .badges-grid { grid-template-columns: 1fr; }
       .sscasn-grid { grid-template-columns: repeat(2, 1fr); }
       .admin-kpi-grid { grid-template-columns: repeat(2, 1fr); }
       .calc-inputs, .form-row-2, .quick-launch-grid { grid-template-columns: 1fr; }
@@ -1419,7 +1467,7 @@
         </button>
         <button type="button" class="nav-item" data-tab="evaluator">
           <svg class="hi hi-lg"><use href="#hi-chart-bar"/></svg>
-          <span>Skor &amp; Error Log</span>
+          <span>Capaian &amp; Streak</span>
         </button>
         <button type="button" class="nav-item" data-tab="admin" id="sidebarAdminNav" hidden>
           <svg class="hi hi-lg"><use href="#hi-shield"/></svg>
@@ -1844,8 +1892,69 @@
           </div>
         </section>
 
-        <!-- ===================== TAB 5: SKOR & ERROR LOG ===================== -->
+        <!-- ===================== TAB 5: CAPAIAN, STREAK & EVALUASI ===================== -->
         <section class="tab-panel" id="tab-evaluator">
+          <!-- Hero Capaian & Level XP -->
+          <div class="capaian-hero">
+            <div>
+              <span class="capaian-level-pill" id="capLevelBadge">🌟 LEVEL 1 • PEJUANG PEMULA</span>
+              <h2 id="capHeadline">Capaian &amp; Streak Belajarmu</h2>
+              <p id="capSubline">Terus jaga konsistensi harian untuk membuka semua lencana persiapan CPNS!</p>
+            </div>
+            <div class="capaian-stats-box">
+              <div class="capaian-stat-pill">
+                <strong id="capStreakVal">🔥 0 / 7</strong>
+                <span id="capStreakLbl">Hari Streak</span>
+              </div>
+              <div class="capaian-stat-pill">
+                <strong id="capXpVal">💎 0</strong>
+                <span>Total XP</span>
+              </div>
+              <div class="capaian-stat-pill">
+                <strong id="capBestScoreVal">🏆 —</strong>
+                <span>Skor Tertinggi</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4 Kartu Ringkasan Capaian -->
+          <div class="kpi-grid" style="margin-bottom:16px;">
+            <div class="card kpi-card">
+              <div class="kpi-label">Kisi-Kisi Dikuasai</div>
+              <div class="kpi-value" id="capKisiVal">0/21</div>
+              <div class="progress-bar"><div class="progress-fill" id="capKisiBar" style="width:0%"></div></div>
+              <div class="kpi-meta">Pembahasan SKD 2026</div>
+            </div>
+            <div class="card kpi-card">
+              <div class="kpi-label">Flashcard Hafal</div>
+              <div class="kpi-value" id="capFcVal">0/18</div>
+              <div class="progress-bar"><div class="progress-fill success" id="capFcBar" style="width:0%"></div></div>
+              <div class="kpi-meta">Kartu materi inti</div>
+            </div>
+            <div class="card kpi-card">
+              <div class="kpi-label">Tryout Lolos PG</div>
+              <div class="kpi-value" id="capPassVal">0/0</div>
+              <div class="kpi-meta" id="capPassMeta">Catat tryout di bawah</div>
+            </div>
+            <div class="card kpi-card">
+              <div class="kpi-label">Error Dikuasai</div>
+              <div class="kpi-value" id="capErrVal">0/0</div>
+              <div class="kpi-meta">Perbaikan pasca-tryout</div>
+            </div>
+          </div>
+
+          <!-- Rak Lencana Capaian -->
+          <div class="card" style="margin-bottom:18px;">
+            <div class="card-head" style="margin-bottom:6px;">
+              <div>
+                <h3>🏅 Lencana Capaian Belajar</h3>
+                <p>Lencana otomatis terbuka seiring progres fase, streak, kisi-kisi, dan skor tryoutmu</p>
+              </div>
+              <button type="button" class="btn btn-ghost btn-xs" id="capEditGoalBtn">⚙ Atur Target Streak</button>
+            </div>
+            <div class="badges-grid" id="achievementsGrid"></div>
+          </div>
+
           <div class="eval-grid">
             <div class="card">
               <div class="card-head">
@@ -2083,7 +2192,7 @@
       </button>
       <button type="button" class="bnav-item" data-tab="evaluator">
         <svg class="hi hi-lg"><use href="#hi-chart-bar"/></svg>
-        <small>Skor</small>
+        <small>Capaian</small>
       </button>
     </nav>
   </div>
@@ -3422,7 +3531,7 @@
         resources: { title: 'Rak Materi & Bank Soal', sub: 'Semua tautan Google Drive & portal tryout dalam satu klik' },
         study: { title: 'Ringkasan, Flashcard & Kuis', sub: 'Bhinneka Tunggal Ika, Sistematika UUD 1945 & Sinonim–Antonim TIU' },
         timer: { title: 'Timer Simulasi CAT 100 Menit', sub: 'TWK 25m • TIU 40m • TKP 30m • Buffer 5m + Checkpoint 20 soal' },
-        evaluator: { title: 'Kalkulator Skor & Error Log', sub: 'Cek Passing Grade otomatis & catat evaluasi pasca-tryout' },
+        evaluator: { title: 'Capaian, Streak & Evaluasi', sub: 'Level XP, lencana capaian, target streak, kalkulator PG & error log' },
         admin: { title: 'Admin Panel & Audit', sub: 'Statistik pengguna, progres belajar & rekam jejak aktivitas Cloudflare D1' }
       };
 
@@ -3598,6 +3707,75 @@
           b.classList.toggle('selected', b.dataset.goalType === pendingGoalType);
         });
         document.getElementById('streakGoalModal').hidden = false;
+      }
+
+      function renderAchievements() {
+        const goalInfo = getActiveStreakGoalInfo();
+        let doneTasks = 0;
+        DATA.phases.forEach(ph => ph.tasks.forEach(t => { if (state.phaseTasks[t.id]) doneTasks++; }));
+        const kisiDone = DATA.syllabus.filter(s => state.masteredSyllabus[s.id]).length;
+        const fcDone = DATA.flashcards.filter(f => state.masteredFlashcards[f.id]).length;
+        const totalTo = state.scoreHistory.length;
+        const passedTo = state.scoreHistory.filter(h => h.passed).length;
+        const bestTo = totalTo ? Math.max(...state.scoreHistory.map(h => Number(h.total || 0))) : 0;
+        const totalErr = state.errorLogs.length;
+        const resolvedErr = state.errorLogs.filter(e => e.resolved).length;
+        const xpVal = (doneTasks * 20) + (kisiDone * 25) + (fcDone * 10) + (totalTo * 50) + ((state.streak || 0) * 15);
+
+        let lvl = 1, lvlName = 'Pejuang Pemula';
+        if (xpVal >= 800) { lvl = 4; lvlName = 'Kandidat NIP'; }
+        else if (xpVal >= 450) { lvl = 3; lvlName = 'Siap Tempur SKD'; }
+        else if (xpVal >= 150) { lvl = 2; lvlName = 'Pembelajar Konsisten'; }
+
+        const lvlEl = document.getElementById('capLevelBadge');
+        if (lvlEl) lvlEl.textContent = `🌟 LEVEL ${lvl} • ${lvlName.toUpperCase()}`;
+        const stEl = document.getElementById('capStreakVal');
+        if (stEl) stEl.textContent = `🔥 ${state.streak || 0} / ${goalInfo.days}`;
+        const stLbl = document.getElementById('capStreakLbl');
+        if (stLbl) stLbl.textContent = goalInfo.label;
+        const xpEl = document.getElementById('capXpVal');
+        if (xpEl) xpEl.textContent = `💎 ${xpVal}`;
+        const bestEl = document.getElementById('capBestScoreVal');
+        if (bestEl) bestEl.textContent = bestTo ? `🏆 ${bestTo}` : '🏆 —';
+
+        const kVal = document.getElementById('capKisiVal');
+        if (kVal) kVal.textContent = `${kisiDone}/${DATA.syllabus.length}`;
+        const kBar = document.getElementById('capKisiBar');
+        if (kBar) kBar.style.width = `${Math.round((kisiDone / DATA.syllabus.length) * 100)}%`;
+
+        const fVal = document.getElementById('capFcVal');
+        if (fVal) fVal.textContent = `${fcDone}/${DATA.flashcards.length}`;
+        const fBar = document.getElementById('capFcBar');
+        if (fBar) fBar.style.width = `${Math.round((fcDone / DATA.flashcards.length) * 100)}%`;
+
+        const pVal = document.getElementById('capPassVal');
+        if (pVal) pVal.textContent = `${passedTo}/${totalTo}`;
+        const pMeta = document.getElementById('capPassMeta');
+        if (pMeta) pMeta.textContent = totalTo ? `Skor tertinggi: ${bestTo} / 550` : 'Belum ada tryout tercatat';
+
+        const eVal = document.getElementById('capErrVal');
+        if (eVal) eVal.textContent = `${resolvedErr}/${totalErr}`;
+
+        const badges = [
+          { icon: '🌱', title: 'Langkah Pertama', desc: 'Selesaikan min. 1 target 5 Fase', ok: doneTasks >= 1 },
+          { icon: '🔥', title: 'Api Konsisten', desc: 'Capai streak belajar min. 3 hari', ok: (state.streak || 0) >= 3 },
+          { icon: '📚', title: 'Kuasai Kisi-Kisi', desc: 'Tandai min. 5 pembahasan SKD', ok: kisiDone >= 5 },
+          { icon: '🎯', title: 'Lolos Passing Grade', desc: 'Catat min. 1 tryout Lolos PG', ok: passedTo >= 1 },
+          { icon: '🏆', title: 'Skor Aman 400+', desc: 'Tembus total skor tryout ≥ 400', ok: bestTo >= 400 },
+          { icon: '🛡️', title: 'Anti-Salah', desc: 'Kuasai min. 3 item Error Log', ok: resolvedErr >= 3 }
+        ];
+        const grid = document.getElementById('achievementsGrid');
+        if (grid) {
+          grid.innerHTML = badges.map(b => `
+            <div class="ach-badge ${b.ok ? 'unlocked' : ''}">
+              <div class="ach-icon">${b.icon}</div>
+              <div>
+                <strong>${escapeHtml(b.title)} ${b.ok ? '✓' : ''}</strong>
+                <small>${escapeHtml(b.desc)}</small>
+              </div>
+            </div>
+          `).join('');
+        }
       }
 
       function renderSscasnTimeline() {
@@ -3832,6 +4010,7 @@
         const ringHint = document.getElementById('heroRingHint');
         if (ringHint) ringHint.textContent = dailyPct >= 100 ? 'Hebat! Target hari ini tuntas!' : `Sisa ${Math.max(0, totalDaily - doneDaily)} rutinitas lagi hari ini`;
         renderSscasnTimeline();
+        renderAchievements();
 
         const greetEl = document.getElementById('heroGreeting');
         if (greetEl) {
@@ -4496,6 +4675,7 @@
 
         // Streak Goal Onboarding / Edit Modal
         document.getElementById('openStreakGoalBtn').addEventListener('click', openStreakGoalModal);
+        document.getElementById('capEditGoalBtn').addEventListener('click', openStreakGoalModal);
         document.getElementById('closeStreakGoalModal').addEventListener('click', () => { document.getElementById('streakGoalModal').hidden = true; });
         document.getElementById('streakGoalModal').addEventListener('click', e => {
           if (e.target.id === 'streakGoalModal') document.getElementById('streakGoalModal').hidden = true;
