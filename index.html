@@ -476,6 +476,13 @@
     }
 
     .sscasn-card { margin-bottom: 18px; }
+    #sscasnNextBadge {
+      color: #dc2626; background: #fee2e2; border: 1px solid rgba(220, 38, 38, 0.28);
+      font-weight: 800;
+    }
+    [data-theme="dark"] #sscasnNextBadge {
+      color: #f87171; background: rgba(239, 68, 68, 0.16); border-color: rgba(248, 113, 113, 0.35);
+    }
     .sscasn-countdown-bar {
       display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
       background: linear-gradient(135deg, #e0f2fe, #f0f9ff);
@@ -1886,7 +1893,7 @@
                 <h3>📅 Timeline Resmi SSCASN 2026–2027</h3>
                 <p>Pengingat jadwal tahapan seleksi dari pendaftaran hingga Pengisian DRH</p>
               </div>
-              <span class="badge-soft" id="sscasnNextBadge">Timeline Terkini !</span>
+              <span class="badge-soft" id="sscasnNextBadge">Timeline Terkini</span>
             </div>
             <div class="sscasn-countdown-bar">
               <div>
@@ -4520,7 +4527,7 @@
 
         const badge = document.getElementById('sscasnNextBadge');
         if (badge) {
-          badge.textContent = 'Timeline Terkini !';
+          badge.textContent = 'Timeline Terkini';
         }
       }
 
