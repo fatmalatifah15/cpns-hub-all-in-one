@@ -268,11 +268,31 @@
     .btn-hero-glass:hover { background: #fff; border-color: #0284c7; }
     [data-theme="dark"] .btn-hero-glass { background: rgba(255,255,255,0.14); color: #fff; border-color: rgba(255,255,255,0.28); }
 
+    .hero-right-col {
+      position: relative; z-index: 1;
+      display: flex; flex-direction: column; gap: 12px;
+      width: 340px; max-width: 100%; flex-shrink: 0;
+    }
+    .hero-asn-wrap {
+      border-radius: 20px; overflow: hidden;
+      border: 2px solid rgba(255, 255, 255, 0.88);
+      background: linear-gradient(180deg, #e0f2fe 0%, #bae6fd 100%);
+      box-shadow: 0 12px 26px -12px rgba(2, 132, 199, 0.34);
+    }
+    [data-theme="dark"] .hero-asn-wrap {
+      border-color: rgba(125, 211, 252, 0.3);
+      background: rgba(15, 32, 54, 0.6);
+    }
+    .hero-asn-img {
+      width: 100%; height: auto; aspect-ratio: 16 / 9;
+      object-fit: cover; object-position: center 22%;
+      display: block;
+    }
     .hero-mascot-card {
       position: relative; z-index: 1;
       background: rgba(255, 255, 255, 0.82); backdrop-filter: blur(10px);
       border: 1.5px solid rgba(255, 255, 255, 0.9);
-      border-radius: 22px; padding: 16px 20px;
+      border-radius: 22px; padding: 14px 18px;
       display: flex; align-items: center; gap: 14px;
       box-shadow: 0 12px 26px -12px rgba(2, 132, 199, 0.28);
     }
@@ -1581,6 +1601,7 @@
       .topbar-sub { display: none; }
       .content { padding: 12px 12px 28px; }
       .gamify-pill.xp { display: none; }
+      .hero-right-col { width: 100%; }
       .hero-mascot-card { width: 100%; padding: 14px 16px; }
       .hero-banner { padding: 18px 16px; border-radius: 20px; }
       .hero-banner h1 { font-size: 22px; }
@@ -1807,20 +1828,25 @@
                 <button type="button" class="btn-hero-glass" data-goto="resources"><svg class="hi"><use href="#hi-book"/></svg><span>Buka Rak Materi</span></button>
               </div>
             </div>
-            <div class="hero-mascot-card">
-              <div class="daily-ring" id="heroDailyRing" style="--ring-pct:0%;">
-                <div class="daily-ring-inner">
-                  <span id="heroRingText">0/4</span>
-                  <small>Hari Ini</small>
-                </div>
+            <div class="hero-right-col">
+              <div class="hero-asn-wrap">
+                <img class="hero-asn-img" src="https://raw.githubusercontent.com/fatmalatifah15/cpns-hub-all-in-one/main/assets/hero-asn-3d.jpg" alt="Ilustrasi 3D Tim ASN Batik KORPRI CPNS 2026" loading="eager" />
               </div>
-              <div>
-                <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-                  <span style="font-size:11.5px;font-weight:800;color:var(--primary);text-transform:uppercase;letter-spacing:0.04em;" id="heroGoalLabel">Target Harian</span>
-                  <button type="button" class="btn btn-ghost btn-xs" id="openStreakGoalBtn" style="padding:2px 7px;font-size:11px;min-height:auto;">⚙ Atur</button>
+              <div class="hero-mascot-card">
+                <div class="daily-ring" id="heroDailyRing" style="--ring-pct:0%;">
+                  <div class="daily-ring-inner">
+                    <span id="heroRingText">0/4</span>
+                    <small>Hari Ini</small>
+                  </div>
                 </div>
-                <strong style="font-size:16px;display:block;margin:2px 0;" id="heroStreakTitle">🔥 0 / 7 Hari Streak</strong>
-                <span class="muted-sm" id="heroRingHint">Selesaikan ritme hari ini!</span>
+                <div>
+                  <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                    <span style="font-size:11.5px;font-weight:800;color:var(--primary);text-transform:uppercase;letter-spacing:0.04em;" id="heroGoalLabel">Target Harian</span>
+                    <button type="button" class="btn btn-ghost btn-xs" id="openStreakGoalBtn" style="padding:2px 7px;font-size:11px;min-height:auto;">⚙ Atur</button>
+                  </div>
+                  <strong style="font-size:16px;display:block;margin:2px 0;" id="heroStreakTitle">🔥 0 / 7 Hari Streak</strong>
+                  <span class="muted-sm" id="heroRingHint">Selesaikan ritme hari ini!</span>
+                </div>
               </div>
             </div>
           </div>
