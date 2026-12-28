@@ -1838,7 +1838,7 @@
             <div class="card flashcard-shell">
               <div class="fc-header">
                 <span class="badge-soft" id="fcTopicBadge">Topik</span>
-                <span class="fc-counter" id="fcCounter">1 / 18</span>
+                <span class="fc-counter" id="fcCounter">1 / 24</span>
                 <span class="fc-mastered-count" id="fcMasteredCount">Dikuasai: 0</span>
               </div>
               <div class="fc-stage" id="fcStage" tabindex="0" role="button" aria-label="Klik untuk membalik kartu">
@@ -4617,6 +4617,7 @@
       let quizList = [...DATA.quizQuestions], quizIndex = 0, quizScore = 0, quizAnswered = false;
 
       function topicTitleById(id) {
+        if (id === 'pasal-uud') return 'Hafalan Pasal UUD 1945';
         const f = DATA.studyNotes.find(n => n.id === id);
         return f ? f.title : id;
       }
