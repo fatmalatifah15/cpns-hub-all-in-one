@@ -2588,11 +2588,38 @@
           bentuk: 'Perbandingan lengkap perubahan materi TWK, TIU & TKP (2024 → 2026) + strategi memilih jawaban TKP',
           tip: 'Wajib baca di awal! 2 materi TIU BARU (Penalaran Induktif & Figural Matriks), 2 dihapus (Analogi Verbal & Figural Ketidaksamaan), serta penamaan baru TWK.',
           pdfUrl: 'https://drive.google.com/file/d/1f6xWTKCT9C922-yewAc2LCpKLP84_klE/view',
-          cues: [
-            'Perubahan Penamaan TWK (2024 → 2026) → "Pilar Negara" menjadi "Empat Konsensus Kebangsaan"; "Bahasa Negara" menjadi "Bahasa Indonesia".',
-            'Perubahan Materi TIU (2024 → 2026) → BARU: Penalaran Induktif & Figural Penalaran Matriks | DIHAPUS: Analogi Verbal & Figural Ketidaksamaan.',
-            '5 Kunci Memilih Jawaban TKP → Tindakan nyata penyelesai masalah, dahulukan kepentingan publik, proaktif sesuai SOP, hindari emosional/pasif, pilih paling menyeluruh & berkelanjutan.'
-          ],
+          cues: [],
+          diffTable: {
+            heading: '🔄 Ringkasan Perubahan SKD: Versi Lama / Dihapus (2024) → Versi Terbaru (2026)',
+            headers: ['Subtes', '❌ Dihapus / Versi Lama (2024)', '✅ Versi Terbaru (2026)'],
+            rows: [
+              [
+                '<span class="subtes-badge twk">TWK</span>',
+                '<span style="color:#b91c1c;text-decoration:line-through;font-weight:600;">Pilar Negara</span>',
+                '<span style="background:#dcfce7;color:#166534;padding:2px 7px;border-radius:6px;font-weight:800;">Empat Konsensus Kebangsaan</span><br><small>Fokus aktualisasi nyata Pancasila, UUD 1945, NKRI &amp; Bhinneka Tunggal Ika.</small>'
+              ],
+              [
+                '<span class="subtes-badge twk">TWK</span>',
+                '<span style="color:#b91c1c;text-decoration:line-through;font-weight:600;">Bahasa Negara</span>',
+                '<span style="background:#dcfce7;color:#166534;padding:2px 7px;border-radius:6px;font-weight:800;">Bahasa Indonesia</span><br><small>Ejaan EYD V, kata baku KBBI, kalimat efektif, ide pokok &amp; simpulan.</small>'
+              ],
+              [
+                '<span class="subtes-badge tiu">TIU</span>',
+                '<span style="background:#fee2e2;color:#b91c1c;padding:2px 7px;border-radius:6px;font-weight:700;">DIHAPUS: Analogi Verbal</span>',
+                '<span style="background:#dbeafe;color:#0369a1;padding:2px 7px;border-radius:6px;font-weight:800;">🆕 BARU: Penalaran Induktif</span><br><small>Menarik simpulan/pola umum dari fakta khusus tanpa menambah asumsi luar.</small>'
+              ],
+              [
+                '<span class="subtes-badge tiu">TIU</span>',
+                '<span style="background:#fee2e2;color:#b91c1c;padding:2px 7px;border-radius:6px;font-weight:700;">DIHAPUS: Figural Ketidaksamaan</span>',
+                '<span style="background:#dbeafe;color:#0369a1;padding:2px 7px;border-radius:6px;font-weight:800;">🆕 BARU: Figural Penalaran Matriks</span><br><small>Mengisi gambar hilang pada matriks 2×2 / 3×3 sesuai aturan baris &amp; kolom.</small>'
+              ],
+              [
+                '<span class="subtes-badge tkp">TKP</span>',
+                '<span style="color:#475569;font-weight:600;">6 Aspek TKP (Tetap)</span>',
+                '<span style="background:#dcfce7;color:#166534;padding:2px 7px;border-radius:6px;font-weight:800;">Fokus Solusi Konkret &amp; Berkelanjutan</span><br><small>Utamakan tindakan nyata penyelesai masalah sesuai SOP &amp; kepentingan publik.</small>'
+              ]
+            ]
+          },
           extraTable: {
             heading: '1. Perubahan TWK (2024 → 2026): Fokus Aktualisasi Nyata',
             headers: ['Submateri TWK', 'Perubahan 2026 & Kata Kunci'],
@@ -4478,6 +4505,17 @@
               <h4>Bentuk Soal (Kep. MenPAN-RB No. 678/2026)</h4>
               <p style="font-size:14px;font-weight:600;">${escapeHtml(s.bentuk)}</p>
             </div>
+            ${s.diffTable ? `
+              <div class="topic-modal-section">
+                <h4>${escapeHtml(s.diffTable.heading)}</h4>
+                <div style="overflow-x:auto;">
+                  <table class="note-table">
+                    <thead><tr>${s.diffTable.headers.map(h => `<th>${escapeHtml(h)}</th>`).join('')}</tr></thead>
+                    <tbody>${s.diffTable.rows.map(row => `<tr>${row.map(c => `<td style="vertical-align:top;">${c}</td>`).join('')}</tr>`).join('')}</tbody>
+                  </table>
+                </div>
+              </div>
+            ` : ''}
             ${s.cues && s.cues.length ? `
               <div class="cornell-grid">
                 <div class="cornell-cue-box">
