@@ -1780,6 +1780,18 @@
             <div class="pg-chip tkp"><span>TKP</span><strong>166</strong></div>
           </div>
         </div>
+        <div class="pg-mini-card" id="sidebarLastToCard">
+          <div class="pg-mini-title" style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
+            <span>Hasil TO Terakhir</span>
+            <span id="sbLastToStatus" style="font-size:10px;font-weight:800;text-transform:none;letter-spacing:0;color:var(--text-soft);">Belum TO</span>
+          </div>
+          <div class="pg-mini-grid">
+            <div class="pg-chip twk"><span>TWK</span><strong id="sbLastTwk">—</strong></div>
+            <div class="pg-chip tiu"><span>TIU</span><strong id="sbLastTiu">—</strong></div>
+            <div class="pg-chip tkp"><span>TKP</span><strong id="sbLastTkp">—</strong></div>
+          </div>
+          <div id="sbLastToTotal" style="margin-top:6px;font-size:11px;font-weight:700;color:var(--text-soft);text-align:center;">Kerjakan Tryout untuk melihat skor</div>
+        </div>
         <div class="sidebar-actions">
           <button type="button" class="btn btn-ghost btn-sm" id="themeToggleBtn"><svg class="hi hi-sm"><use href="#hi-moon"/></svg><span>Gelap</span></button>
           <button type="button" class="btn btn-ghost btn-sm" id="backupModalBtn"><svg class="hi hi-sm"><use href="#hi-download"/></svg><span>Backup</span></button>
@@ -5049,15 +5061,36 @@
           }
         }
 
+        const sbTwk = document.getElementById('sbLastTwk');
+        const sbTiu = document.getElementById('sbLastTiu');
+        const sbTkp = document.getElementById('sbLastTkp');
+        const sbStat = document.getElementById('sbLastToStatus');
+        const sbTot = document.getElementById('sbLastToTotal');
         if (state.scoreHistory.length > 0) {
           const last = state.scoreHistory[0];
           document.getElementById('kpiLastScore').textContent = last.total;
           document.getElementById('kpiLastScoreStatus').textContent = last.passed
             ? `✓ Lolos PG (${last.twk}/${last.tiu}/${last.tkp})`
             : `✗ Belum PG (${last.twk}/${last.tiu}/${last.tkp})`;
+          if (sbTwk) sbTwk.textContent = last.twk;
+          if (sbTiu) sbTiu.textContent = last.tiu;
+          if (sbTkp) sbTkp.textContent = last.tkp;
+          if (sbStat) {
+            sbStat.textContent = last.passed ? '✓ Lolos PG' : '✗ Belum PG';
+            sbStat.style.color = last.passed ? '#059669' : '#dc2626';
+          }
+          if (sbTot) sbTot.textContent = `Total Skor: ${last.total} / 550`;
         } else {
           document.getElementById('kpiLastScore').textContent = '—';
           document.getElementById('kpiLastScoreStatus').textContent = 'Belum ada skor tersimpan';
+          if (sbTwk) sbTwk.textContent = '—';
+          if (sbTiu) sbTiu.textContent = '—';
+          if (sbTkp) sbTkp.textContent = '—';
+          if (sbStat) {
+            sbStat.textContent = 'Belum TO';
+            sbStat.style.color = 'var(--text-soft)';
+          }
+          if (sbTot) sbTot.textContent = 'Kerjakan Tryout untuk melihat skor';
         }
 
         const openErrs = state.errorLogs.filter(e => !e.resolved).length;
