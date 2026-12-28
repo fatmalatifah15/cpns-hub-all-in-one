@@ -6,7 +6,8 @@
   <meta name="theme-color" content="#0ea5e9" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <title>CPNS Hub All-in-One — Belajar SKD, Bank Soal, Timer CAT & Evaluasi</title>
+  <link rel="manifest" href="/manifest.json" />
+  <title>CPNS Hub All-in-One — Belajar CPNS dari NOL</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -212,49 +213,150 @@
     .tab-panel.active { display: block; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 
-    /* Hero Banner (Gaya Biru Muda Cerah Khas CPNS Hub) */
+    /* Hero Banner Ceria Berwarna ala Lingora */
     .hero-banner {
-      background: linear-gradient(135deg, #0284c7 0%, #0ea5e9 52%, #38bdf8 100%);
-      color: #fff;
-      border-radius: 22px;
+      background: linear-gradient(125deg, #dbeafe 0%, #bae6fd 48%, #7dd3fc 100%);
+      color: #0c2340;
+      border-radius: 26px;
       padding: 26px 28px;
       margin-bottom: 18px;
       display: flex; align-items: center; justify-content: space-between; gap: 20px;
       flex-wrap: wrap;
-      box-shadow: 0 16px 34px -14px rgba(14, 165, 233, 0.45);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      box-shadow: 0 14px 32px -14px rgba(14, 165, 233, 0.32);
       position: relative; overflow: hidden;
     }
+    [data-theme="dark"] .hero-banner {
+      background: linear-gradient(135deg, #0c2d4d 0%, #0f3d66 55%, #075985 100%);
+      color: #f0f9ff; border-color: rgba(56, 189, 248, 0.25);
+    }
     .hero-banner::after {
-      content: ""; position: absolute; right: -30px; top: -40px;
+      content: ""; position: absolute; right: -20px; bottom: -30px;
       width: 240px; height: 240px; border-radius: 50%;
-      background: radial-gradient(circle, rgba(255, 255, 255, 0.28), transparent 68%);
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.55), transparent 68%);
       pointer-events: none;
     }
     .hero-eyebrow {
       display: inline-flex; align-items: center; gap: 6px;
-      background: rgba(255, 255, 255, 0.2); backdrop-filter: blur(6px);
-      padding: 5px 12px; border-radius: 999px;
-      font-size: 11px; font-weight: 800; letter-spacing: 0.05em;
-      color: #fff; margin-bottom: 10px;
+      background: rgba(255, 255, 255, 0.85);
+      padding: 5px 13px; border-radius: 999px;
+      font-size: 11.5px; font-weight: 800; letter-spacing: 0.03em;
+      color: #0369a1; margin-bottom: 10px;
+      box-shadow: 0 2px 8px rgba(2, 132, 199, 0.1);
     }
-    .hero-banner h1 { font-size: clamp(22px, 2.8vw, 30px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.14; }
-    .hero-banner h1 em { font-style: normal; color: #e0f2fe; text-decoration: underline; text-decoration-color: rgba(255,255,255,0.45); text-underline-offset: 4px; }
-    .hero-banner p { font-size: 13.8px; color: rgba(255, 255, 255, 0.92); margin-top: 7px; max-width: 560px; }
-    .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; position: relative; z-index: 1; }
+    [data-theme="dark"] .hero-eyebrow { background: rgba(255,255,255,0.14); color: #bae6fd; }
+    .hero-banner h1 { font-size: clamp(23px, 3vw, 32px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.15; }
+    .hero-banner h1 em { font-style: normal; color: #0284c7; }
+    [data-theme="dark"] .hero-banner h1 em { color: #7dd3fc; }
+    .hero-banner p { font-size: 14px; color: #1e3a5f; margin-top: 7px; max-width: 530px; font-weight: 500; }
+    [data-theme="dark"] .hero-banner p { color: #bae6fd; }
+    .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; position: relative; z-index: 1; margin-top: 16px; }
     .btn-hero-white {
-      background: #fff; color: #0369a1; font-weight: 800; border: none;
-      padding: 11px 18px; border-radius: 999px; font-size: 13.5px; cursor: pointer;
-      display: inline-flex; align-items: center; gap: 7px;
-      box-shadow: 0 8px 20px -8px rgba(3, 105, 161, 0.35); transition: transform 0.15s, background 0.15s;
+      background: linear-gradient(135deg, #0284c7, #0ea5e9); color: #fff; font-weight: 800; border: none;
+      padding: 11px 20px; border-radius: 999px; font-size: 13.8px; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 8px;
+      box-shadow: 0 8px 20px -6px rgba(2, 132, 199, 0.5); transition: transform 0.15s, filter 0.15s;
     }
-    .btn-hero-white:hover { transform: translateY(-1px); background: #f0f9ff; }
+    .btn-hero-white:hover { transform: translateY(-1px); filter: brightness(1.06); }
     .btn-hero-glass {
-      background: rgba(255, 255, 255, 0.18); color: #fff; font-weight: 700;
-      border: 1.5px solid rgba(255, 255, 255, 0.4);
-      padding: 11px 18px; border-radius: 999px; font-size: 13.5px; cursor: pointer;
-      display: inline-flex; align-items: center; gap: 7px; transition: background 0.15s;
+      background: rgba(255, 255, 255, 0.85); color: #0369a1; font-weight: 700;
+      border: 1.5px solid rgba(2, 132, 199, 0.22);
+      padding: 11px 18px; border-radius: 999px; font-size: 13.8px; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 7px; transition: all 0.15s;
     }
-    .btn-hero-glass:hover { background: rgba(255, 255, 255, 0.28); }
+    .btn-hero-glass:hover { background: #fff; border-color: #0284c7; }
+    [data-theme="dark"] .btn-hero-glass { background: rgba(255,255,255,0.14); color: #fff; border-color: rgba(255,255,255,0.28); }
+
+    .hero-mascot-card {
+      position: relative; z-index: 1;
+      background: rgba(255, 255, 255, 0.82); backdrop-filter: blur(10px);
+      border: 1.5px solid rgba(255, 255, 255, 0.9);
+      border-radius: 22px; padding: 16px 20px;
+      display: flex; align-items: center; gap: 14px;
+      box-shadow: 0 12px 26px -12px rgba(2, 132, 199, 0.28);
+    }
+    [data-theme="dark"] .hero-mascot-card { background: rgba(15, 32, 54, 0.72); border-color: rgba(125, 211, 252, 0.24); }
+    .daily-ring {
+      width: 68px; height: 68px; border-radius: 50%; flex-shrink: 0;
+      background: conic-gradient(#0ea5e9 var(--ring-pct, 0%), rgba(14, 165, 233, 0.16) 0);
+      display: grid; place-items: center;
+    }
+    .daily-ring-inner {
+      width: 54px; height: 54px; border-radius: 50%; background: var(--surface);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 800; color: var(--text);
+    }
+    .daily-ring-inner small { font-size: 9px; font-weight: 700; color: var(--text-soft); font-family: inherit; }
+
+    /* Topbar Gamification Pills (Streak & XP ala Lingora) */
+    .gamify-pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 5px 11px; border-radius: 999px;
+      font-family: 'JetBrains Mono', monospace; font-size: 12.5px; font-weight: 800;
+      border: 1px solid var(--border); background: var(--surface);
+    }
+    .gamify-pill.fire { background: #fff7ed; border-color: #fed7aa; color: #ea580c; }
+    .gamify-pill.xp { background: #eff6ff; border-color: #bfdbfe; color: #0284c7; }
+    [data-theme="dark"] .gamify-pill.fire { background: rgba(234, 88, 12, 0.16); border-color: rgba(251, 146, 60, 0.3); color: #fb923c; }
+    [data-theme="dark"] .gamify-pill.xp { background: rgba(56, 189, 248, 0.16); border-color: rgba(56, 189, 248, 0.3); color: #38bdf8; }
+
+    /* 4 Kartu Skill Pastel Berwarna (ala Lingora & Pabna) */
+    .skills-strip {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 18px;
+    }
+    .skill-tile {
+      border: 1px solid transparent; border-radius: 18px; padding: 14px 15px;
+      display: flex; align-items: center; gap: 12px; cursor: pointer; text-align: left;
+      transition: transform 0.16s, box-shadow 0.16s;
+    }
+    .skill-tile:hover { transform: translateY(-2px); box-shadow: var(--shadow-sm); }
+    .skill-tile.purple { background: #f3e8ff; border-color: #e9d5ff; color: #581c87; }
+    .skill-tile.coral { background: #ffe4e6; border-color: #fecdd3; color: #881337; }
+    .skill-tile.mint { background: #dcfce7; border-color: #bbf7d0; color: #14532d; }
+    .skill-tile.amber { background: #fef3c7; border-color: #fde68a; color: #78350f; }
+    [data-theme="dark"] .skill-tile.purple { background: rgba(139, 92, 246, 0.16); border-color: rgba(167, 139, 250, 0.25); color: #e9d5ff; }
+    [data-theme="dark"] .skill-tile.coral { background: rgba(244, 63, 94, 0.16); border-color: rgba(251, 113, 133, 0.25); color: #fecdd3; }
+    [data-theme="dark"] .skill-tile.mint { background: rgba(16, 185, 129, 0.16); border-color: rgba(52, 211, 153, 0.25); color: #bbf7d0; }
+    [data-theme="dark"] .skill-tile.amber { background: rgba(245, 158, 11, 0.16); border-color: rgba(251, 191, 36, 0.25); color: #fde68a; }
+    .skill-icon-circle {
+      width: 42px; height: 42px; border-radius: 13px; flex-shrink: 0;
+      display: grid; place-items: center; color: #fff;
+    }
+    .skill-tile.purple .skill-icon-circle { background: linear-gradient(135deg, #8b5cf6, #7c3aed); }
+    .skill-tile.coral .skill-icon-circle { background: linear-gradient(135deg, #fb7185, #e11d48); }
+    .skill-tile.mint .skill-icon-circle { background: linear-gradient(135deg, #34d399, #059669); }
+    .skill-tile.amber .skill-icon-circle { background: linear-gradient(135deg, #fbbf24, #d97706); }
+    .skill-tile strong { display: block; font-size: 14px; font-weight: 800; }
+    .skill-tile span { display: block; font-size: 11.8px; opacity: 0.82; font-weight: 600; }
+
+    /* 7-Day Streak Bubbles & Phone Reminder Box */
+    .week-streak-row {
+      display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin: 10px 0 14px;
+    }
+    .day-bubble {
+      display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 10.5px; font-weight: 700; color: var(--text-soft);
+    }
+    .day-circle {
+      width: 30px; height: 30px; border-radius: 50%; border: 1.5px solid var(--border-strong);
+      background: var(--surface); display: grid; place-items: center; font-size: 12px; font-weight: 800;
+    }
+    .day-bubble.done .day-circle {
+      background: linear-gradient(135deg, #0284c7, #38bdf8); border-color: transparent; color: #fff;
+    }
+    .day-bubble.today .day-circle { border-color: #f97316; color: #ea580c; }
+    .notif-box {
+      background: linear-gradient(135deg, #f0f9ff, #e0f2fe);
+      border: 1px solid rgba(14, 165, 233, 0.25); border-radius: 14px;
+      padding: 13px 14px; margin-bottom: 14px;
+    }
+    [data-theme="dark"] .notif-box { background: rgba(14, 165, 233, 0.12); border-color: rgba(56, 189, 248, 0.25); }
+    .notif-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+    .notif-head strong { font-size: 13px; display: flex; align-items: center; gap: 6px; }
+    .notif-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .notif-controls input[type="time"] {
+      padding: 6px 10px; border-radius: 9px; border: 1px solid var(--border-strong);
+      background: var(--surface); font-size: 13px; font-weight: 700;
+    }
 
     /* Cards & Buttons */
     .card {
@@ -1055,7 +1157,7 @@
 
     /* iPad Portrait & Tablet Kecil (<= 900px) */
     @media (max-width: 900px) {
-      .kpi-grid, .pg-cards { grid-template-columns: repeat(2, 1fr); }
+      .kpi-grid, .pg-cards, .skills-strip { grid-template-columns: repeat(2, 1fr); }
       .sidebar { display: none; }
       .main-wrap { margin-left: 0; padding-bottom: calc(var(--bottom-nav-h) + 20px); }
       .mobile-brand .brand-mark { display: grid; }
@@ -1094,7 +1196,8 @@
       .topbar { padding: 11px 14px; }
       .topbar-sub { display: none; }
       .content { padding: 12px 12px 28px; }
-      .hero-banner { padding: 18px 16px; }
+      .gamify-pill.xp { display: none; }
+      .hero-mascot-card { width: 100%; }
       .hero-actions { width: 100%; display: grid; grid-template-columns: 1fr; }
       .btn-hero-white, .btn-hero-glass { justify-content: center; min-height: 44px; }
       .kpi-grid { gap: 10px; }
@@ -1288,6 +1391,8 @@
             <span class="pulse-dot"></span>
             <span id="topbarTimerText">100:00</span>
           </button>
+          <span class="gamify-pill fire" id="topbarStreakPill" title="Streak Belajar Harian">🔥 <span id="topbarStreakVal">0</span></span>
+          <span class="gamify-pill xp" id="topbarXpPill" title="Poin Semangat Belajar (XP)">💎 <span id="topbarXpVal">0</span> XP</span>
           <button type="button" class="admin-pill-btn" id="topbarAdminBtn" hidden><svg class="hi hi-sm"><use href="#hi-shield"/></svg><span>Admin</span></button>
           <button type="button" class="account-pill" id="accountBtn" title="Masuk / Akun & Sinkronisasi Cloud">
             <span class="sync-dot offline" id="syncDot"></span>
@@ -1303,15 +1408,48 @@
         <!-- ===================== TAB 1: DASHBOARD ===================== -->
         <section class="tab-panel active" id="tab-dashboard">
           <div class="hero-banner">
-            <div>
-              <div class="hero-eyebrow">• TRY OUT SKD · SISTEM CAT · ALL-IN-ONE</div>
-              <h1>Belajar CPNS dari <em>NOL</em></h1>
-              <p>Kelola 5 fase belajar, pelajari 21 kisi-kisi &amp; 50 lembar cheatsheet, latih ritme CAT 100 menit, dan pantau Passing Grade secara otomatis.</p>
+            <div style="flex:1;min-width:250px;">
+              <div class="hero-eyebrow">✨ TARGET SKD CPNS 2026 · SISTEM CAT</div>
+              <h1><span id="heroGreeting">Belajar CPNS dari</span> <em>NOL</em> 👋</h1>
+              <p>Satu langkah lebih dekat menuju NIP impian. Kelola 5 fase, 21 kisi-kisi + cheatsheet, dan jaga streak belajar harianmu!</p>
+              <div class="hero-actions">
+                <button type="button" class="btn-hero-white" data-goto="timer"><svg class="hi"><use href="#hi-stopwatch"/></svg><span>Mulai Timer 100 Mnt</span></button>
+                <button type="button" class="btn-hero-glass" data-goto="resources"><svg class="hi"><use href="#hi-book"/></svg><span>Buka Rak Materi</span></button>
+              </div>
             </div>
-            <div class="hero-actions">
-              <button type="button" class="btn-hero-white" data-goto="timer"><svg class="hi"><use href="#hi-stopwatch"/></svg><span>Mulai Timer 100 Mnt</span></button>
-              <button type="button" class="btn-hero-glass" data-goto="resources"><svg class="hi"><use href="#hi-book"/></svg><span>Buka Rak Bank Soal</span></button>
+            <div class="hero-mascot-card">
+              <div class="daily-ring" id="heroDailyRing" style="--ring-pct:0%;">
+                <div class="daily-ring-inner">
+                  <span id="heroRingText">0/4</span>
+                  <small>Hari Ini</small>
+                </div>
+              </div>
+              <div>
+                <div style="font-size:12px;font-weight:800;color:var(--primary);text-transform:uppercase;letter-spacing:0.04em;">Target Harian</div>
+                <strong style="font-size:16px;display:block;margin:2px 0;" id="heroStreakTitle">🔥 0 Hari Streak</strong>
+                <span class="muted-sm" id="heroRingHint">Selesaikan ritme hari ini!</span>
+              </div>
             </div>
+          </div>
+
+          <!-- 4 Kartu Skill Pastel Berwarna (ala Lingora & Pabna) -->
+          <div class="skills-strip">
+            <button type="button" class="skill-tile purple" data-skill-cat="TWK">
+              <div class="skill-icon-circle"><svg class="hi hi-lg"><use href="#hi-book-open"/></svg></div>
+              <div><strong>TWK • 30 Soal</strong><span>5 Pembahasan &amp; Cheatsheet</span></div>
+            </button>
+            <button type="button" class="skill-tile coral" data-skill-cat="TIU">
+              <div class="skill-icon-circle"><svg class="hi hi-lg"><use href="#hi-graduation"/></svg></div>
+              <div><strong>TIU • 35 Soal</strong><span>10 Pembahasan &amp; Rumus</span></div>
+            </button>
+            <button type="button" class="skill-tile mint" data-skill-cat="TKP">
+              <div class="skill-icon-circle"><svg class="hi hi-lg"><use href="#hi-check"/></svg></div>
+              <div><strong>TKP • 46 Soal</strong><span>6 Pilar &amp; Skor 5</span></div>
+            </button>
+            <button type="button" class="skill-tile amber" data-goto="timer">
+              <div class="skill-icon-circle"><svg class="hi hi-lg"><use href="#hi-stopwatch"/></svg></div>
+              <div><strong>Simulasi CAT</strong><span>Timer 100 Mnt + Checkpoint</span></div>
+            </button>
           </div>
 
           <!-- Pengingat Sistem Seleksi CPNS -->
@@ -1414,11 +1552,29 @@
             <div class="card">
               <div class="card-head">
                 <div>
-                  <h3>Checklist Ritme Harian</h3>
+                  <h3>Checklist Ritme Harian &amp; Streak</h3>
                   <p id="todayDateLabel">Hari ini</p>
                 </div>
                 <button type="button" class="btn btn-ghost btn-xs" id="resetDailyBtn">Reset Hari Ini</button>
               </div>
+
+              <!-- 7-Day Streak Tracker ala Lingora -->
+              <div class="week-streak-row" id="weekStreakRow"></div>
+
+              <!-- Pengingat Notifikasi HP -->
+              <div class="notif-box">
+                <div class="notif-head">
+                  <strong><svg class="hi hi-sm"><use href="#hi-bell"/></svg> Pengingat Streak di Notif HP</strong>
+                  <span class="muted-sm" id="notifStatusLabel">Nonaktif</span>
+                </div>
+                <div class="notif-controls">
+                  <input type="time" id="notifTimeInput" value="19:30" aria-label="Jam Pengingat Harian" />
+                  <button type="button" class="btn btn-primary btn-xs" id="enableNotifBtn">Aktifkan Notif</button>
+                  <button type="button" class="btn btn-ghost btn-xs" id="testNotifBtn">Tes Notif</button>
+                  <button type="button" class="btn btn-ghost btn-xs" id="downloadIcsBtn" title="Pasang pengingat harian otomatis di Kalender iPhone/Android">📅 Alarm Kalender HP</button>
+                </div>
+              </div>
+
               <div class="daily-list" id="dailyChecklistContainer"></div>
               <form class="inline-add-form" id="addDailyForm">
                 <input type="text" id="newDailyInput" placeholder="Tambah rutinitas belajar baru..." required />
@@ -3060,6 +3216,10 @@
           dailyDate: todayStr(),
           streak: 0,
           lastStreakDate: null,
+          streakHistory: [],
+          reminderEnabled: false,
+          reminderTime: '19:30',
+          lastReminderDate: null,
           resources: JSON.parse(JSON.stringify(DATA.defaultResources)),
           masteredSyllabus: {},
           masteredFlashcards: {},
@@ -3364,9 +3524,67 @@
 
         const totalDaily = state.dailyItems.length;
         const doneDaily = state.dailyItems.filter(i => state.dailyChecked[i.id]).length;
+        const dailyPct = totalDaily ? Math.round((doneDaily / totalDaily) * 100) : 0;
         document.getElementById('kpiDailyPercent').textContent = `${doneDaily}/${totalDaily}`;
-        document.getElementById('kpiDailyBar').style.width = `${totalDaily ? Math.round((doneDaily / totalDaily) * 100) : 0}%`;
+        document.getElementById('kpiDailyBar').style.width = `${dailyPct}%`;
         document.getElementById('kpiStreakMeta').textContent = `Streak aktif: ${state.streak} hari`;
+
+        // Update Hero Ring, Greeting, Topbar Streak & XP
+        const heroRing = document.getElementById('heroDailyRing');
+        if (heroRing) heroRing.style.setProperty('--ring-pct', `${dailyPct}%`);
+        const ringText = document.getElementById('heroRingText');
+        if (ringText) ringText.textContent = `${doneDaily}/${totalDaily}`;
+        const stTitle = document.getElementById('heroStreakTitle');
+        if (stTitle) stTitle.textContent = `🔥 ${state.streak || 0} Hari Streak`;
+        const ringHint = document.getElementById('heroRingHint');
+        if (ringHint) ringHint.textContent = dailyPct >= 100 ? 'Hebat! Target hari ini tuntas!' : `Sisa ${Math.max(0, totalDaily - doneDaily)} rutinitas lagi hari ini`;
+
+        const greetEl = document.getElementById('heroGreeting');
+        if (greetEl) {
+          greetEl.textContent = currentUser ? `Hai ${currentUser.displayName || currentUser.username}, Belajar CPNS dari` : 'Belajar CPNS dari';
+        }
+        const xpVal = (doneTasks * 20) + (DATA.syllabus.filter(s => state.masteredSyllabus[s.id]).length * 25) + (state.scoreHistory.length * 50) + ((state.streak || 0) * 15);
+        const topSt = document.getElementById('topbarStreakVal');
+        const topXp = document.getElementById('topbarXpVal');
+        if (topSt) topSt.textContent = state.streak || 0;
+        if (topXp) topXp.textContent = xpVal;
+
+        // Render 7-Day Streak Bubbles (Sen - Min)
+        const weekEl = document.getElementById('weekStreakRow');
+        if (weekEl) {
+          const dayNames = ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'];
+          const now = new Date();
+          const histSet = new Set(state.streakHistory || []);
+          if (state.lastStreakDate) histSet.add(state.lastStreakDate);
+          const bubbles = [];
+          for (let i = 6; i >= 0; i--) {
+            const d = new Date(now.getTime() - i * 86400000);
+            const ds = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+            const isDone = histSet.has(ds);
+            const isToday = i === 0;
+            bubbles.push(`<div class="day-bubble ${isDone ? 'done' : ''} ${isToday ? 'today' : ''}"><div class="day-circle">${isDone ? '✓' : (isToday ? '🔥' : '')}</div><span>${dayNames[d.getDay()]}</span></div>`);
+          }
+          weekEl.innerHTML = bubbles.join('');
+        }
+
+        // Update Notification Reminder UI
+        const nTime = document.getElementById('notifTimeInput');
+        const nStat = document.getElementById('notifStatusLabel');
+        const nBtn = document.getElementById('enableNotifBtn');
+        if (nTime && nTime.value !== (state.reminderTime || '19:30')) nTime.value = state.reminderTime || '19:30';
+        if (nStat && nBtn) {
+          if (state.reminderEnabled) {
+            nStat.textContent = `Aktif • Jam ${state.reminderTime || '19:30'}`;
+            nStat.style.color = 'var(--tkp)';
+            nBtn.textContent = 'Nonaktifkan';
+            nBtn.className = 'btn btn-ghost btn-xs';
+          } else {
+            nStat.textContent = 'Nonaktif';
+            nStat.style.color = 'var(--text-soft)';
+            nBtn.textContent = 'Aktifkan Notif';
+            nBtn.className = 'btn btn-primary btn-xs';
+          }
+        }
 
         if (state.scoreHistory.length > 0) {
           const last = state.scoreHistory[0];
@@ -3981,6 +4199,127 @@
       function bindEvents() {
         document.querySelectorAll('#desktopNav .nav-item, #mobileNav .bnav-item').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
         document.querySelectorAll('[data-goto]').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.goto)));
+        document.querySelectorAll('[data-skill-cat]').forEach(b => b.addEventListener('click', () => {
+          activeResCat = b.dataset.skillCat;
+          document.querySelectorAll('#resourceFilters .pill').forEach(x => x.classList.toggle('active', x.dataset.cat === activeResCat));
+          renderResources();
+          switchTab('resources');
+        }));
+
+        // Phone Streak Notification Reminder & .ics Calendar Alarm
+        async function sendStreakNotification(title, body) {
+          if (!('Notification' in window)) { showToast('Browser ini belum mendukung Web Notification.'); return false; }
+          if (Notification.permission !== 'granted') return false;
+          try {
+            if ('serviceWorker' in navigator) {
+              const reg = await navigator.serviceWorker.getRegistration();
+              if (reg && reg.showNotification) {
+                await reg.showNotification(title, { body, tag: 'cpns-streak-reminder', renotify: true });
+                return true;
+              }
+            }
+            new Notification(title, { body });
+            return true;
+          } catch {
+            return false;
+          }
+        }
+
+        if ('serviceWorker' in navigator && IS_CLOUD) {
+          navigator.serviceWorker.register('/sw.js').catch(() => {});
+        }
+
+        document.getElementById('notifTimeInput').addEventListener('change', e => {
+          state.reminderTime = e.target.value || '19:30';
+          saveState();
+          renderDashboard();
+          if (state.reminderEnabled) showToast(`Jam pengingat diubah ke ${state.reminderTime}`);
+        });
+
+        document.getElementById('enableNotifBtn').addEventListener('click', async () => {
+          if (state.reminderEnabled) {
+            state.reminderEnabled = false;
+            saveState(); renderDashboard();
+            showToast('Pengingat notifikasi dinonaktifkan.');
+            return;
+          }
+          if (!('Notification' in window)) {
+            showToast('Browser tidak mendukung notif web. Gunakan tombol "Alarm Kalender HP"!');
+            return;
+          }
+          const perm = await Notification.requestPermission();
+          if (perm !== 'granted') {
+            showToast('Izin notifikasi ditolak. Aktifkan di pengaturan browser atau pakai Alarm Kalender HP.');
+            return;
+          }
+          state.reminderEnabled = true;
+          state.reminderTime = document.getElementById('notifTimeInput').value || '19:30';
+          saveState(); renderDashboard();
+          await sendStreakNotification('🔥 Pengingat Streak CPNS Aktif!', `Kamu akan diingatkan belajar setiap hari pukul ${state.reminderTime}.`);
+          showToast(`Pengingat aktif setiap hari pukul ${state.reminderTime}!`);
+        });
+
+        document.getElementById('testNotifBtn').addEventListener('click', async () => {
+          if (!('Notification' in window)) { showToast('Browser belum mendukung Web Notification.'); return; }
+          if (Notification.permission !== 'granted') {
+            const perm = await Notification.requestPermission();
+            if (perm !== 'granted') { showToast('Izinkan notifikasi dulu di browser HP/Laptop.'); return; }
+          }
+          const ok = await sendStreakNotification(
+            `🔥 Jaga Streak ${state.streak || 0} Hari — CPNS Hub!`,
+            'Waktunya belajar CPNS dari NOL! Selesaikan checklist ritme harianmu hari ini.'
+          );
+          if (ok) showToast('Notifikasi tes terkirim!');
+        });
+
+        document.getElementById('downloadIcsBtn').addEventListener('click', () => {
+          const [hh, mm] = (state.reminderTime || '19:30').split(':');
+          const d = new Date();
+          const pad = n => String(n).padStart(2, '0');
+          const dtStart = `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}T${pad(hh)}${pad(mm)}00`;
+          const dtEnd = `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}T${pad(hh)}${pad(Math.min(59, Number(mm) + 15))}00`;
+          const ics = [
+            'BEGIN:VCALENDAR',
+            'VERSION:2.0',
+            'PRODID:-//CPNS Hub//Streak Reminder//ID',
+            'BEGIN:VEVENT',
+            `DTSTART:${dtStart}`,
+            `DTEND:${dtEnd}`,
+            'RRULE:FREQ=DAILY',
+            'SUMMARY:🔥 Belajar CPNS dari NOL — Jaga Streak Harian!',
+            'DESCRIPTION:Buka https://cpns-hub-all-in-one.pages.dev dan selesaikan ritme belajar harianmu!',
+            'BEGIN:VALARM',
+            'TRIGGER:-PT0M',
+            'ACTION:DISPLAY',
+            'DESCRIPTION:Waktunya jaga streak belajar CPNS hari ini!',
+            'END:VALARM',
+            'END:VEVENT',
+            'END:VCALENDAR'
+          ].join('\r\n');
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar;charset=utf-8' }));
+          a.download = 'pengingat-streak-cpns.ics';
+          a.click();
+          showToast('File kalender (.ics) diunduh! Ketuk file tersebut di HP untuk memasang alarm harian otomatis.');
+        });
+
+        setInterval(() => {
+          if (!state.reminderEnabled || !state.reminderTime) return;
+          const today = todayStr();
+          if (state.lastReminderDate === today) return;
+          const allDone = state.dailyItems.length > 0 && state.dailyItems.every(i => state.dailyChecked[i.id]);
+          if (allDone) return;
+          const now = new Date();
+          const curHHMM = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+          if (curHHMM >= state.reminderTime) {
+            state.lastReminderDate = today;
+            saveState();
+            sendStreakNotification(
+              `🔥 Jangan Putus Streak ${state.streak || 0} Harimu!`,
+              'Ritme belajar CPNS hari ini belum selesai. Yuk kerjakan 1 sesi singkat sekarang!'
+            );
+          }
+        }, 30000);
         document.getElementById('topbarTimerJump').addEventListener('click', () => switchTab('timer'));
         document.getElementById('themeToggleBtn').addEventListener('click', toggleTheme);
         document.getElementById('mobileThemeBtn').addEventListener('click', toggleTheme);
@@ -4032,7 +4371,10 @@
           if (e.target.dataset.dailyCheck) {
             state.dailyChecked[e.target.dataset.dailyCheck] = e.target.checked;
             if (state.dailyItems.length && state.dailyItems.every(i => state.dailyChecked[i.id]) && state.lastStreakDate !== todayStr()) {
-              state.streak += 1; state.lastStreakDate = todayStr(); showToast(`Mantap! Streak ${state.streak} hari!`);
+              state.streak += 1; state.lastStreakDate = todayStr();
+              if (!Array.isArray(state.streakHistory)) state.streakHistory = [];
+              if (!state.streakHistory.includes(todayStr())) state.streakHistory.push(todayStr());
+              showToast(`Mantap! Streak ${state.streak} hari!`);
             }
             saveState(); renderDashboard();
           }
