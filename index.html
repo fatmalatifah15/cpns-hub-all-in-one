@@ -4549,12 +4549,21 @@
               </div>
             ` : ''}
             ${s.cues && s.cues.length ? `
-              <div class="cornell-grid">
-                <div class="cornell-cue-box">
-                  <strong>⚡ Hafalan Cepat Cheatsheet (${escapeHtml(s.sheets || '')})</strong>
-                  <ul class="cornell-cue-list">
-                    ${s.cues.map(c => `<li>${escapeHtml(c)}</li>`).join('')}
-                  </ul>
+              <div class="topic-modal-section">
+                <h4>⚡ Ringkasan Hafalan Cepat (${escapeHtml(s.sheets || '')})</h4>
+                <div style="overflow-x:auto;">
+                  <table class="note-table">
+                    <thead><tr><th style="width:34%;">Konsep Kunci</th><th>Inti Hafalan</th></tr></thead>
+                    <tbody>
+                      ${s.cues.map(c => {
+                        const parts = c.split('→');
+                        if (parts.length >= 2) {
+                          return `<tr><td style="vertical-align:top;font-weight:700;color:var(--primary);">${escapeHtml(parts[0].trim())}</td><td style="vertical-align:top;">${escapeHtml(parts.slice(1).join('→').trim())}</td></tr>`;
+                        }
+                        return `<tr><td colspan="2" style="vertical-align:top;">${escapeHtml(c)}</td></tr>`;
+                      }).join('')}
+                    </tbody>
+                  </table>
                 </div>
               </div>
             ` : ''}
@@ -4571,8 +4580,22 @@
             `).join('')}
             ${s.points && s.points.length ? `
               <div class="topic-modal-section">
-                <h4>Materi &amp; Catatan Inti Cheatsheet</h4>
-                <ul>${s.points.map(p => `<li>${p}</li>`).join('')}</ul>
+                <h4>📋 Rangkuman Materi &amp; Poin Penting</h4>
+                <div style="overflow-x:auto;">
+                  <table class="note-table">
+                    <thead><tr><th style="width:30%;">Subtopik</th><th>Penjelasan &amp; Kata Kunci</th></tr></thead>
+                    <tbody>
+                      ${s.points.map(p => {
+                        const m = p.match(/^<strong>(.*?)<\/strong>\s*(.*)$/s);
+                        if (m) {
+                          const label = m[1].replace(/:\s*$/, '');
+                          return `<tr><td style="vertical-align:top;font-weight:700;color:#0c4a6e;">${label}</td><td style="vertical-align:top;line-height:1.55;">${m[2]}</td></tr>`;
+                        }
+                        return `<tr><td colspan="2" style="vertical-align:top;line-height:1.55;">${p}</td></tr>`;
+                      }).join('')}
+                    </tbody>
+                  </table>
+                </div>
               </div>
             ` : ''}
             <div class="topic-modal-section">
