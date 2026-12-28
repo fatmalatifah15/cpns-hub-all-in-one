@@ -1780,7 +1780,7 @@
                 <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:2px;">
                   <span style="font-size:10.5px;font-weight:800;letter-spacing:.04em;padding:2px 8px;border-radius:999px;background:#0284c7;color:#fff;">PENGUMUMAN • KEPMENPANRB 674/2026</span>
                 </div>
-                <strong style="font-size:14.5px;color:#0c4a6e;">Perubahan Materi SKD CPNS 2026 (2024 vs 2026)</strong>
+                <strong style="font-size:14.5px;color:#0c4a6e;">Perubahan Materi SKD CPNS (2024 vs 2026)</strong>
                 <div style="font-size:12.5px;color:#334155;">2 materi TIU baru (Penalaran Induktif &amp; Matriks), penamaan baru TWK &amp; strategi 6 aspek TKP.</div>
               </div>
             </div>
@@ -2584,7 +2584,7 @@
         ],
         // Kisi-kisi Resmi SKD CPNS (Kep. MenPAN-RB No. 678/2026) + Integrasi Cheatsheet SKD 50 Lembar & Kuis Review
         update2026AnnouncementTopic: {
-          id: 'syl-update-2026', subtes: 'UPDATE 2026', title: 'Perubahan SKD 2026 (2024 vs 2026)', count: 110, sheets: 'KepmenPANRB 674/2026',
+          id: 'syl-update-2026', subtes: 'UPDATE 2026', title: 'Perubahan Materi SKD CPNS (2024 vs 2026)', count: 110, sheets: 'KepmenPANRB 674/2026',
           bentuk: 'Perbandingan lengkap perubahan materi TWK, TIU & TKP (2024 → 2026) + strategi memilih jawaban TKP',
           tip: 'Wajib baca di awal! 2 materi TIU BARU (Penalaran Induktif & Figural Matriks), 2 dihapus (Analogi Verbal & Figural Ketidaksamaan), serta penamaan baru TWK.',
           pdfUrl: 'https://drive.google.com/file/d/1f6xWTKCT9C922-yewAc2LCpKLP84_klE/view',
@@ -2645,6 +2645,7 @@
             },
             {
               heading: '3. Enam Aspek TKP 2026 & Kata Kunci Poin 5',
+              note: '⭐ <strong>Penting!</strong> Hafalkan dan ingat baik-baik <strong>kata kunci</strong> pada tiap aspek TKP di bawah ini agar kamu mudah membidik <strong>POIN 5</strong> saat ujian CAT.',
               headers: ['Aspek TKP', 'Kata Kunci Jawaban Poin 5'],
               rows: [
                 ['<strong>Pelayanan Publik</strong>', 'Ramah, cepat, empatik, dan fokus memperbaiki mutu layanan masyarakat.'],
@@ -2657,6 +2658,7 @@
             },
             {
               heading: '4. Lima Cara Memilih Jawaban TKP Terbaik (Poin 5)',
+              note: '💡 <strong>Tips Emas Poin 5:</strong> Penting mengingat 5 kata kunci prinsip ini agar tidak terkecoh oleh opsi jebakan bernilai poin 3 atau 4.',
               headers: ['Prinsip', 'Panduan Praktis Saat Ujian'],
               rows: [
                 ['<strong>1. Tindakan Nyata</strong>', 'Pilih opsi yang langsung <strong>menyelesaikan masalah secara konkret</strong>, bukan sekadar niat baik.'],
@@ -4570,6 +4572,7 @@
             ${(s.extraTables || (s.extraTable ? [s.extraTable] : [])).map(tbl => `
               <div class="topic-modal-section">
                 <h4>${escapeHtml(tbl.heading)}</h4>
+                ${tbl.note ? `<div style="margin:0 0 10px;padding:9px 12px;border-radius:10px;background:#fefce8;border:1px solid #fde047;color:#854d0e;font-size:12.5px;line-height:1.45;">${tbl.note}</div>` : ''}
                 <div style="overflow-x:auto;">
                   <table class="note-table">
                     <thead><tr>${tbl.headers.map(h => `<th>${escapeHtml(h)}</th>`).join('')}</tr></thead>
