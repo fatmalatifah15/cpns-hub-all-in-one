@@ -382,6 +382,29 @@ export default {
     if (url.pathname.startsWith('/api/')) {
       return handleApi(request, env);
     }
+    if (url.pathname === '/manifest.json') {
+      return new Response(JSON.stringify({
+        name: 'CPNS Hub — Belajar CPNS dari NOL',
+        short_name: 'CPNS Hub',
+        start_url: '/',
+        display: 'standalone',
+        background_color: '#f0f7ff',
+        theme_color: '#0ea5e9',
+        description: 'Aplikasi belajar CPNS interaktif all-in-one dengan pengingat streak harian.'
+      }), { headers: { 'Content-Type': 'application/manifest+json; charset=utf-8' } });
+    }
+    if (url.pathname === '/sw.js') {
+      const sw = `self.addEventListener('install', () => self.skipWaiting());
+self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
+self.addEventListener('notificationclick', e => {
+  e.notification.close();
+  e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(list => {
+    for (const c of list) { if ('focus' in c) return c.focus(); }
+    if (self.clients.openWindow) return self.clients.openWindow('/');
+  }));
+});`;
+      return new Response(sw, { headers: { 'Content-Type': 'application/javascript; charset=utf-8', 'Cache-Control': 'no-cache' } });
+    }
     if (url.pathname === '/favicon.ico') {
       return new Response(null, { status: 204 });
     }
