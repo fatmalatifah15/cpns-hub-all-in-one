@@ -277,6 +277,61 @@ async function handleApi(request, env) {
     return json({ ok: true, updatedAt: now });
   }
 
+  // ---------- GET /api/leaderboard (Peringkat XP Antar User) ----------
+  if (path === '/api/leaderboard' && method === 'GET') {
+    const me = await getAuthUser(db, request);
+    if (!me) return json({ error: 'Unauthorized' }, 401);
+
+    const rows = await db.prepare(
+      `SELECT u.id, u.username, u.display_name,
+              p.state_json,
+              COALESCE(p.phase_pct, 0) AS phase_pct,
+              COALESCE(p.syllabus_done, 0) AS syllabus_done,
+              COALESCE(p.streak, 0) AS streak,
+              COALESCE(p.tryout_count, 0) AS tryout_count
+       FROM users u
+       LEFT JOIN user_progress p ON p.user_id = u.id`
+    ).all();
+
+    const ranked = (rows.results || []).map(r => {
+      let doneTasks = Math.round((Number(r.phase_pct || 0) / 100) * 20);
+      let kisiDone = Number(r.syllabus_done || 0);
+      let fcDone = 0;
+      let totalTo = Number(r.tryout_count || 0);
+      let streak = Number(r.streak || 0);
+      if (r.state_json) {
+        try {
+          const st = JSON.parse(r.state_json);
+          if (st.phaseTasks) doneTasks = Object.values(st.phaseTasks).filter(Boolean).length;
+          if (st.masteredSyllabus) kisiDone = Object.values(st.masteredSyllabus).filter(Boolean).length;
+          if (st.masteredFlashcards) fcDone = Object.values(st.masteredFlashcards).filter(Boolean).length;
+          if (Array.isArray(st.scoreHistory)) totalTo = st.scoreHistory.length;
+          if (typeof st.streak === 'number') streak = st.streak;
+        } catch {}
+      }
+      const xp = (doneTasks * 20) + (kisiDone * 25) + (fcDone * 10) + (totalTo * 50) + (streak * 15);
+      let level = 1, levelName = 'Pejuang Pemula';
+      if (xp >= 800) { level = 4; levelName = 'Kandidat NIP'; }
+      else if (xp >= 450) { level = 3; levelName = 'Siap Tempur SKD'; }
+      else if (xp >= 150) { level = 2; levelName = 'Pembelajar Konsisten'; }
+      return {
+        id: r.id,
+        displayName: r.display_name || r.username,
+        username: r.username,
+        xp, level, levelName, streak, tryoutCount: totalTo,
+        isMe: r.id === me.id
+      };
+    }).sort((a, b) => (b.xp - a.xp) || (b.streak - a.streak) || (b.tryoutCount - a.tryoutCount));
+
+    const withRank = ranked.map((u, idx) => ({ ...u, rank: idx + 1 }));
+    const meEntry = withRank.find(u => u.isMe) || null;
+    return json({
+      totalUsers: withRank.length,
+      leaderboard: withRank.slice(0, 15),
+      me: meEntry
+    });
+  }
+
   // ===================== ADMIN ENDPOINTS =====================
   if (path.startsWith('/api/admin/')) {
     const user = await getAuthUser(db, request);
