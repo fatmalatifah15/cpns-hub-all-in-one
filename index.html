@@ -844,6 +844,62 @@
     [data-theme="dark"] .toast { background: #f8fafc; color: #0f172a; }
     .toast.show { opacity: 1; transform: translateY(0); }
 
+    /* Auth & Admin Panel */
+    .account-pill {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 6px 12px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--surface);
+      font-size: 12.5px; font-weight: 700; cursor: pointer;
+      transition: all 0.15s;
+    }
+    .account-pill:hover { border-color: var(--primary); color: var(--primary); }
+    .account-pill.logged { background: var(--primary-soft); border-color: rgba(37, 99, 235, 0.22); color: var(--primary); }
+    .sync-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--tkp); display: inline-block; }
+    .sync-dot.saving { background: var(--warn); animation: pulse 1s infinite; }
+    .sync-dot.offline { background: var(--text-soft); }
+
+    .admin-pill-btn {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 6px 11px; border-radius: 999px; border: none;
+      background: linear-gradient(135deg, #7c3aed, #2563eb); color: #fff;
+      font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .admin-pill-btn[hidden] { display: none; }
+
+    .auth-tabs {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 11px; padding: 4px; margin-bottom: 14px;
+    }
+    .auth-tab {
+      border: none; background: transparent; padding: 8px; border-radius: 8px;
+      font-size: 13px; font-weight: 700; color: var(--text-muted); cursor: pointer;
+    }
+    .auth-tab.active { background: var(--primary); color: #fff; }
+    .auth-error {
+      background: var(--twk-soft); color: var(--twk); border-radius: 9px;
+      padding: 9px 11px; font-size: 12.5px; font-weight: 600; margin-bottom: 10px;
+    }
+    .auth-error[hidden] { display: none; }
+
+    .admin-kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 18px; }
+    .role-badge { font-size: 10.5px; font-weight: 800; padding: 2px 8px; border-radius: 999px; text-transform: uppercase; }
+    .role-badge.admin { background: rgba(124, 58, 237, 0.14); color: #7c3aed; }
+    .role-badge.user { background: var(--surface-2); color: var(--text-soft); border: 1px solid var(--border); }
+    .action-tag {
+      font-family: 'JetBrains Mono', monospace; font-size: 10.5px; font-weight: 700;
+      padding: 2px 7px; border-radius: 6px; background: var(--primary-soft); color: var(--primary);
+      white-space: nowrap;
+    }
+    .action-tag.warn { background: var(--warn-soft); color: var(--warn); }
+    .action-tag.danger { background: var(--twk-soft); color: var(--twk); }
+    .action-tag.ok { background: var(--tkp-soft); color: var(--tkp); }
+    .admin-table { width: 100%; border-collapse: collapse; font-size: 12.8px; }
+    .admin-table th, .admin-table td { padding: 10px 10px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: middle; }
+    .admin-table th { background: var(--surface-2); font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-soft); white-space: nowrap; }
+    .admin-table tr:last-child td { border-bottom: none; }
+    .admin-row-actions { display: flex; gap: 5px; flex-wrap: nowrap; }
+
     /* Bottom Nav Mobile */
     .bottom-nav { display: none; }
 
@@ -904,6 +960,7 @@
       .pg-cards { grid-template-columns: 1fr 1fr; gap: 10px; }
       .pg-num { font-size: 22px; }
       .topic-grid, .resource-grid, .seleksi-grid { grid-template-columns: 1fr; }
+      .admin-kpi-grid { grid-template-columns: repeat(2, 1fr); }
       .calc-inputs, .form-row-2, .quick-launch-grid { grid-template-columns: 1fr; }
       .study-mode-bar { flex-direction: column; align-items: stretch; }
       .segmented { display: grid; grid-template-columns: repeat(3, 1fr); width: 100%; }
@@ -954,6 +1011,10 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
           <span>Skor &amp; Error Log</span>
         </button>
+        <button type="button" class="nav-item" data-tab="admin" id="sidebarAdminNav" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <span>Admin &amp; Audit</span>
+        </button>
       </nav>
 
       <div class="sidebar-footer">
@@ -988,6 +1049,11 @@
           <button type="button" class="timer-pill-mini" id="topbarTimerJump" hidden>
             <span class="pulse-dot"></span>
             <span id="topbarTimerText">100:00</span>
+          </button>
+          <button type="button" class="admin-pill-btn" id="topbarAdminBtn" hidden>🛡️ Admin</button>
+          <button type="button" class="account-pill" id="accountBtn" title="Masuk / Akun & Sinkronisasi Cloud">
+            <span class="sync-dot offline" id="syncDot"></span>
+            <span id="accountBtnLabel">Masuk</span>
           </button>
           <button type="button" class="icon-btn mobile-only" id="mobileThemeBtn" aria-label="Ganti Tema">🌙</button>
           <button type="button" class="icon-btn mobile-only" id="mobileBackupBtn" aria-label="Backup Data">💾</button>
@@ -1409,6 +1475,105 @@
             </div>
           </div>
         </section>
+
+        <!-- ===================== TAB 6: ADMIN PANEL & AUDIT ===================== -->
+        <section class="tab-panel" id="tab-admin">
+          <div class="kisi-banner" style="background:linear-gradient(135deg,#312e81,#6d28d9 60%,#2563eb);">
+            <div>
+              <span class="kisi-banner-eyebrow">🛡️ CLOUDFLARE D1 DATABASE • AUDIT PANEL</span>
+              <h2>Admin Panel &amp; Statistik Pengguna</h2>
+              <p>Pantau total user, aktivitas belajar, skor tryout, dan log audit real-time dari database Cloudflare D1.</p>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn-hero-white" id="adminRefreshBtn">🔄 Refresh Data</button>
+              <button type="button" class="btn-hero-glass" id="adminExportCsvBtn">⬇️ Ekspor CSV User</button>
+            </div>
+          </div>
+
+          <div class="admin-kpi-grid">
+            <div class="card kpi-card">
+              <div class="kpi-label">Total User Terdaftar</div>
+              <div class="kpi-value" id="admTotalUsers">0</div>
+              <div class="kpi-meta" id="admActive7d">Aktif 7 hari terakhir: 0</div>
+            </div>
+            <div class="card kpi-card">
+              <div class="kpi-label">Total Tryout Tercatat</div>
+              <div class="kpi-value" id="admTotalTryouts">0</div>
+              <div class="kpi-meta" id="admPassedRate">Lolos PG: 0 • Rata-rata skor maks: 0</div>
+            </div>
+            <div class="card kpi-card">
+              <div class="kpi-label">Rata-rata Progres 5 Fase</div>
+              <div class="kpi-value" id="admAvgPhase">0%</div>
+              <div class="kpi-meta" id="admTotalErrors">Total catatan Error Log: 0</div>
+            </div>
+          </div>
+
+          <div class="card" style="margin-bottom:18px;">
+            <div class="card-head">
+              <div>
+                <h3>Daftar Pengguna &amp; Statistik Belajar</h3>
+                <p>Kelola akun, lihat progres 5 fase, kisi-kisi, streak, dan skor tryout tiap pengguna</p>
+              </div>
+              <div class="search-wrap" style="max-width:260px;min-width:180px;">
+                <span class="search-icon">🔍</span>
+                <input type="search" id="adminUserSearch" placeholder="Cari username / nama..." />
+              </div>
+            </div>
+            <div class="table-scroll">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>User</th>
+                    <th>Role</th>
+                    <th>5 Fase</th>
+                    <th>Kisi-Kisi</th>
+                    <th>Streak</th>
+                    <th>Tryout / Best</th>
+                    <th>Error</th>
+                    <th>Terakhir Aktif</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="adminUsersTbody">
+                  <tr><td colspan="9" style="text-align:center;padding:24px;">Memuat data pengguna...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h3>Audit Log Aktivitas (100 Terbaru)</h3>
+                <p>Rekam jejak pendaftaran, login, simpan tryout, error log, dan perubahan admin</p>
+              </div>
+              <select id="adminLogFilter" style="padding:8px 11px;border-radius:10px;border:1px solid var(--border);background:var(--surface-2);font-size:12.5px;font-weight:600;">
+                <option value="all">Semua Aktivitas</option>
+                <option value="REGISTER">REGISTER</option>
+                <option value="LOGIN">LOGIN</option>
+                <option value="SAVE_TRYOUT">SAVE_TRYOUT</option>
+                <option value="ADD_ERROR_LOG">ADD_ERROR_LOG</option>
+                <option value="ADMIN">Aksi Admin</option>
+              </select>
+            </div>
+            <div class="table-scroll">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Waktu</th>
+                    <th>Username</th>
+                    <th>Aksi</th>
+                    <th>Detail</th>
+                    <th>Perangkat</th>
+                  </tr>
+                </thead>
+                <tbody id="adminLogsTbody">
+                  <tr><td colspan="5" style="text-align:center;padding:24px;">Memuat log audit...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
       </main>
     </div>
 
@@ -1501,6 +1666,73 @@
           <button type="submit" class="btn btn-primary">Simpan</button>
         </div>
       </form>
+    </div>
+  </div>
+
+  <!-- Modal Login / Daftar / Akun -->
+  <div class="modal-backdrop" id="authModal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+      <div class="modal-head">
+        <h3 id="authModalTitle">Akun &amp; Sinkronisasi Cloud</h3>
+        <button type="button" class="icon-btn" id="closeAuthModal" aria-label="Tutup">✕</button>
+      </div>
+
+      <!-- View Belum Login -->
+      <div id="authGuestView">
+        <div class="auth-tabs" id="authModeTabs">
+          <button type="button" class="auth-tab active" data-auth-mode="login">Masuk</button>
+          <button type="button" class="auth-tab" data-auth-mode="register">Daftar Baru</button>
+        </div>
+        <div class="auth-error" id="authErrorBox" hidden></div>
+        <form id="authForm" class="calc-form">
+          <div class="field-group" id="authDisplayNameWrap" hidden>
+            <label for="authDisplayName">Nama Tampilan</label>
+            <input type="text" id="authDisplayName" placeholder="cth. Fatma Latifah" maxlength="50" />
+          </div>
+          <div class="field-group">
+            <label for="authUsername">Username</label>
+            <input type="text" id="authUsername" placeholder="huruf kecil / angka (cth. fatma15)" autocomplete="username" required />
+          </div>
+          <div class="field-group">
+            <label for="authPassword">Password</label>
+            <input type="password" id="authPassword" placeholder="Minimal 4 karakter" autocomplete="current-password" required />
+          </div>
+          <button type="submit" class="btn btn-primary btn-block" id="authSubmitBtn">Masuk &amp; Sinkronkan</button>
+        </form>
+        <p class="muted-sm" style="margin-top:12px;text-align:center;">
+          Data belajarmu tersimpan aman di <strong>Cloudflare D1</strong> dan otomatis sinkron di HP, iPad, serta Laptop.
+        </p>
+      </div>
+
+      <!-- View Sudah Login -->
+      <div id="authLoggedView" hidden>
+        <div class="card" style="padding:14px;background:var(--surface-2);margin-bottom:14px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+            <div>
+              <strong id="loggedDisplayName" style="font-size:15px;">User</strong>
+              <div class="muted-sm" id="loggedUsername">@username</div>
+            </div>
+            <span class="role-badge user" id="loggedRoleBadge">USER</span>
+          </div>
+          <div class="muted-sm" id="loggedSyncInfo" style="margin-top:8px;">☁️ Tersinkron otomatis dengan Cloudflare D1</div>
+        </div>
+
+        <form id="changePassForm" class="calc-form" style="margin-bottom:14px;">
+          <div style="font-size:13px;font-weight:800;">🔑 Ganti Password</div>
+          <div class="field-group">
+            <input type="password" id="oldPassInput" placeholder="Password lama" required />
+          </div>
+          <div class="field-group">
+            <input type="password" id="newPassInput" placeholder="Password baru (min. 4 karakter)" required />
+          </div>
+          <button type="submit" class="btn btn-ghost btn-sm btn-block">Simpan Password Baru</button>
+        </form>
+
+        <div style="display:flex;gap:8px;">
+          <button type="button" class="btn btn-primary btn-sm" id="openAdminFromAccountBtn" hidden style="flex:1;">🛡️ Buka Admin Panel</button>
+          <button type="button" class="btn btn-danger-ghost btn-sm" id="logoutBtn" style="flex:1;">Keluar (Logout)</button>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -2572,7 +2804,8 @@
         resources: { title: 'Rak Materi & Bank Soal', sub: 'Semua tautan Google Drive & portal tryout dalam satu klik' },
         study: { title: 'Ringkasan, Flashcard & Kuis', sub: 'Bhinneka Tunggal Ika, Sistematika UUD 1945 & Sinonim–Antonim TIU' },
         timer: { title: 'Timer Simulasi CAT 100 Menit', sub: 'TWK 25m • TIU 40m • TKP 30m • Buffer 5m + Checkpoint 20 soal' },
-        evaluator: { title: 'Kalkulator Skor & Error Log', sub: 'Cek Passing Grade otomatis & catat evaluasi pasca-tryout' }
+        evaluator: { title: 'Kalkulator Skor & Error Log', sub: 'Cek Passing Grade otomatis & catat evaluasi pasca-tryout' },
+        admin: { title: 'Admin Panel & Audit', sub: 'Statistik pengguna, progres belajar & rekam jejak aktivitas Cloudflare D1' }
       };
 
       function todayStr() {
@@ -2614,7 +2847,203 @@
       }
 
       let state = loadState();
-      function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {} }
+      const TOKEN_KEY = 'cpns_hub_token_v1';
+      const IS_CLOUD = location.protocol.startsWith('http');
+      let currentUser = null;
+      let authToken = localStorage.getItem(TOKEN_KEY) || null;
+      let authMode = 'login';
+      let syncTimer = null;
+      let adminCache = { summary: null, users: [], auditLogs: [] };
+
+      function computeUserMetrics() {
+        let totalTasks = 0, doneTasks = 0;
+        DATA.phases.forEach(ph => ph.tasks.forEach(t => { totalTasks++; if (state.phaseTasks[t.id]) doneTasks++; }));
+        const phasePct = totalTasks ? Math.round((doneTasks / totalTasks) * 100) : 0;
+        const syllabusDone = DATA.syllabus.filter(s => state.masteredSyllabus[s.id]).length;
+        const tryoutCount = state.scoreHistory.length;
+        const bestScore = tryoutCount ? Math.max(...state.scoreHistory.map(h => Number(h.total || 0))) : 0;
+        const passedCount = state.scoreHistory.filter(h => h.passed).length;
+        const errorCount = state.errorLogs.length;
+        return { phasePct, syllabusDone, streak: state.streak || 0, tryoutCount, bestScore, passedCount, errorCount };
+      }
+
+      async function apiFetch(path, opts = {}) {
+        const headers = { 'Content-Type': 'application/json', ...(opts.headers || {}) };
+        if (authToken) headers['Authorization'] = `Bearer ${authToken}`;
+        const res = await fetch(path, { ...opts, headers, credentials: 'same-origin' });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+        return data;
+      }
+
+      function setSyncIndicator(status) {
+        const dot = document.getElementById('syncDot');
+        if (!dot) return;
+        dot.className = 'sync-dot ' + (status === 'saving' ? 'saving' : (status === 'online' ? '' : 'offline'));
+      }
+
+      function saveState(eventAction = null, eventDetail = '') {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+        if (!IS_CLOUD || !currentUser) return;
+        setSyncIndicator('saving');
+        clearTimeout(syncTimer);
+        const delay = eventAction ? 100 : 750;
+        syncTimer = setTimeout(async () => {
+          try {
+            await apiFetch('/api/progress', {
+              method: 'PUT',
+              body: JSON.stringify({ state, metrics: computeUserMetrics(), eventAction, eventDetail })
+            });
+            setSyncIndicator('online');
+            const info = document.getElementById('loggedSyncInfo');
+            if (info) info.textContent = `☁️ Tersinkron otomatis (${new Date().toLocaleTimeString('id-ID')})`;
+          } catch {
+            setSyncIndicator('offline');
+          }
+        }, delay);
+      }
+
+      function updateAccountUI() {
+        const btn = document.getElementById('accountBtn');
+        const lbl = document.getElementById('accountBtnLabel');
+        const sideAdmin = document.getElementById('sidebarAdminNav');
+        const topAdmin = document.getElementById('topbarAdminBtn');
+        const guestView = document.getElementById('authGuestView');
+        const loggedView = document.getElementById('authLoggedView');
+        const openAdmBtn = document.getElementById('openAdminFromAccountBtn');
+
+        if (currentUser) {
+          btn.classList.add('logged');
+          lbl.textContent = '@' + currentUser.username;
+          setSyncIndicator('online');
+          const isAdmin = currentUser.role === 'admin';
+          sideAdmin.hidden = !isAdmin;
+          topAdmin.hidden = !isAdmin;
+          openAdmBtn.hidden = !isAdmin;
+          guestView.hidden = true;
+          loggedView.hidden = false;
+          document.getElementById('loggedDisplayName').textContent = currentUser.displayName || currentUser.username;
+          document.getElementById('loggedUsername').textContent = '@' + currentUser.username;
+          const rb = document.getElementById('loggedRoleBadge');
+          rb.textContent = currentUser.role.toUpperCase();
+          rb.className = `role-badge ${isAdmin ? 'admin' : 'user'}`;
+        } else {
+          btn.classList.remove('logged');
+          lbl.textContent = IS_CLOUD ? 'Masuk' : 'Mode Lokal';
+          setSyncIndicator('offline');
+          sideAdmin.hidden = true;
+          topAdmin.hidden = true;
+          openAdmBtn.hidden = true;
+          guestView.hidden = false;
+          loggedView.hidden = true;
+        }
+      }
+
+      function applyCloudProgress(cloudState) {
+        if (!cloudState || typeof cloudState !== 'object') return;
+        state = Object.assign(defaultState(), cloudState);
+        if (state.dailyDate !== todayStr()) { state.dailyChecked = {}; state.dailyDate = todayStr(); }
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+        applyTheme(); renderDashboard(); renderResources(); renderFlashcard(); renderScoreHistory(); renderErrorLogs();
+      }
+
+      async function initAuthSession() {
+        updateAccountUI();
+        if (!IS_CLOUD) return;
+        try {
+          const data = await apiFetch('/api/auth/me', { method: 'GET' });
+          if (data.user) {
+            currentUser = data.user;
+            updateAccountUI();
+            if (data.progress) applyCloudProgress(data.progress);
+          }
+        } catch {
+          setSyncIndicator('offline');
+        }
+      }
+
+      function fmtDateTime(iso) {
+        if (!iso) return '—';
+        try {
+          return new Date(iso).toLocaleString('id-ID', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' });
+        } catch { return iso; }
+      }
+
+      async function loadAdminStats() {
+        if (!currentUser || currentUser.role !== 'admin') return;
+        try {
+          const data = await apiFetch('/api/admin/stats', { method: 'GET' });
+          adminCache = data;
+          renderAdminPanel();
+        } catch (err) {
+          showToast('Gagal memuat data admin: ' + err.message);
+        }
+      }
+
+      function renderAdminPanel() {
+        const s = adminCache.summary || {};
+        document.getElementById('admTotalUsers').textContent = s.totalUsers || 0;
+        document.getElementById('admActive7d').textContent = `Aktif 7 hari terakhir: ${s.active7d || 0}`;
+        document.getElementById('admTotalTryouts').textContent = s.totalTryouts || 0;
+        document.getElementById('admPassedRate').textContent = `Lolos PG: ${s.totalPassed || 0} • Rata-rata skor maks: ${s.avgBestScore || 0}`;
+        document.getElementById('admAvgPhase').textContent = `${s.avgPhasePct || 0}%`;
+        document.getElementById('admTotalErrors').textContent = `Total catatan Error Log: ${s.totalErrors || 0}`;
+
+        // Render Users Table
+        const q = (document.getElementById('adminUserSearch').value || '').trim().toLowerCase();
+        const users = (adminCache.users || []).filter(u =>
+          !q || u.username.toLowerCase().includes(q) || (u.display_name || '').toLowerCase().includes(q)
+        );
+        const uBody = document.getElementById('adminUsersTbody');
+        uBody.innerHTML = users.length ? users.map(u => {
+          const isSelf = currentUser && u.id === currentUser.id;
+          return `
+            <tr>
+              <td><strong>${escapeHtml(u.display_name || u.username)}</strong><div class="muted-sm">@${escapeHtml(u.username)}</div></td>
+              <td><span class="role-badge ${u.role === 'admin' ? 'admin' : 'user'}">${escapeHtml(u.role)}</span></td>
+              <td><strong>${u.phase_pct || 0}%</strong></td>
+              <td>${u.syllabus_done || 0}/21</td>
+              <td>${u.streak || 0} hr</td>
+              <td>${u.tryout_count || 0}x / <strong>${u.best_score || 0}</strong></td>
+              <td>${u.error_count || 0}</td>
+              <td class="muted-sm">${fmtDateTime(u.last_active_at || u.created_at)}</td>
+              <td>
+                ${isSelf ? '<span class="muted-sm">Akun aktif</span>' : `
+                  <div class="admin-row-actions">
+                    <button type="button" class="btn btn-ghost btn-xs" data-adm-role="${u.id}" data-next-role="${u.role === 'admin' ? 'user' : 'admin'}">${u.role === 'admin' ? '→ User' : '→ Admin'}</button>
+                    <button type="button" class="btn btn-ghost btn-xs" data-adm-reset="${u.id}" data-adm-uname="${escapeHtml(u.username)}">🔑</button>
+                    <button type="button" class="btn btn-danger-ghost btn-xs" data-adm-del="${u.id}" data-adm-uname="${escapeHtml(u.username)}">✕</button>
+                  </div>
+                `}
+              </td>
+            </tr>
+          `;
+        }).join('') : `<tr><td colspan="9" style="text-align:center;padding:20px;">Tidak ada user ditemukan.</td></tr>`;
+
+        // Render Audit Logs Table
+        const lf = document.getElementById('adminLogFilter').value;
+        const logs = (adminCache.auditLogs || []).filter(l => {
+          if (lf === 'all') return true;
+          if (lf === 'ADMIN') return (l.action || '').startsWith('ADMIN_');
+          return l.action === lf;
+        });
+        const lBody = document.getElementById('adminLogsTbody');
+        lBody.innerHTML = logs.length ? logs.map(l => {
+          let cls = '';
+          if (l.action === 'REGISTER' || l.action === 'SAVE_TRYOUT') cls = 'ok';
+          else if ((l.action || '').startsWith('ADMIN_DELETE')) cls = 'danger';
+          else if ((l.action || '').startsWith('ADMIN_')) cls = 'warn';
+          return `
+            <tr>
+              <td class="muted-sm" style="white-space:nowrap;">${fmtDateTime(l.created_at)}</td>
+              <td><strong>@${escapeHtml(l.username || 'anon')}</strong></td>
+              <td><span class="action-tag ${cls}">${escapeHtml(l.action)}</span></td>
+              <td>${escapeHtml(l.detail || '')}</td>
+              <td class="muted-sm">${escapeHtml(l.user_agent || '—')}</td>
+            </tr>
+          `;
+        }).join('') : `<tr><td colspan="5" style="text-align:center;padding:20px;">Belum ada log audit pada filter ini.</td></tr>`;
+      }
 
       function showToast(msg) {
         const el = document.getElementById('toast');
@@ -2642,12 +3071,17 @@
 
       function switchTab(tabId) {
         if (!TAB_META[tabId]) return;
+        if (tabId === 'admin' && (!currentUser || currentUser.role !== 'admin')) {
+          showToast('Halaman Admin hanya untuk akun dengan role Admin.');
+          return;
+        }
         document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === `tab-${tabId}`));
         document.querySelectorAll('#desktopNav .nav-item, #mobileNav .bnav-item').forEach(btn => {
           btn.classList.toggle('active', btn.dataset.tab === tabId);
         });
         document.getElementById('pageTitle').textContent = TAB_META[tabId].title;
         document.getElementById('pageSubtitle').textContent = TAB_META[tabId].sub;
+        if (tabId === 'admin') loadAdminStats();
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
 
@@ -3490,7 +3924,8 @@
           e.preventDefault(); const r = computeScores(); if (!r.hasAll) return;
           const label = document.getElementById('inputTryoutName').value.trim() || `Tryout #${state.scoreHistory.length + 1} (${todayStr()})`;
           state.scoreHistory.unshift({ id: 'hist-' + Date.now(), label, twk: r.twk, tiu: r.tiu, tkp: r.tkp, total: r.total, passed: r.passed, date: todayStr() });
-          saveState(); renderScoreHistory(); renderDashboard(); document.getElementById('inputTryoutName').value = ''; showToast('Skor tryout disimpan!');
+          saveState('SAVE_TRYOUT', `${label}: Total ${r.total} (TWK ${r.twk}, TIU ${r.tiu}, TKP ${r.tkp} • ${r.passed ? 'LOLOS PG' : 'BELUM PG'})`);
+          renderScoreHistory(); renderDashboard(); document.getElementById('inputTryoutName').value = ''; showToast('Skor tryout disimpan!');
         });
         document.getElementById('scoreHistoryList').addEventListener('click', e => {
           const d = e.target.closest('[data-hist-del]');
@@ -3500,11 +3935,15 @@
         document.getElementById('errCause').innerHTML = DATA.errorCauses.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
         document.getElementById('errorLogForm').addEventListener('submit', e => {
           e.preventDefault();
+          const errTopicVal = document.getElementById('errTopic').value.trim();
+          const errSubVal = document.getElementById('errSubtes').value;
+          const errCauseVal = document.getElementById('errCause').value;
           state.errorLogs.unshift({
-            id: 'err-' + Date.now(), subtes: document.getElementById('errSubtes').value, cause: document.getElementById('errCause').value,
-            topic: document.getElementById('errTopic').value.trim(), fix: document.getElementById('errFix').value.trim(), resolved: false, date: todayStr()
+            id: 'err-' + Date.now(), subtes: errSubVal, cause: errCauseVal,
+            topic: errTopicVal, fix: document.getElementById('errFix').value.trim(), resolved: false, date: todayStr()
           });
-          saveState(); document.getElementById('errTopic').value = ''; document.getElementById('errFix').value = '';
+          saveState('ADD_ERROR_LOG', `[${errSubVal}] ${errTopicVal} (${errCauseVal})`);
+          document.getElementById('errTopic').value = ''; document.getElementById('errFix').value = '';
           renderErrorLogs(); renderDashboard(); showToast('Catatan Error Log tersimpan!');
         });
         document.getElementById('errFilterSubtes').addEventListener('change', renderErrorLogs);
@@ -3515,9 +3954,152 @@
           const d = e.target.closest('[data-err-del]');
           if (d) { state.errorLogs = state.errorLogs.filter(x => x.id !== d.dataset.errDel); saveState(); renderErrorLogs(); renderDashboard(); }
         });
+
+        // Auth & Admin events
+        const authModal = document.getElementById('authModal');
+        const errBox = document.getElementById('authErrorBox');
+        document.getElementById('accountBtn').addEventListener('click', () => {
+          errBox.hidden = true;
+          updateAccountUI();
+          authModal.hidden = false;
+        });
+        document.getElementById('closeAuthModal').addEventListener('click', () => { authModal.hidden = true; });
+        authModal.addEventListener('click', e => { if (e.target === authModal) authModal.hidden = true; });
+        document.getElementById('topbarAdminBtn').addEventListener('click', () => switchTab('admin'));
+        document.getElementById('openAdminFromAccountBtn').addEventListener('click', () => { authModal.hidden = true; switchTab('admin'); });
+
+        document.getElementById('authModeTabs').addEventListener('click', e => {
+          const b = e.target.closest('[data-auth-mode]'); if (!b) return;
+          authMode = b.dataset.authMode;
+          document.querySelectorAll('#authModeTabs .auth-tab').forEach(x => x.classList.toggle('active', x === b));
+          document.getElementById('authDisplayNameWrap').hidden = authMode !== 'register';
+          document.getElementById('authSubmitBtn').textContent = authMode === 'register' ? 'Daftar & Mulai Belajar' : 'Masuk & Sinkronkan';
+          errBox.hidden = true;
+        });
+
+        document.getElementById('authForm').addEventListener('submit', async e => {
+          e.preventDefault();
+          if (!IS_CLOUD) {
+            errBox.textContent = 'Login & Database D1 aktif saat dibuka lewat web Cloudflare (https://cpns-hub-all-in-one.pages.dev).';
+            errBox.hidden = false;
+            return;
+          }
+          errBox.hidden = true;
+          const btn = document.getElementById('authSubmitBtn');
+          btn.disabled = true;
+          try {
+            const payload = {
+              username: document.getElementById('authUsername').value.trim(),
+              password: document.getElementById('authPassword').value
+            };
+            if (authMode === 'register') payload.displayName = document.getElementById('authDisplayName').value.trim();
+            const ep = authMode === 'register' ? '/api/auth/register' : '/api/auth/login';
+            const data = await apiFetch(ep, { method: 'POST', body: JSON.stringify(payload) });
+            currentUser = data.user;
+            authToken = data.token;
+            localStorage.setItem(TOKEN_KEY, authToken);
+            if (data.progress) {
+              applyCloudProgress(data.progress);
+            } else {
+              saveState('SYNC_PROGRESS', 'Sinkronisasi awal progres lokal ke Cloudflare D1');
+            }
+            updateAccountUI();
+            document.getElementById('authPassword').value = '';
+            authModal.hidden = true;
+            showToast(`Selamat datang, ${currentUser.displayName || currentUser.username}!`);
+          } catch (err) {
+            errBox.textContent = err.message || 'Gagal autentikasi.';
+            errBox.hidden = false;
+          } finally {
+            btn.disabled = false;
+          }
+        });
+
+        document.getElementById('changePassForm').addEventListener('submit', async e => {
+          e.preventDefault();
+          try {
+            await apiFetch('/api/auth/change-password', {
+              method: 'POST',
+              body: JSON.stringify({
+                oldPassword: document.getElementById('oldPassInput').value,
+                newPassword: document.getElementById('newPassInput').value
+              })
+            });
+            document.getElementById('oldPassInput').value = '';
+            document.getElementById('newPassInput').value = '';
+            showToast('Password berhasil diperbarui!');
+          } catch (err) {
+            showToast('Gagal: ' + err.message);
+          }
+        });
+
+        document.getElementById('logoutBtn').addEventListener('click', async () => {
+          try { await apiFetch('/api/auth/logout', { method: 'POST' }); } catch {}
+          currentUser = null; authToken = null;
+          localStorage.removeItem(TOKEN_KEY);
+          updateAccountUI();
+          authModal.hidden = true;
+          if (document.getElementById('tab-admin').classList.contains('active')) switchTab('dashboard');
+          showToast('Berhasil keluar dari akun.');
+        });
+
+        // Admin table & log actions
+        document.getElementById('adminRefreshBtn').addEventListener('click', loadAdminStats);
+        document.getElementById('adminUserSearch').addEventListener('input', renderAdminPanel);
+        document.getElementById('adminLogFilter').addEventListener('change', renderAdminPanel);
+        document.getElementById('adminExportCsvBtn').addEventListener('click', () => {
+          const rows = [['Username', 'Nama', 'Role', 'Progres5Fase%', 'KisiKisi(/21)', 'Streak', 'Tryout', 'BestScore', 'LolosPG', 'ErrorLog', 'TerakhirAktif']];
+          (adminCache.users || []).forEach(u => {
+            rows.push([u.username, u.display_name, u.role, u.phase_pct, u.syllabus_done, u.streak, u.tryout_count, u.best_score, u.passed_count, u.error_count, u.last_active_at || u.created_at]);
+          });
+          const csv = rows.map(r => r.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\n');
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+          a.download = `audit-users-cpns-${todayStr()}.csv`;
+          a.click();
+          showToast('CSV statistik user diunduh!');
+        });
+
+        document.getElementById('adminUsersTbody').addEventListener('click', async e => {
+          const roleBtn = e.target.closest('[data-adm-role]');
+          if (roleBtn) {
+            try {
+              await apiFetch('/api/admin/user-role', {
+                method: 'POST',
+                body: JSON.stringify({ userId: Number(roleBtn.dataset.admRole), role: roleBtn.dataset.nextRole })
+              });
+              showToast('Role pengguna diperbarui!');
+              loadAdminStats();
+            } catch (err) { showToast('Gagal: ' + err.message); }
+            return;
+          }
+          const resetBtn = e.target.closest('[data-adm-reset]');
+          if (resetBtn) {
+            const np = prompt(`Masukkan password baru untuk @${resetBtn.dataset.admUname} (min. 4 karakter):`);
+            if (!np) return;
+            try {
+              await apiFetch('/api/admin/reset-password', {
+                method: 'POST',
+                body: JSON.stringify({ userId: Number(resetBtn.dataset.admReset), newPassword: np })
+              });
+              showToast(`Password @${resetBtn.dataset.admUname} berhasil direset.`);
+              loadAdminStats();
+            } catch (err) { showToast('Gagal: ' + err.message); }
+            return;
+          }
+          const delBtn = e.target.closest('[data-adm-del]');
+          if (delBtn) {
+            if (!confirm(`Hapus permanen akun @${delBtn.dataset.admUname} beserta progresnya?`)) return;
+            try {
+              await apiFetch(`/api/admin/user/${delBtn.dataset.admDel}`, { method: 'DELETE' });
+              showToast(`Akun @${delBtn.dataset.admUname} dihapus.`);
+              loadAdminStats();
+            } catch (err) { showToast('Gagal: ' + err.message); }
+          }
+        });
       }
 
-      applyTheme(); bindEvents(); renderDashboard(); renderResources(); renderStudyNotes(); renderFlashcard(); renderQuiz(); updateTimerUI(); renderCheckpoints(); renderScoreHistory(); renderErrorLogs();
+      applyTheme(); bindEvents(); renderDashboard(); renderResources(); renderStudyNotes(); renderFlashcard(); renderQuiz(); updateTimerUI(); renderCheckpoints(); renderScoreHistory(); renderErrorLogs(); initAuthSession();
     })();
   </script>
 </body>
