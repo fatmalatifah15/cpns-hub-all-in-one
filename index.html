@@ -1811,7 +1811,8 @@
                 </div>
               </div>
               <div class="filter-pills" id="resourceFilters">
-                <button type="button" class="pill active" data-cat="all">Semua Pembahasan (21)</button>
+                <button type="button" class="pill active" data-cat="all">Semua Pembahasan (22)</button>
+                <button type="button" class="pill" data-cat="UPDATE2026">🆕 Perubahan SKD (2024 vs 2026)</button>
                 <button type="button" class="pill twk" data-cat="TWK">TWK • 5 Topik (30 Soal)</button>
                 <button type="button" class="pill tiu" data-cat="TIU">TIU • 10 Topik (35 Soal)</button>
                 <button type="button" class="pill tkp" data-cat="TKP">TKP • 6 Topik (46 Soal)</button>
@@ -2571,6 +2572,48 @@
         ],
         // Kisi-kisi Resmi SKD CPNS (Kep. MenPAN-RB No. 678/2026) + Integrasi Cheatsheet SKD 50 Lembar & Kuis Review
         syllabus: [
+          // ==================== UPDATE 2026: PERUBAHAN SKD (2024 vs 2026) ====================
+          {
+            id: 'syl-update-2026', subtes: 'UPDATE2026', title: 'Perubahan SKD 2026 (2024 vs 2026)', count: 110, sheets: 'KepmenPANRB 674/2026',
+            bentuk: 'Perbandingan lengkap perubahan materi TWK, TIU & TKP (2024 → 2026) + strategi memilih jawaban TKP',
+            tip: 'Wajib baca di awal! 2 materi TIU BARU (Penalaran Induktif & Figural Matriks), 2 dihapus (Analogi Verbal & Figural Ketidaksamaan), serta penamaan baru TWK.',
+            cues: [
+              'Perubahan Penamaan TWK (2024 → 2026) → "Pilar Negara" menjadi "Empat Konsensus Kebangsaan"; "Bahasa Negara" menjadi "Bahasa Indonesia".',
+              'Perubahan Materi TIU (2024 → 2026) → BARU: Penalaran Induktif & Figural Penalaran Matriks | DIHAPUS: Analogi Verbal & Figural Ketidaksamaan.',
+              '5 Kunci Memilih Jawaban TKP → Tindakan nyata penyelesai masalah, dahulukan kepentingan publik, proaktif sesuai SOP, hindari emosional/pasif, pilih paling menyeluruh & berkelanjutan.'
+            ],
+            extraTable: {
+              heading: '1. Perubahan TWK (2024 → 2026): Fokus Aktualisasi Nyata',
+              headers: ['Submateri TWK', 'Perubahan 2026 & Kata Kunci'],
+              rows: [
+                ['Nasionalisme', 'Cinta tanah air, kesadaran berbangsa/bernegara, penghargaan keberagaman & komitmen persatuan (bukan sekadar identitas nasional).'],
+                ['Integritas', 'Keselarasan pikiran, perkataan, sikap & tindakan; jujur, tanggung jawab, konsisten — tidak menutupi kesalahan data/rekap.'],
+                ['Bela Negara', '5 nilai dasar bela negara sesuai peran, tanggung jawab & taat aturan (bantu lewat jalur resmi, tidak sebar info belum terverifikasi).'],
+                ['Empat Konsensus Kebangsaan', '2024 disebut "Pilar Negara" → 2026 menjadi "Empat Konsensus Kebangsaan" (Pancasila, UUD 1945, NKRI, Bhinneka Tunggal Ika).'],
+                ['Bahasa Indonesia', '2024 disebut "Bahasa Negara" → 2026 menjadi "Bahasa Indonesia" (ejaan, kata baku, kalimat efektif — hindari jamak ganda "para peserta-peserta").']
+              ]
+            },
+            points: [
+              '<strong>2. Perubahan Utama TIU (2024 → 2026):</strong> <em>Dihapus / Tidak Tercantum di 2026:</em> Analogi Verbal dan Figural Ketidaksamaan. <em>Materi BARU di 2026:</em> <strong>Penalaran Induktif</strong> (menarik simpulan umum dari pola/fakta khusus tanpa menambah asumsi) dan <strong>Figural Penalaran Matriks</strong> (mengisi gambar hilang pada matriks 2×2 / 3×3 berdasarkan aturan baris & kolom). <em>Tetap Ada (8 Materi):</em> Silogisme, Analitis, Perhitungan Sederhana, Deret Angka, Perbandingan Kuantitatif, Soal Cerita, Figural Serial, dan Figural Analogi.',
+              '<strong>3. Enam Aspek TKP 2026:</strong> Pelayanan Publik (ramah, cepat, perbaiki layanan), Jejaring Kerja (koordinasi aktif lintas divisi), Sosial Budaya (inklusif & hormati perbedaan), TIK (adaptif digital, aman & jaga data), Profesionalisme (kompeten, akuntabel, mau belajar), Anti Radikalisme (tolak kekerasan/intimidasi, dialog, lapor mekanisme tepat).',
+              '<strong>4. Lima Cara Memilih Jawaban TKP Poin 5:</strong> (1) Utamakan tindakan nyata penyelesai masalah, bukan sekadar niat baik; (2) Dahulukan pelayanan & kepentingan publik; (3) Proaktif namun tetap sesuai kewenangan & SOP; (4) Hindari respons pasif, emosional, atau menyalahkan; (5) Jika sama-sama baik, pilih yang paling menyeluruh: tepat, etis, kolaboratif, dan berkelanjutan.'
+            ],
+            example: 'Strategi 2026: Fokuskan porsi latihan TIU ke Penalaran Induktif & Penalaran Matriks (materi baru), serta biasakan soal TWK berbasis studi kasus aktualisasi nyata (bukan hafalan kaku).',
+            quiz: [
+              {
+                q: 'Berdasarkan KepmenPANRB 674/2026, dua materi TIU yang BARU muncul di daftar SKD CPNS 2026 adalah...',
+                options: ['Analogi Verbal dan Figural Ketidaksamaan', 'Penalaran Induktif dan Figural Penalaran Matriks', 'Sinonim–Antonim dan Geometri Ruang', 'Statistika Lanjut dan Figural Rotasi 3D'],
+                answer: 1,
+                exp: 'Di SKD 2026, Penalaran Induktif dan Figural Penalaran Matriks masuk sebagai materi baru, sementara Analogi Verbal dan Figural Ketidaksamaan tidak lagi tercantum.'
+              },
+              {
+                q: 'Pada perubahan materi TWK 2026, istilah "Pilar Negara" dan "Bahasa Negara" (2024) masing-masing diubah menjadi...',
+                options: ['Wawasan Nusantara dan Bahasa Baku', 'Empat Konsensus Kebangsaan dan Bahasa Indonesia', 'Ideologi Negara dan EYD V', 'Ketahanan Nasional dan Tata Bahasa'],
+                answer: 1,
+                exp: 'Di SKD 2026, "Pilar Negara" menjadi "Empat Konsensus Kebangsaan" dan "Bahasa Negara" menjadi "Bahasa Indonesia".'
+              }
+            ]
+          },
           // ==================== TWK (5 PEMBAHASAN — 30 SOAL) ====================
           {
             id: 'syl-twk-1', subtes: 'TWK', title: 'Nasionalisme', count: 6, sheets: 'Ebook TWK Hal. 55–81 • Empat Pilar Bab IV–V',
@@ -4333,6 +4376,7 @@
         });
 
         const groups = [
+          { key: 'UPDATE2026', label: 'Perubahan SKD (2024 vs 2026)', meta: 'Folder Update Resmi • KepmenPANRB 674/2026' },
           { key: 'TWK', label: 'Tes Wawasan Kebangsaan (TWK)', meta: '5 Pembahasan • 30 Soal • PG 65' },
           { key: 'TIU', label: 'Tes Intelegensi Umum (TIU)', meta: '10 Pembahasan • 35 Soal • PG 80' },
           { key: 'TKP', label: 'Tes Karakteristik Pribadi (TKP)', meta: '6 Pembahasan • 46 Soal • PG 166' }
@@ -4342,14 +4386,21 @@
         groups.forEach(g => {
           const items = filteredSyl.filter(s => s.subtes === g.key);
           if (!items.length) return;
+          const badgeCls = g.key === 'UPDATE2026' ? 'tiu' : g.key.toLowerCase();
+          const badgeText = g.key === 'UPDATE2026' ? 'NEW 2026' : g.key;
           htmlParts.push(`
             <div class="topic-group-head">
               <div class="topic-group-title">
-                <span class="subtes-badge ${g.key.toLowerCase()}">${g.key}</span>
+                <span class="subtes-badge ${badgeCls}">${badgeText}</span>
                 <span>${g.label}</span>
               </div>
               <span class="muted-sm">${g.meta}</span>
             </div>
+            ${g.key === 'UPDATE2026' ? `
+              <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+                <a href="https://drive.google.com/file/d/1f6xWTKCT9C922-yewAc2LCpKLP84_klE/view" target="_blank" rel="noopener" class="btn btn-outline btn-xs">📄 PDF Catatan Perubahan SKD 2026 Lengkap TIU ↗</a>
+              </div>
+            ` : ''}
             ${g.key === 'TWK' ? `
               <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
                 <a href="https://drive.google.com/file/d/1C1UHAMSGk_ZyvREOU5sFPfENfMHoX8aR/view" target="_blank" rel="noopener" class="btn btn-outline btn-xs">📄 PDF Rangkuman Materi TWK (90 Hal) ↗</a>
@@ -4416,6 +4467,17 @@
                   <ul class="cornell-cue-list">
                     ${s.cues.map(c => `<li>${escapeHtml(c)}</li>`).join('')}
                   </ul>
+                </div>
+              </div>
+            ` : ''}
+            ${s.extraTable ? `
+              <div class="topic-modal-section">
+                <h4>${escapeHtml(s.extraTable.heading)}</h4>
+                <div style="overflow-x:auto;">
+                  <table class="note-table">
+                    <thead><tr>${s.extraTable.headers.map(h => `<th>${escapeHtml(h)}</th>`).join('')}</tr></thead>
+                    <tbody>${s.extraTable.rows.map(row => `<tr>${row.map(c => `<td>${escapeHtml(c)}</td>`).join('')}</tr>`).join('')}</tbody>
+                  </table>
                 </div>
               </div>
             ` : ''}
