@@ -4368,6 +4368,7 @@
         });
         document.getElementById('pageTitle').textContent = TAB_META[tabId].title;
         document.getElementById('pageSubtitle').textContent = TAB_META[tabId].sub;
+        if (tabId === 'resources') loadTopicQuizBank();
         if (tabId === 'admin') loadAdminStats();
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
@@ -4596,7 +4597,7 @@
             <div class="topic-grid">
               ${items.map(s => {
                 const done = !!state.masteredSyllabus[s.id];
-                const qCount = (s.quiz || []).length;
+                const qCount = (TOPIC_QUIZ_BANK && TOPIC_QUIZ_BANK[s.id]) ? TOPIC_QUIZ_BANK[s.id].length : 15;
                 return `
                   <div class="topic-card ${s.subtes.toLowerCase()} ${done ? 'studied' : ''}">
                     <div class="topic-card-top">
@@ -4631,6 +4632,25 @@
 
       let activeTopicModalTab = 'materi';
       let topicQuizAnswers = {};
+      let TOPIC_QUIZ_BANK = null;
+      let topicQuizPromise = null;
+
+      function loadTopicQuizBank() {
+        if (TOPIC_QUIZ_BANK) return Promise.resolve(TOPIC_QUIZ_BANK);
+        if (!topicQuizPromise) {
+          topicQuizPromise = fetch(TO_DATA_BASE + 'topic-quizzes.json', { cache: 'force-cache' })
+            .then(r => r.ok ? r.json() : null)
+            .then(data => { if (data) TOPIC_QUIZ_BANK = data; return TOPIC_QUIZ_BANK; })
+            .catch(() => null);
+        }
+        return topicQuizPromise;
+      }
+
+      function getTopicQuizzes(s) {
+        if (!s) return [];
+        if (s.id === 'syl-update-2026') return s.quiz || [];
+        return (TOPIC_QUIZ_BANK && TOPIC_QUIZ_BANK[s.id]) ? TOPIC_QUIZ_BANK[s.id] : (s.quiz || []);
+      }
 
       function findSyllabusOrUpdate(id) {
         if (id === 'syl-update-2026') return DATA.update2026AnnouncementTopic;
@@ -4726,14 +4746,14 @@
             </div>
           `;
         } else {
-          const qs = s.quiz || [];
+          const qs = getTopicQuizzes(s);
           const answeredKeys = Object.keys(topicQuizAnswers);
           let correctCnt = 0;
           qs.forEach((q, idx) => { if (topicQuizAnswers[idx] === q.answer) correctCnt++; });
 
           bodyEl.innerHTML = `
             <div class="mini-quiz-scorebar">
-              <span>Review Kuis: ${escapeHtml(s.title)} (${answeredKeys.length}/${qs.length} dijawab)</span>
+              <span>Kuis Pendalaman: ${escapeHtml(s.title)} (${answeredKeys.length}/${qs.length} dijawab)</span>
               <span>Benar: ${correctCnt}/${qs.length}</span>
             </div>
             ${qs.map((q, idx) => {
@@ -4782,7 +4802,8 @@
         document.getElementById('topicModalSoal').textContent = id === 'syl-update-2026' ? 'Update 2026' : `${s.count} Soal`;
         document.getElementById('topicModalSheets').textContent = id === 'syl-update-2026' ? s.sheets : `Cheatsheet ${s.sheets || ''}`;
         document.getElementById('topicModalTitle').textContent = s.title;
-        document.getElementById('topicModalQuizTabBtn').textContent = `🎯 Kuis Review (${(s.quiz || []).length})`;
+        const initQs = getTopicQuizzes(s);
+        document.getElementById('topicModalQuizTabBtn').textContent = `🎯 Kuis Pendalaman (${id === 'syl-update-2026' ? initQs.length : 15})`;
 
         const mBtn = document.getElementById('topicModalMasterBtn');
         mBtn.hidden = id === 'syl-update-2026';
@@ -4792,6 +4813,14 @@
 
         renderTopicModalBody();
         document.getElementById('topicModal').hidden = false;
+        if (id !== 'syl-update-2026' && !TOPIC_QUIZ_BANK) {
+          loadTopicQuizBank().then(() => {
+            if (activeTopicModalId === id) {
+              document.getElementById('topicModalQuizTabBtn').textContent = `🎯 Kuis Pendalaman (${getTopicQuizzes(s).length})`;
+              renderTopicModalBody();
+            }
+          });
+        }
       }
 
       function openResourceModal(id) {
@@ -5905,10 +5934,11 @@
             const idx = Number(optBtn.dataset.mqIdx);
             const opt = Number(optBtn.dataset.mqOpt);
             topicQuizAnswers[idx] = opt;
-            const s = DATA.syllabus.find(x => x.id === activeTopicModalId);
-            const q = s && s.quiz ? s.quiz[idx] : null;
+            const s = findSyllabusOrUpdate(activeTopicModalId);
+            const qsList = getTopicQuizzes(s);
+            const q = qsList[idx] || null;
             if (q && opt !== q.answer) {
-              const added = autoLogError(s.subtes, `${s.title} (${s.sheets || 'Kisi-Kisi'})`, q.exp, 'Belum Paham Konsep', 'Kuis Materi');
+              const added = autoLogError(s.subtes === 'UPDATE 2026' ? 'TWK' : s.subtes, `${s.title} (${s.sheets || 'Kisi-Kisi'})`, q.exp, 'Belum Paham Konsep', 'Kuis Materi');
               if (added) showToast('Soal salah otomatis dicatat ke Error Log!');
             }
             renderTopicModalBody();
@@ -5916,8 +5946,8 @@
           }
           const logBtn = e.target.closest('[data-mq-log]');
           if (logBtn) {
-            const s = DATA.syllabus.find(x => x.id === activeTopicModalId);
-            const q = s && s.quiz ? s.quiz[Number(logBtn.dataset.mqLog)] : null;
+            const s = findSyllabusOrUpdate(activeTopicModalId);
+            const q = getTopicQuizzes(s)[Number(logBtn.dataset.mqLog)] || null;
             if (q) {
               state.errorLogs.unshift({
                 id: 'err-' + Date.now(), subtes: s.subtes, cause: 'Belum Paham Konsep',
