@@ -1320,8 +1320,9 @@
       .toast { bottom: calc(var(--bottom-nav-h) + 14px); left: 16px; right: 16px; text-align: center; }
       input, select, textarea { font-size: 16px !important; }
 
+      #topbarTimerJump[hidden] { display: none !important; }
       .bottom-nav {
-        display: grid; grid-template-columns: repeat(5, 1fr);
+        display: grid; grid-template-columns: repeat(4, 1fr);
         position: fixed; bottom: 0; left: 0; right: 0; height: var(--bottom-nav-h);
         background: var(--surface); border-top: 1px solid var(--border);
         z-index: 40; padding: 6px 6px env(safe-area-inset-bottom);
@@ -1494,11 +1495,7 @@
         </button>
         <button type="button" class="nav-item" data-tab="resources">
           <svg class="hi hi-lg"><use href="#hi-book"/></svg>
-          <span>Rak Materi &amp; Soal</span>
-        </button>
-        <button type="button" class="nav-item" data-tab="study">
-          <svg class="hi hi-lg"><use href="#hi-graduation"/></svg>
-          <span>Ringkasan &amp; Kuis</span>
+          <span>Rak Materi &amp; Kuis</span>
         </button>
         <button type="button" class="nav-item" data-tab="timer">
           <svg class="hi hi-lg"><use href="#hi-stopwatch"/></svg>
@@ -1764,8 +1761,8 @@
                 <div class="quick-launch-title">Akses Cepat Sesi Belajar</div>
                 <div class="quick-launch-grid">
                   <button type="button" class="quick-btn" data-goto="timer"><svg class="hi hi-sm"><use href="#hi-stopwatch"/></svg> Uji Coba TO CAT</button>
-                  <button type="button" class="quick-btn" data-goto="study"><svg class="hi hi-sm"><use href="#hi-graduation"/></svg> Flashcard &amp; Kuis</button>
-                  <button type="button" class="quick-btn" data-goto="resources"><svg class="hi hi-sm"><use href="#hi-folder"/></svg> Rak Materi 21 Topik</button>
+                  <button type="button" class="quick-btn" data-goto="resources"><svg class="hi hi-sm"><use href="#hi-graduation"/></svg> Rak Materi &amp; Kuis</button>
+                  <button type="button" class="quick-btn" data-goto="evaluator"><svg class="hi hi-sm"><use href="#hi-chart-bar"/></svg> Capaian &amp; Error Log</button>
                   <button type="button" class="quick-btn" data-goto="evaluator"><svg class="hi hi-sm"><use href="#hi-chart-bar"/></svg> Catat Error Log</button>
                 </div>
               </div>
@@ -1773,13 +1770,13 @@
           </div>
         </section>
 
-        <!-- ===================== TAB 2: RAK MATERI PER PEMBAHASAN ===================== -->
+        <!-- ===================== TAB 2: RAK MATERI & KUIS PER PEMBAHASAN ===================== -->
         <section class="tab-panel" id="tab-resources">
           <div class="kisi-banner">
             <div>
               <span class="kisi-banner-eyebrow">📋 DASAR SURAT KEP. MENPAN-RB NO. 678 TAHUN 2026</span>
-              <h2>Rak Materi Per Pembahasan SKD CPNS</h2>
-              <p>21 kisi-kisi resmi lengkap dengan jumlah soal, bentuk soal, ringkasan materi cheatsheet, dan kuis latihan per topik.</p>
+              <h2>Rak Materi &amp; Kuis SKD CPNS</h2>
+              <p>21 kisi-kisi resmi lengkap dengan ringkasan materi, cheatsheet, ebook TWK, kuis per topik, serta 18 flashcard hafalan cepat.</p>
             </div>
             <div class="kisi-progress-box">
               <strong id="kisiMasteredCount">0 / 21</strong>
@@ -1787,51 +1784,44 @@
             </div>
           </div>
 
-          <div class="card toolbar-card">
-            <div class="toolbar-row">
-              <div class="search-wrap">
-                <span class="search-icon"><svg class="hi hi-sm"><use href="#hi-search"/></svg></span>
-                <input type="search" id="resourceSearch" placeholder="Cari pembahasan (cth. Silogisme, Integritas, Deret, Pelayanan)..." />
-              </div>
+          <div class="study-mode-bar" style="margin-bottom:14px;">
+            <div class="segmented" id="resModeSwitch">
+              <button type="button" class="seg-btn active" data-res-mode="topics">📚 21 Topik Materi &amp; Kuis</button>
+              <button type="button" class="seg-btn" data-res-mode="flashcards">🃏 Flashcard Cepat (18)</button>
             </div>
-            <div class="filter-pills" id="resourceFilters">
-              <button type="button" class="pill active" data-cat="all">Semua Pembahasan (21)</button>
-              <button type="button" class="pill twk" data-cat="TWK">TWK • 5 Topik (30 Soal)</button>
-              <button type="button" class="pill tiu" data-cat="TIU">TIU • 10 Topik (35 Soal)</button>
-              <button type="button" class="pill tkp" data-cat="TKP">TKP • 6 Topik (46 Soal)</button>
-            </div>
-          </div>
-
-          <div id="syllabusContainer"></div>
-        </section>
-
-        <!-- ===================== TAB 3: RINGKASAN & KUIS ===================== -->
-        <section class="tab-panel" id="tab-study">
-          <div class="study-mode-bar">
-            <div class="segmented" id="studyModeSwitch">
-              <button type="button" class="seg-btn active" data-mode="notes">📖 Catatan</button>
-              <button type="button" class="seg-btn" data-mode="flashcards">🃏 Flashcard (18)</button>
-              <button type="button" class="seg-btn" data-mode="quiz">✅ Kuis (14)</button>
-            </div>
-            <div class="topic-select-wrap">
-              <label for="studyTopicFilter" class="sr-only">Filter Topik</label>
+            <div class="topic-select-wrap" id="resFcFilterWrap" hidden>
+              <label for="studyTopicFilter" class="sr-only">Filter Topik Flashcard</label>
               <select id="studyTopicFilter">
-                <option value="all">Semua 5 Topik Materi</option>
-                <option value="perubahan-2026">🆕 Perubahan SKD 2026 (2024 vs 2026)</option>
-                <option value="pendalaman-tiu-2026">🧮 Pendalaman 10 Materi TIU 2026</option>
-                <option value="bhinneka">Bhinneka Tunggal Ika</option>
-                <option value="uud-1945">Sistematika UUD 1945</option>
-                <option value="sinonim-antonim">Sinonim–Antonim TIU</option>
+                <option value="all">Semua 18 Flashcard</option>
+                <option value="perubahan-2026">🆕 Perubahan SKD 2026</option>
+                <option value="pendalaman-tiu-2026">🧮 Pendalaman TIU 2026</option>
+                <option value="bhinneka">🦅 Bhinneka Tunggal Ika</option>
+                <option value="uud-1945">📜 Sistematika UUD 1945</option>
+                <option value="sinonim-antonim">🔤 Sinonim–Antonim TIU</option>
               </select>
             </div>
           </div>
 
-          <div class="study-view active" id="study-notes">
-            <div class="notes-topic-tabs" id="notesTopicTabs"></div>
-            <div class="card note-reader" id="noteReader"></div>
+          <div id="resView-topics">
+            <div class="card toolbar-card">
+              <div class="toolbar-row">
+                <div class="search-wrap">
+                  <span class="search-icon"><svg class="hi hi-sm"><use href="#hi-search"/></svg></span>
+                  <input type="search" id="resourceSearch" placeholder="Cari pembahasan (cth. Silogisme, Integritas, Deret, Pelayanan)..." />
+                </div>
+              </div>
+              <div class="filter-pills" id="resourceFilters">
+                <button type="button" class="pill active" data-cat="all">Semua Pembahasan (21)</button>
+                <button type="button" class="pill twk" data-cat="TWK">TWK • 5 Topik (30 Soal)</button>
+                <button type="button" class="pill tiu" data-cat="TIU">TIU • 10 Topik (35 Soal)</button>
+                <button type="button" class="pill tkp" data-cat="TKP">TKP • 6 Topik (46 Soal)</button>
+              </div>
+            </div>
+
+            <div id="syllabusContainer"></div>
           </div>
 
-          <div class="study-view" id="study-flashcards">
+          <div id="resView-flashcards" hidden>
             <div class="card flashcard-shell">
               <div class="fc-header">
                 <span class="badge-soft" id="fcTopicBadge">Topik</span>
@@ -1858,10 +1848,6 @@
                 <button type="button" class="btn btn-primary" id="fcNextBtn">Berikutnya →</button>
               </div>
             </div>
-          </div>
-
-          <div class="study-view" id="study-quiz">
-            <div class="card quiz-shell" id="quizContainer"></div>
           </div>
         </section>
 
@@ -2238,10 +2224,6 @@
       <button type="button" class="bnav-item" data-tab="resources">
         <svg class="hi hi-lg"><use href="#hi-book"/></svg>
         <small>Materi</small>
-      </button>
-      <button type="button" class="bnav-item" data-tab="study">
-        <svg class="hi hi-lg"><use href="#hi-graduation"/></svg>
-        <small>Kuis</small>
       </button>
       <button type="button" class="bnav-item" data-tab="timer">
         <svg class="hi hi-lg"><use href="#hi-stopwatch"/></svg>
@@ -2737,6 +2719,42 @@
                 options: ['Teokrasi Absolut', 'Chauvinisme (nasionalisme sempit)', 'Kosmopolitanisme', 'Demokrasi Liberal'],
                 answer: 1,
                 exp: 'Susunan Pancasila bersifat organis dan saling mengkualifikasi: Sila 1 saja → Teokrasi Absolut; Sila 2 → Kosmopolitanisme; Sila 3 → Chauvinisme; Sila 4 → Demokrasi Liberal; Sila 5 → Komunisme/Sosialisme ekstrem.'
+              },
+              {
+                q: 'Pada perubahan materi TWK 2026 (KepmenPANRB 674/2026), istilah "Pilar Negara" (2024) diubah menjadi...',
+                options: ['Wawasan Nusantara', 'Empat Konsensus Kebangsaan', 'Ideologi dan Konstitusi', 'Ketahanan Nasional'],
+                answer: 1,
+                exp: 'Istilah Pilar Negara diubah menjadi Empat Konsensus Kebangsaan (Pancasila, UUD 1945, NKRI, Bhinneka Tunggal Ika), dan Bahasa Negara menjadi Bahasa Indonesia.'
+              },
+              {
+                q: 'Prinsip Bhinneka Tunggal Ika yang menekankan bahwa perbedaan harus diarahkan pada titik temu dan kesepakatan bersama, bukan saling menjauh, disebut sifat...',
+                options: ['Formalistis', 'Divergen', 'Konvergen', 'Sektarian'],
+                answer: 2,
+                exp: 'Konvergen berarti berbagai perbedaan yang ada dicari titik temunya untuk mencapai kesepakatan dan persatuan.'
+              },
+              {
+                q: 'Sikap menilai budaya atau suku lain dengan menggunakan standar budaya sendiri serta menganggap kelompok sendiri paling unggul disebut...',
+                options: ['Multikulturalisme', 'Etnosentrisme', 'Pluralisme', 'Patriotisme'],
+                answer: 1,
+                exp: 'Etnosentrisme adalah kecenderungan menganggap budaya/suku sendiri lebih unggul dibanding budaya lain.'
+              },
+              {
+                q: 'Perubahan signifikan pada sistematika UUD 1945 setelah 4 kali amandemen (1999–2002) adalah...',
+                options: ['Pembukaan UUD 1945 diubah menjadi 5 alinea', 'Bagian Penjelasan dihapus dan muatan normatifnya dimasukkan ke dalam pasal-pasal', 'Jumlah bab berkurang dari 16 bab menjadi 12 bab', 'Aturan Peralihan dan Aturan Tambahan dihapus seluruhnya'],
+                answer: 1,
+                exp: 'Setelah amandemen, UUD 1945 terdiri dari Pembukaan (tetap 4 alinea) dan Pasal-Pasal (21 Bab, 73 Pasal, 3 Pasal Aturan Peralihan, 2 Pasal Aturan Tambahan). Bagian Penjelasan ditiadakan.'
+              },
+              {
+                q: 'Menurut Pasal 37 ayat (5) UUD 1945, hal yang secara tegas TIDAK dapat dilakukan perubahan melalui amandemen adalah...',
+                options: ['Sistem pemilihan Presiden dan Wakil Presiden', 'Jumlah kementerian negara', 'Bentuk Negara Kesatuan Republik Indonesia', 'Susunan dan kewenangan Dewan Perwakilan Daerah'],
+                answer: 2,
+                exp: 'Pasal 37 ayat (5) UUD 1945 menegaskan: "Khusus mengenai bentuk Negara Kesatuan Republik Indonesia tidak dapat dilakukan perubahan."'
+              },
+              {
+                q: 'Hak untuk hidup, hak tidak disiksa, dan hak kemerdekaan pikiran yang tidak dapat dikurangi dalam keadaan apa pun (non-derogable rights) tercantum dalam...',
+                options: ['Pasal 27 ayat (1)', 'Pasal 28I ayat (1)', 'Pasal 29 ayat (2)', 'Pasal 31 ayat (1)'],
+                answer: 1,
+                exp: 'Pasal 28I ayat (1) UUD 1945 memuat daftar hak asasi manusia yang tidak dapat dikurangi dalam keadaan apa pun.'
               }
             ]
           },
@@ -2820,6 +2838,36 @@
                 ],
                 answer: 1,
                 exp: 'Negasi implikasi ~(p ⇒ q) adalah (p ∧ ~q). Negasi dari "semua membawa payung" adalah "ada/sebagian tidak membawa payung".'
+              },
+              {
+                q: 'SINONIM dari kata "EVOKASI" adalah...',
+                options: ['Penilaian kinerja', 'Penggugah rasa', 'Pemindahan penduduk', 'Pengesahan aturan'],
+                answer: 1,
+                exp: 'Evokasi (KBBI) berarti daya penggugah rasa atau pengalihan perasaan yang membangkitkan emosi.'
+              },
+              {
+                q: 'ANTONIM dari kata "SPORADIS" adalah...',
+                options: ['Jarang', 'Sementara', 'Rutin', 'Berhenti'],
+                answer: 2,
+                exp: 'Sporadis berarti kadang-kadang / jarang / tidak menentu. Lawan katanya adalah rutin, sering, atau kontinu.'
+              },
+              {
+                q: 'ANTONIM dari kata "FRIKSI" adalah...',
+                options: ['Gesekan', 'Konflik', 'Kohesi', 'Divergensi'],
+                answer: 2,
+                exp: 'Friksi berarti gesekan, perselisihan, atau perpecahan. Lawan katanya adalah kohesi (daya lekat / keterpaduan).'
+              },
+              {
+                q: 'SINONIM dari kata "EPIGON" adalah...',
+                options: ['Peniru', 'Pemimpin', 'Segi banyak', 'Puncak cerita'],
+                answer: 0,
+                exp: 'Epigon (KBBI) adalah orang yang tidak memiliki gagasan baru dan hanya mengikuti atau meniru jejak sebelumnya.'
+              },
+              {
+                q: 'ANTONIM dari kata "TENTATIF" adalah...',
+                options: ['Sementara', 'Definitif', 'Relatif', 'Fleksibel'],
+                answer: 1,
+                exp: 'Tentatif berarti belum pasti / sementara. Lawan katanya adalah definitif (sudah pasti, tetap).'
               }
             ]
           },
@@ -2850,6 +2898,18 @@
                 options: ['Garam', 'Cabai', 'Bawang', 'Minyak'],
                 answer: 1,
                 exp: 'Kalimat jembatan spesifik: "Rawon mendapatkan warna & ciri khas utamanya dari bumbu keluak, sebagaimana balado dari cabai."'
+              },
+              {
+                q: 'Berdasarkan Perubahan Materi SKD CPNS 2026 (KepmenPANRB 674/2026), dua materi TIU yang BARU muncul di daftar 2026 adalah...',
+                options: ['Analogi Verbal dan Figural Ketidaksamaan', 'Penalaran Induktif dan Figural Penalaran Matriks', 'Sinonim–Antonim dan Geometri Ruang', 'Statistika Lanjut dan Figural Rotasi 3D'],
+                answer: 1,
+                exp: 'Di SKD 2026, Penalaran Induktif dan Figural Penalaran Matriks masuk sebagai materi baru, sementara Analogi Verbal dan Figural Ketidaksamaan tidak lagi tercantum.'
+              },
+              {
+                q: 'Senin, Rabu, dan Jumat bus tiba pukul 07.00; Selasa dan Kamis tiba pukul 07.30. Berdasarkan penalaran induktif jika pola berulang, Rabu berikutnya bus diperkirakan tiba pukul...',
+                options: ['06.45', '07.00', '07.15', '07.30'],
+                answer: 1,
+                exp: 'Pola hari ganjil (Senin, Rabu, Jumat) konsisten pukul 07.00, sehingga Rabu berikutnya diperkirakan tiba pukul 07.00.'
               }
             ]
           },
@@ -2953,10 +3013,17 @@
             ],
             points: [
               '<strong>Perbandingan Pecahan Tanpa Membagi (Lbr 33):</strong> Pembilang sama → penyebut lebih kecil = nilai lebih besar. Selisih dua pecahan berjarak penyebut sama (1/32 − 1/36 vs 1/34 − 1/38) → penyebut lebih kecil nilainya lebih besar.',
+              '<strong>Jebakan Variabel (Pendalaman TIU 2026):</strong> Jika x > 0, bandingkan x² dan x → <em>tidak dapat ditentukan</em> (x=2 maka x²>x; x=0,5 maka x²<x; x=1 maka sama!).',
               '<strong>Tipe Kecukupan Data (DS):</strong> Uji Pernyataan (1) SAJA → lalu Pernyataan (2) SAJA → baru gabungan (1) & (2). Jangan mencampur informasi (1) saat masih menguji (2) saja!'
             ],
             example: 'Pola Soal: Menentukan hubungan X vs Y atau kecukupan 2 pernyataan — fokus pada kepastian tunggal/tidaknya nilai, bukan menghitung habis.',
             quiz: [
+              {
+                q: 'Diketahui x > 0. Jika A = x² dan B = x, maka hubungan antara A dan B adalah...',
+                options: ['A > B', 'A < B', 'A = B', 'Hubungan A dan B tidak dapat ditentukan'],
+                answer: 3,
+                exp: 'Uji beberapa nilai x > 0: jika x = 2 maka A (4) > B (2); jika x = 0,5 maka A (0,25) < B (0,5); jika x = 1 maka A = B. Jadi tidak dapat ditentukan.'
+              },
               {
                 q: 'Diketahui x² = 36 dan y = 5. Hubungan yang tepat antara x dan y adalah...',
                 options: ['x > y', 'x < y', 'x = y', 'Hubungan x dan y tidak dapat ditentukan'],
@@ -3607,7 +3674,7 @@
       const STORAGE_KEY = 'cpns_hub_state_v1';
       const TAB_META = {
         dashboard: { title: 'Dashboard & Tracker', sub: 'Progres 5 fase, ritme harian & target SKD' },
-        resources: { title: 'Rak Materi Per Pembahasan', sub: '21 kisi-kisi resmi SKD CPNS 2026 lengkap dengan ringkasan cheatsheet & kuis' },
+        resources: { title: 'Rak Materi & Kuis SKD', sub: '21 kisi-kisi resmi SKD 2026, ringkasan, ebook TWK, kuis per topik & 18 flashcard' },
         study: { title: 'Ringkasan, Flashcard & Kuis', sub: 'Bhinneka Tunggal Ika, Sistematika UUD 1945 & Sinonim–Antonim TIU' },
         timer: { title: 'Uji Coba Tryout (TO) CAT', sub: 'Kerjakan paket TO langsung di web atau gunakan Timer CAT 100 Menit' },
         evaluator: { title: 'Capaian, Streak & Evaluasi', sub: 'Level XP, lencana capaian, target streak, kalkulator PG & error log' },
@@ -4039,7 +4106,20 @@
         applyTheme();
       }
 
+      function setResViewMode(mode = 'topics') {
+        const isFc = mode === 'flashcards';
+        document.querySelectorAll('#resModeSwitch .seg-btn').forEach(x => x.classList.toggle('active', x.dataset.resMode === (isFc ? 'flashcards' : 'topics')));
+        const vT = document.getElementById('resView-topics');
+        const vF = document.getElementById('resView-flashcards');
+        const fW = document.getElementById('resFcFilterWrap');
+        if (vT) vT.hidden = isFc;
+        if (vF) vF.hidden = !isFc;
+        if (fW) fW.hidden = !isFc;
+        if (isFc) renderFlashcard();
+      }
+
       function switchTab(tabId) {
+        if (tabId === 'study') tabId = 'resources';
         if (!TAB_META[tabId]) return;
         if (tabId === 'admin' && (!currentUser || currentUser.role !== 'admin')) {
           showToast('Halaman Admin hanya untuk akun dengan role Admin.');
@@ -4199,7 +4279,7 @@
         }).join('');
 
         const QUEST_PRESETS = {
-          'd-1': { tab: 'study', studyMode: 'flashcards', cta: '🃏 Flashcard →' },
+          'd-1': { tab: 'resources', studyMode: 'flashcards', cta: '🃏 Flashcard →' },
           'd-2': { tab: 'resources', cta: '📚 Materi →' },
           'd-3': { tab: 'timer', cta: '🏆 Mulai TO →' },
           'd-4': { tab: 'evaluator', cta: '📝 Error Log →' }
@@ -4457,7 +4537,9 @@
       }
 
       function renderStudyNotes() {
-        document.getElementById('notesTopicTabs').innerHTML = DATA.studyNotes.map(n => `
+        const tabsEl = document.getElementById('notesTopicTabs');
+        if (!tabsEl) return;
+        tabsEl.innerHTML = DATA.studyNotes.map(n => `
           <button type="button" class="note-tab-btn ${n.id === activeNoteId ? 'active' : ''}" data-note-id="${n.id}">
             <span>${n.icon}</span><span>${escapeHtml(n.title)}</span>
           </button>
@@ -4497,6 +4579,7 @@
 
       function renderQuiz() {
         const el = document.getElementById('quizContainer');
+        if (!el) return;
         if (!quizList.length) { el.innerHTML = `<p>Belum ada soal untuk topik ini.</p>`; return; }
         if (quizIndex >= quizList.length) {
           const pct = Math.round((quizScore / quizList.length) * 100);
@@ -5399,15 +5482,10 @@
             const targetTab = qNav.dataset.questTab;
             const targetMode = qNav.dataset.questMode;
             switchTab(targetTab);
-            if (targetTab === 'study' && targetMode) {
-              activeStudyMode = targetMode;
-              document.querySelectorAll('#studyModeSwitch .seg-btn').forEach(x => x.classList.toggle('active', x.dataset.mode === targetMode));
-              ['notes', 'flashcards', 'quiz'].forEach(m => {
-                const el = document.getElementById('study-' + m);
-                if (el) el.hidden = m !== targetMode;
-              });
-              if (targetMode === 'flashcards') renderFlashcard();
-              else if (targetMode === 'quiz') renderQuiz();
+            if ((targetTab === 'resources' || targetTab === 'study') && targetMode === 'flashcards') {
+              setResViewMode('flashcards');
+            } else if (targetTab === 'resources') {
+              setResViewMode('topics');
             } else if (targetTab === 'evaluator') {
               setTimeout(() => document.getElementById('errorLogList')?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 120);
             }
@@ -5510,20 +5588,14 @@
           state.resources = state.resources.filter(r => r.id !== id); saveState(); renderResources(); closeRes(); showToast('Tautan dihapus.');
         });
 
-        document.getElementById('studyModeSwitch').addEventListener('click', e => {
-          const b = e.target.closest('.seg-btn'); if (!b) return; activeStudyMode = b.dataset.mode;
-          document.querySelectorAll('#studyModeSwitch .seg-btn').forEach(x => x.classList.toggle('active', x === b));
-          document.querySelectorAll('.study-view').forEach(v => v.classList.toggle('active', v.id === `study-${activeStudyMode}`));
+        document.getElementById('resModeSwitch')?.addEventListener('click', e => {
+          const b = e.target.closest('[data-res-mode]'); if (!b) return;
+          setResViewMode(b.dataset.resMode);
         });
-        document.getElementById('studyTopicFilter').addEventListener('change', e => {
+        document.getElementById('studyTopicFilter')?.addEventListener('change', e => {
           activeStudyTopic = e.target.value;
           fcList = activeStudyTopic === 'all' ? [...DATA.flashcards] : DATA.flashcards.filter(f => f.topic === activeStudyTopic); fcIndex = 0;
-          quizList = activeStudyTopic === 'all' ? [...DATA.quizQuestions] : DATA.quizQuestions.filter(q => q.topic === activeStudyTopic); quizIndex = 0; quizScore = 0; quizAnswered = false;
-          if (activeStudyTopic !== 'all') { activeNoteId = activeStudyTopic; renderStudyNotes(); }
-          renderFlashcard(); renderQuiz();
-        });
-        document.getElementById('notesTopicTabs').addEventListener('click', e => {
-          const b = e.target.closest('[data-note-id]'); if (b) { activeNoteId = b.dataset.noteId; renderStudyNotes(); }
+          renderFlashcard();
         });
         const flip = () => document.getElementById('fcCard').classList.toggle('flipped');
         document.getElementById('fcStage').addEventListener('click', flip);
