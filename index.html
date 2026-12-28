@@ -1661,7 +1661,7 @@
           </div>
           <div class="gate-point">
             <span class="gate-point-icon"><svg class="hi hi-lg"><use href="#hi-chart-bar"/></svg></span>
-            <span>Analisis Passing Grade, Error Log &amp; Cloud Sync</span>
+            <span>Analisis Passing Grade, Catatan Salah &amp; Cloud Sync</span>
           </div>
         </div>
       </div>
@@ -1670,7 +1670,7 @@
     <main class="gate-main">
       <div class="gate-form-box">
         <h2 class="gate-title">Masuk atau daftar</h2>
-        <p class="gate-subtitle">Progres belajar, skor tryout, dan catatan Error Log otomatis tersinkron di HP, iPad, dan Laptop.</p>
+        <p class="gate-subtitle">Progres belajar, skor tryout, dan Catatan Salah otomatis tersinkron di HP, iPad, dan Laptop.</p>
 
         <div id="gateLoadingState" style="text-align:center;padding:28px 0;font-size:14px;color:var(--text-soft);">
           Memeriksa sesi login...
@@ -1928,8 +1928,8 @@
               <div class="quick-launch-grid">
                 <button type="button" class="quick-btn" data-goto="timer"><svg class="hi hi-sm"><use href="#hi-stopwatch"/></svg> Tryout CAT</button>
                 <button type="button" class="quick-btn" data-goto="resources"><svg class="hi hi-sm"><use href="#hi-graduation"/></svg> Rak Materi &amp; Kuis</button>
-                <button type="button" class="quick-btn" data-goto="evaluator"><svg class="hi hi-sm"><use href="#hi-chart-bar"/></svg> Capaian &amp; Error Log</button>
-                <button type="button" class="quick-btn" data-goto="evaluator"><svg class="hi hi-sm"><use href="#hi-chart-bar"/></svg> Catat Error Log</button>
+                <button type="button" class="quick-btn" data-goto="evaluator"><svg class="hi hi-sm"><use href="#hi-chart-bar"/></svg> Capaian &amp; Catatan Salah</button>
+                <button type="button" class="quick-btn" data-goto="evaluator"><svg class="hi hi-sm"><use href="#hi-chart-bar"/></svg> Tulis Catatan Salah</button>
               </div>
             </div>
           </div>
@@ -2000,7 +2000,7 @@
               <div class="kpi-meta" id="kpiLastScoreStatus">Belum ada skor tersimpan</div>
             </div>
             <div class="card kpi-card">
-              <div class="kpi-label">Error Log Aktif</div>
+              <div class="kpi-label">Catatan Salah Aktif</div>
               <div class="kpi-value" id="kpiOpenErrors">0</div>
               <div class="kpi-meta" id="kpiErrorMeta">Belum ada catatan error</div>
             </div>
@@ -2176,7 +2176,7 @@
               <button type="button" class="seg-btn active" data-to-page="tryout">🏆 Tryout (47 Paket)</button>
               <button type="button" class="seg-btn" data-to-page="stopwatch">⏱️ Timer Latihan PDF/Buku</button>
             </div>
-            <span class="muted-sm">Soal salah di TO otomatis masuk Error Log &amp; Riwayat Tryout</span>
+            <span class="muted-sm">Soal salah di TO otomatis masuk Catatan Salah &amp; Riwayat Tryout</span>
           </div>
 
           <!-- Sub-View 1 (Default): Uji Coba TO Interaktif -->
@@ -2370,7 +2370,7 @@
             <div class="card">
               <div class="card-head">
                 <div>
-                  <h3>Error Log Otomatis Pasca-Tryout</h3>
+                  <h3>Catatan Salah Otomatis Pasca-Tryout</h3>
                   <p>Terisi otomatis setiap kali ada jawaban salah di Tryout (TO) atau Kuis dalam web</p>
                 </div>
                 <button type="button" class="btn btn-ghost btn-xs" id="toggleManualErrBtn">+ Catat Manual</button>
@@ -2460,7 +2460,7 @@
             <div class="card kpi-card">
               <div class="kpi-label">Rata-rata Progres 5 Fase</div>
               <div class="kpi-value" id="admAvgPhase">0%</div>
-              <div class="kpi-meta" id="admTotalErrors">Total catatan Error Log: 0</div>
+              <div class="kpi-meta" id="admTotalErrors">Total Catatan Salah: 0</div>
             </div>
           </div>
 
@@ -2501,7 +2501,7 @@
             <div class="card-head">
               <div>
                 <h3>Audit Log Aktivitas (100 Terbaru)</h3>
-                <p>Rekam jejak pendaftaran, login, simpan tryout, error log, dan perubahan admin</p>
+                <p>Rekam jejak pendaftaran, login, simpan tryout, catatan salah, dan perubahan admin</p>
               </div>
               <select id="adminLogFilter" style="padding:8px 11px;border-radius:10px;border:1px solid var(--border);background:var(--surface-2);font-size:12.5px;font-weight:600;">
                 <option value="all">Semua Aktivitas</option>
@@ -2767,7 +2767,7 @@
         <h3 id="backupModalTitle">Backup &amp; Sinkronisasi Data</h3>
         <button type="button" class="icon-btn" id="closeBackupModal" aria-label="Tutup">✕</button>
       </div>
-      <p class="muted-sm" style="margin-bottom:14px;">Semua progres fase, checklist harian, link custom, riwayat skor, dan error log tersimpan otomatis di browser ini. Gunakan ekspor/impor untuk memindahkan data antara laptop dan HP.</p>
+      <p class="muted-sm" style="margin-bottom:14px;">Semua progres fase, checklist harian, link custom, riwayat skor, dan catatan salah tersimpan otomatis di browser ini. Gunakan ekspor/impor untuk memindahkan data antara laptop dan HP.</p>
       <div class="backup-actions">
         <button type="button" class="btn btn-primary btn-block" id="exportDataBtn">⬇️ Unduh Backup (.json)</button>
         <label class="btn btn-ghost btn-block file-btn">
@@ -2861,7 +2861,7 @@
               { id: 'f3-1', text: 'Drilling soal TWK (fokus penalaran implementasi Pancasila & UUD 1945)' },
               { id: 'f3-2', text: 'Drilling soal TIU (Verbal, Numerik berhitung cepat, Figural)' },
               { id: 'f3-3', text: 'Drilling soal TKP (biasakan baca cepat & pilih opsi solusi paling berdampak)' },
-              { id: 'f3-4', text: 'Kerjakan folder Update Soal & catat setiap kesalahan di Error Log' }
+              { id: 'f3-4', text: 'Kerjakan folder Update Soal & catat setiap kesalahan di Catatan Salah' }
             ]
           },
           {
@@ -2889,12 +2889,12 @@
             ]
           },
           {
-            id: 'fase-5', number: 5, title: 'Evaluasi Error Log & Pemantapan',
+            id: 'fase-5', number: 5, title: 'Evaluasi Catatan Salah & Pemantapan',
             subtitle: 'Tutup celah kelemahan, bedah Soal 2026 & jaga performa', duration: 'H-14 s.d. H-1',
             guide: {
-              summary: 'Dua minggu terakhir adalah fase pematangan: tutup pola kesalahan yang berulang dari Error Log dan jaga stamina mental.',
+              summary: 'Dua minggu terakhir adalah fase pematangan: tutup pola kesalahan yang berulang dari Catatan Salah dan jaga stamina mental.',
               points: [
-                '<strong>Audit Error Log:</strong> Cek penyebab salah tersering (kurang teliti, kehabisan waktu, atau konsep lemah). Ulangi hanya materi yang masih berstatus <em>Perlu Review</em>.',
+                '<strong>Audit Catatan Salah:</strong> Cek penyebab salah tersering (kurang teliti, kehabisan waktu, atau konsep lemah). Ulangi hanya materi yang masih berstatus <em>Perlu Review</em>.',
                 '<strong>Latihan Paket Prediksi & Campuran:</strong> Kerjakan folder Soal-soal 2026 dan Soal Campuran untuk menjaga ketajaman perpindahan konteks TWK–TIU–TKP.',
                 '<strong>H-2 s.d. H-1 (Tapering):</strong> Kurangi belajar berat, cukup review ringan Flashcard UUD 1945 & Sinonim–Antonim, siapkan kartu ujian + KTP asli, dan tidur cukup.'
               ],
@@ -2902,12 +2902,12 @@
                 { label: '📁 Soal-soal 2026 ↗', url: 'https://drive.google.com/drive/folders/1nbXbWIZuGHuSdGVuiZLHAiUfzH-BTB7U' },
                 { label: '📁 Soal Campuran ↗', url: 'https://drive.google.com/drive/folders/1RyEfiVVw8pmjfNqYIP4IV_KygTNiRIeC' },
                 { label: '🃏 Review Flashcard', tab: 'study', studyMode: 'flashcards' },
-                { label: '📝 Buka Error Log', tab: 'evaluator' }
+                { label: '📝 Buka Catatan Salah', tab: 'evaluator' }
               ]
             },
             tasks: [
               { id: 'f5-1', text: 'Tuntaskan folder Soal Campuran & Soal-soal 2026' },
-              { id: 'f5-2', text: 'Review ulang seluruh item Error Log sampai status "Sudah Dikuasai"' },
+              { id: 'f5-2', text: 'Review ulang seluruh item Catatan Salah sampai status "Sudah Dikuasai"' },
               { id: 'f5-3', text: 'Ulangi Flashcard UUD 1945, Bhinneka Tunggal Ika, dan Sinonim–Antonim' },
               { id: 'f5-4', text: 'Simulasi final + istirahat cukup & siapkan dokumen ujian H-1' }
             ]
@@ -2917,7 +2917,7 @@
           { id: 'd-1', text: 'Pemanasan 10 flashcard Sinonim–Antonim / UUD 1945 (10–15 mnt)', tag: 'Pagi', tab: 'study', studyMode: 'flashcards', cta: '🃏 Buka Flashcard →' },
           { id: 'd-2', text: 'Baca 1 topik Rak Materi SKD & Cheatsheet (25–30 mnt)', tag: 'Materi', tab: 'resources', cta: '📚 Buka Materi →' },
           { id: 'd-3', text: 'Latihan 1 sesi Tryout CAT 110 Soal (40–100 mnt)', tag: 'Latihan', tab: 'timer', cta: '🏆 Mulai Tryout →' },
-          { id: 'd-4', text: 'Evaluasi minimal 3 temuan salah di Error Log & pahami konsepnya (15 mnt)', tag: 'Evaluasi', tab: 'evaluator', cta: '📝 Cek Error Log →' }
+          { id: 'd-4', text: 'Evaluasi minimal 3 temuan salah di Catatan Salah & pahami konsepnya (15 mnt)', tag: 'Evaluasi', tab: 'evaluator', cta: '📝 Cek Catatan Salah →' }
         ],
         // Kisi-kisi Resmi SKD CPNS (Kep. MenPAN-RB No. 678/2026) + Integrasi Cheatsheet SKD 50 Lembar & Kuis Review
         update2026AnnouncementTopic: {
@@ -4182,7 +4182,7 @@
         resources: { title: 'Rak Materi & Kuis SKD', sub: '21 kisi-kisi resmi SKD 2026, ringkasan, ebook TWK, kuis per topik & 18 flashcard' },
         study: { title: 'Ringkasan, Flashcard & Kuis', sub: 'Bhinneka Tunggal Ika, Sistematika UUD 1945 & Sinonim–Antonim TIU' },
         timer: { title: 'Tryout CAT CPNS', sub: 'Kerjakan 47 paket Tryout 110 soal langsung di web atau gunakan Timer Latihan PDF/Buku' },
-        evaluator: { title: 'Capaian, Streak & Evaluasi', sub: 'Level XP, lencana capaian, target streak, kalkulator PG & error log' },
+        evaluator: { title: 'Capaian, Streak & Evaluasi', sub: 'Level XP, lencana capaian, target streak, kalkulator PG & catatan salah' },
         admin: { title: 'Admin Panel & Audit', sub: 'Statistik pengguna, progres belajar & rekam jejak aktivitas Cloudflare D1' }
       };
 
@@ -4504,7 +4504,7 @@
           { icon: '📚', title: 'Kuasai Kisi-Kisi', desc: 'Tandai min. 5 pembahasan SKD', ok: kisiDone >= 5 },
           { icon: '🎯', title: 'Lolos Passing Grade', desc: 'Catat min. 1 tryout Lolos PG', ok: passedTo >= 1 },
           { icon: '🏆', title: 'Skor Aman 400+', desc: 'Tembus total skor tryout ≥ 400', ok: bestTo >= 400 },
-          { icon: '🛡️', title: 'Anti-Salah', desc: 'Kuasai min. 3 item Error Log', ok: resolvedErr >= 3 }
+          { icon: '🛡️', title: 'Anti-Salah', desc: 'Kuasai min. 3 item Catatan Salah', ok: resolvedErr >= 3 }
         ];
         const grid = document.getElementById('achievementsGrid');
         if (grid) {
@@ -4621,7 +4621,7 @@
         document.getElementById('admTotalTryouts').textContent = s.totalTryouts || 0;
         document.getElementById('admPassedRate').textContent = `Lolos PG: ${s.totalPassed || 0} • Rata-rata skor maks: ${s.avgBestScore || 0}`;
         document.getElementById('admAvgPhase').textContent = `${s.avgPhasePct || 0}%`;
-        document.getElementById('admTotalErrors').textContent = `Total catatan Error Log: ${s.totalErrors || 0}`;
+        document.getElementById('admTotalErrors').textContent = `Total Catatan Salah: ${s.totalErrors || 0}`;
 
         // Render Users Table
         const q = (document.getElementById('adminUserSearch').value || '').trim().toLowerCase();
@@ -5095,7 +5095,7 @@
           'd-1': { tab: 'resources', studyMode: 'flashcards', cta: '🃏 Flashcard →' },
           'd-2': { tab: 'resources', cta: '📚 Materi →' },
           'd-3': { tab: 'timer', cta: '🏆 Mulai TO →' },
-          'd-4': { tab: 'evaluator', cta: '📝 Error Log →' }
+          'd-4': { tab: 'evaluator', cta: '📝 Catatan Salah →' }
         };
         document.getElementById('todayDateLabel').textContent = new Date().toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
         document.getElementById('dailyChecklistContainer').innerHTML = state.dailyItems.map(item => {
@@ -5351,7 +5351,7 @@
                   ${isAns ? `
                     <div class="mini-exp">
                       <strong>${isCorrect ? '✓ Benar!' : '✗ Kurang Tepat.'}</strong> ${escapeHtml(q.exp)}
-                      ${!isCorrect ? `<div style="margin-top:8px;"><button type="button" class="btn btn-ghost btn-xs" data-mq-log="${idx}">📝 Catat ke Error Log</button></div>` : ''}
+                      ${!isCorrect ? `<div style="margin-top:8px;"><button type="button" class="btn btn-ghost btn-xs" data-mq-log="${idx}">📝 Simpan ke Catatan Salah</button></div>` : ''}
                     </div>
                   ` : ''}
                 </div>
@@ -5517,7 +5517,7 @@
             <div style="text-align:center;padding:18px 10px;">
               <div style="font-size:38px;margin-bottom:6px;">${pct >= 80 ? '🏆' : pct >= 60 ? '🎯' : '💪'}</div>
               <h3>Kuis Flashcard Selesai!</h3>
-              <p class="muted-sm" style="margin:6px 0 16px;">Skor kamu: <strong>${st.score} / ${st.items.length} benar (${pct}%)</strong> • Kartu benar otomatis ditandai dikuasai &amp; kartu salah masuk Error Log.</p>
+              <p class="muted-sm" style="margin:6px 0 16px;">Skor kamu: <strong>${st.score} / ${st.items.length} benar (${pct}%)</strong> • Kartu benar otomatis ditandai dikuasai &amp; kartu salah masuk Catatan Salah.</p>
               <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
                 <button type="button" class="btn btn-primary btn-sm" id="fcQuizRestartBtn">🔁 Kuis 10 Soal Acak Lagi</button>
                 <button type="button" class="btn btn-ghost btn-sm" id="fcQuizBackCardsBtn">🃏 Kembali ke Mode Kartu</button>
@@ -5547,7 +5547,7 @@
           </div>
           ${isAns ? `
             <div class="mini-exp" style="margin-top:12px;">
-              <strong>${isCorrect ? '✓ Tepat! (+Dikuasai)' : '✗ Belum tepat (Dicatat ke Error Log).'}</strong><br>
+              <strong>${isCorrect ? '✓ Tepat! (+Dikuasai)' : '✗ Belum tepat (Masuk Catatan Salah).'}</strong><br>
               ${escapeHtml(cur.card.back).replace(/\n/g, '<br>')}
             </div>
             <div class="quiz-footer" style="margin-top:14px;">
@@ -5580,7 +5580,7 @@
           </div>
           <div class="quiz-explain" id="quizExplain" hidden></div>
           <div class="quiz-footer">
-            <button type="button" class="btn btn-ghost btn-sm" id="quizLogErrBtn" hidden>📝 Catat ke Error Log</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="quizLogErrBtn" hidden>📝 Simpan ke Catatan Salah</button>
             <div class="spacer"></div>
             <button type="button" class="btn btn-primary" id="quizNextBtn" hidden>${quizIndex + 1 < quizList.length ? 'Soal Berikutnya →' : 'Lihat Hasil →'}</button>
           </div>
@@ -5779,8 +5779,8 @@
         renderDashboard();
         renderTryout();
         showToast(autoByTime
-          ? `Waktu 100 menit habis! Skor Total: ${total}/550 • ${autoLoggedCnt} soal masuk Error Log.`
-          : `Simulasi CAT selesai! Skor Total: ${total}/550 • ${autoLoggedCnt} soal masuk Error Log.`
+          ? `Waktu 100 menit habis! Skor Total: ${total}/550 • ${autoLoggedCnt} soal masuk Catatan Salah.`
+          : `Simulasi CAT selesai! Skor Total: ${total}/550 • ${autoLoggedCnt} soal masuk Catatan Salah.`
         );
       }
 
@@ -5878,10 +5878,10 @@
               <div class="card-head">
                 <div>
                   <h3>${r.passed ? '🎉 LULUS PASSING GRADE!' : '📊 HASIL SIMULASI CAT'} — ${escapeHtml(activeTo.pkg.title)}</h3>
-                  <p>Skor Total <strong>${r.total} / 550</strong> • Optimal ${r.correctCnt}/${r.totalQ} soal • <strong>${r.autoLoggedCnt} soal masuk Error Log</strong></p>
+                  <p>Skor Total <strong>${r.total} / 550</strong> • Optimal ${r.correctCnt}/${r.totalQ} soal • <strong>${r.autoLoggedCnt} soal masuk Catatan Salah</strong></p>
                 </div>
                 <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                  <button type="button" class="btn btn-primary btn-sm" id="toGoErrorLogBtn">📝 Lihat Error Log →</button>
+                  <button type="button" class="btn btn-primary btn-sm" id="toGoErrorLogBtn">📝 Lihat Catatan Salah →</button>
                   <button type="button" class="btn btn-ghost btn-sm" id="toBackListBtn">← Pilih Paket Lain</button>
                 </div>
               </div>
@@ -6210,7 +6210,7 @@
         const fSub = document.getElementById('errFilterSubtes').value, fStat = document.getElementById('errFilterStatus').value;
         const statsEl = document.getElementById('errorStatsBox');
         if (!state.errorLogs.length) {
-          statsEl.innerHTML = `<strong>Analitik Error Log:</strong> Belum ada catatan kesalahan. Setelah tryout, catat penyebab salahmu di form atas.`;
+          statsEl.innerHTML = `<strong>Ringkasan Catatan Salah:</strong> Belum ada catatan kesalahan. Setelah tryout, soal salah otomatis tercatat atau tulis penyebab salahmu di form atas.`;
         } else {
           const cc = {}, sc = { TWK: 0, TIU: 0, TKP: 0 };
           state.errorLogs.forEach(e => { cc[e.cause] = (cc[e.cause] || 0) + 1; if (sc[e.subtes] !== undefined) sc[e.subtes]++; });
@@ -6219,7 +6219,7 @@
         }
         const filtered = state.errorLogs.filter(e => (fSub === 'all' || e.subtes === fSub) && (fStat === 'all' || (fStat === 'open' ? !e.resolved : e.resolved)));
         const listEl = document.getElementById('errorLogList');
-        if (!filtered.length) { listEl.innerHTML = `<p class="muted-sm">Tidak ada item Error Log pada filter ini.</p>`; return; }
+        if (!filtered.length) { listEl.innerHTML = `<p class="muted-sm">Tidak ada item Catatan Salah pada filter ini.</p>`; return; }
         listEl.innerHTML = filtered.map(e => `
           <div class="err-item ${e.resolved ? 'resolved' : ''}">
             <div class="err-top">
@@ -6505,7 +6505,7 @@
             const q = qsList[idx] || null;
             if (q && opt !== q.answer) {
               const added = autoLogError(s.subtes === 'UPDATE 2026' ? 'TWK' : s.subtes, `${s.title} (${s.sheets || 'Kisi-Kisi'})`, q.exp, 'Belum Paham Konsep', 'Kuis Materi');
-              if (added) showToast('Soal salah otomatis dicatat ke Error Log!');
+              if (added) showToast('Soal salah otomatis masuk ke Catatan Salah!');
             }
             renderTopicModalBody();
             return;
@@ -6520,8 +6520,8 @@
                 topic: `${s.title} (${s.sheets || 'Kisi-Kisi'})`, fix: q.exp, resolved: false, date: todayStr()
               });
               saveState(); renderErrorLogs(); renderDashboard();
-              logBtn.disabled = true; logBtn.textContent = '✓ Tersimpan di Error Log';
-              showToast('Ditambahkan ke Error Log!');
+              logBtn.disabled = true; logBtn.textContent = '✓ Tersimpan di Catatan Salah';
+              showToast('Ditambahkan ke Catatan Salah!');
             }
             return;
           }
@@ -6680,7 +6680,7 @@
           });
           saveState('ADD_ERROR_LOG', `[${errSubVal}] ${errTopicVal} (${errCauseVal})`);
           document.getElementById('errTopic').value = ''; document.getElementById('errFix').value = '';
-          renderErrorLogs(); renderDashboard(); showToast('Catatan Error Log tersimpan!');
+          renderErrorLogs(); renderDashboard(); showToast('Catatan Salah tersimpan!');
         });
         document.getElementById('errFilterSubtes').addEventListener('change', renderErrorLogs);
         document.getElementById('errFilterStatus').addEventListener('change', renderErrorLogs);
