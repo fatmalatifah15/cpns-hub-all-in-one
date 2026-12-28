@@ -1791,7 +1791,7 @@
             <div>
               <span class="kisi-banner-eyebrow">📋 DASAR SURAT KEP. MENPAN-RB NO. 678 TAHUN 2026</span>
               <h2>Rak Materi &amp; Kuis SKD CPNS</h2>
-              <p>21 kisi-kisi resmi lengkap dengan ringkasan materi, cheatsheet, ebook TWK, kuis per topik, serta 37 flashcard hafalan cepat.</p>
+              <p>21 kisi-kisi resmi lengkap dengan ringkasan materi, cheatsheet, ebook TWK, kuis per topik, serta 67 flashcard hafalan cepat.</p>
             </div>
             <div class="kisi-progress-box">
               <strong id="kisiMasteredCount">0 / 21</strong>
@@ -1802,15 +1802,15 @@
           <div class="study-mode-bar" style="margin-bottom:14px;">
             <div class="segmented" id="resModeSwitch">
               <button type="button" class="seg-btn active" data-res-mode="topics">📚 21 Topik Materi &amp; Kuis</button>
-              <button type="button" class="seg-btn" data-res-mode="flashcards">🃏 Flashcard Cepat (37)</button>
+              <button type="button" class="seg-btn" data-res-mode="flashcards">🃏 Flashcard Cepat (67)</button>
             </div>
             <div class="topic-select-wrap" id="resFcFilterWrap" hidden>
               <label for="studyTopicFilter" class="sr-only">Filter Topik Flashcard</label>
               <select id="studyTopicFilter">
-                <option value="all">Semua 37 Flashcard</option>
-                <option value="pasal-uud">⚖️ Hafalan Pasal UUD 1945 (20)</option>
-                <option value="uud-1945">📜 Sistematika UUD 1945 (6)</option>
-                <option value="sinonim-antonim">🔤 Sinonim &amp; Antonim (11)</option>
+                <option value="all">Semua 67 Flashcard</option>
+                <option value="pasal-uud">⚖️ Hafalan Pasal UUD 1945 (35)</option>
+                <option value="uud-1945">📜 Sistematika UUD 1945 (12)</option>
+                <option value="sinonim-antonim">🔤 Sinonim &amp; Antonim (20)</option>
               </select>
             </div>
           </div>
@@ -1838,7 +1838,7 @@
             <div class="card flashcard-shell">
               <div class="fc-header">
                 <span class="badge-soft" id="fcTopicBadge">Topik</span>
-                <span class="fc-counter" id="fcCounter">1 / 37</span>
+                <span class="fc-counter" id="fcCounter">1 / 67</span>
                 <span class="fc-mastered-count" id="fcMasteredCount">Dikuasai: 0</span>
               </div>
               <div class="fc-stage" id="fcStage" tabindex="0" role="button" aria-label="Klik untuk membalik kartu">
@@ -3706,35 +3706,56 @@
           }
         ],
         flashcards: [
-          // ---- HAFALAN PASAL UUD 1945 (20 Kartu — Tepat 1 Pasal & 1 Ayat per Kartu) ----
-          { id: 'fc-p1a1', topic: 'pasal-uud', front: 'Isi Pasal 1 ayat (1) UUD 1945?', back: 'Negara Indonesia ialah Negara Kesatuan, yang berbentuk Republik.' },
-          { id: 'fc-p1a2', topic: 'pasal-uud', front: 'Isi Pasal 1 ayat (2) UUD 1945?', back: 'Kedaulatan berada di tangan rakyat dan dilaksanakan menurut Undang-Undang Dasar.' },
-          { id: 'fc-p1a3', topic: 'pasal-uud', front: 'Isi Pasal 1 ayat (3) UUD 1945?', back: 'Negara Indonesia adalah negara hukum.' },
-          { id: 'fc-p14a1', topic: 'pasal-uud', front: 'Isi Pasal 14 ayat (1) UUD 1945?', back: 'Presiden memberi grasi dan rehabilitasi dengan memperhatikan pertimbangan Mahkamah Agung (MA).' },
-          { id: 'fc-p14a2', topic: 'pasal-uud', front: 'Isi Pasal 14 ayat (2) UUD 1945?', back: 'Presiden memberi amnesti dan abolisi dengan memperhatikan pertimbangan DPR.' },
-          { id: 'fc-p24aa1', topic: 'pasal-uud', front: 'Isi Pasal 24A ayat (1) UUD 1945?', back: 'Mahkamah Agung (MA) berwenang mengadili pada tingkat kasasi dan menguji peraturan perundang-undangan di bawah undang-undang terhadap undang-undang.' },
-          { id: 'fc-p24ca1', topic: 'pasal-uud', front: 'Isi Pasal 24C ayat (1) UUD 1945?', back: 'Mahkamah Konstitusi (MK) berwenang menguji UU terhadap UUD, memutus sengketa lembaga negara, pembubaran parpol, dan perselisihan hasil pemilu.' },
-          { id: 'fc-p27a1', topic: 'pasal-uud', front: 'Isi Pasal 27 ayat (1) UUD 1945?', back: 'Segala warga negara bersamaan kedudukannya di dalam hukum dan pemerintahan dan wajib menjunjung hukum dan pemerintahan itu dengan tidak ada kecualinya.' },
-          { id: 'fc-p27a2', topic: 'pasal-uud', front: 'Isi Pasal 27 ayat (2) UUD 1945?', back: 'Tiap-tiap warga negara berhak atas pekerjaan dan penghidupan yang layak bagi kemanusiaan.' },
-          { id: 'fc-p27a3', topic: 'pasal-uud', front: 'Isi Pasal 27 ayat (3) UUD 1945?', back: 'Setiap warga negara berhak dan wajib ikut serta dalam upaya pembelaan negara.' },
-          { id: 'fc-p28ia1', topic: 'pasal-uud', front: 'Isi Pasal 28I ayat (1) UUD 1945?', back: '7 hak non-derogable rights yang tidak dapat dikurangi dalam keadaan apa pun: hak hidup, tidak disiksa, merdeka pikiran & hati nurani, beragama, tidak diperbudak, diakui pribadi di hadapan hukum, dan tidak dituntut hukum surut.' },
-          { id: 'fc-p28ja2', topic: 'pasal-uud', front: 'Isi Pasal 28J ayat (2) UUD 1945?', back: 'Setiap orang wajib tunduk kepada pembatasan yang ditetapkan dengan UU demi menghormati hak orang lain, moral, nilai agama, keamanan, dan ketertiban umum.' },
-          { id: 'fc-p29a1', topic: 'pasal-uud', front: 'Isi Pasal 29 ayat (1) UUD 1945?', back: 'Negara berdasar atas Ketuhanan Yang Maha Esa.' },
-          { id: 'fc-p29a2', topic: 'pasal-uud', front: 'Isi Pasal 29 ayat (2) UUD 1945?', back: 'Negara menjamin kemerdekaan tiap-tiap penduduk untuk memeluk agamanya masing-masing dan untuk beribadat menurut agamanya dan kepercayaannya itu.' },
-          { id: 'fc-p30a1', topic: 'pasal-uud', front: 'Isi Pasal 30 ayat (1) UUD 1945?', back: 'Tiap-tiap warga negara berhak dan wajib ikut serta dalam usaha pertahanan dan keamanan negara.' },
-          { id: 'fc-p31a4', topic: 'pasal-uud', front: 'Isi Pasal 31 ayat (4) UUD 1945?', back: 'Negara memprioritaskan anggaran pendidikan sekurang-kurangnya 20% dari APBN serta dari APBD.' },
-          { id: 'fc-p33a3', topic: 'pasal-uud', front: 'Isi Pasal 33 ayat (3) UUD 1945?', back: 'Bumi dan air dan kekayaan alam yang terkandung di dalamnya dikuasai oleh negara dan dipergunakan untuk sebesar-besar kemakmuran rakyat.' },
-          { id: 'fc-p34a1', topic: 'pasal-uud', front: 'Isi Pasal 34 ayat (1) UUD 1945?', back: 'Fakir miskin dan anak-anak yang terlantar dipelihara oleh negara.' },
-          { id: 'fc-p36a', topic: 'pasal-uud', front: 'Isi Pasal 36A UUD 1945?', back: 'Lambang Negara ialah Garuda Pancasila dengan semboyan Bhinneka Tunggal Ika.' },
-          { id: 'fc-p37a5', topic: 'pasal-uud', front: 'Isi Pasal 37 ayat (5) UUD 1945?', back: 'Khusus mengenai bentuk Negara Kesatuan Republik Indonesia tidak dapat dilakukan perubahan.' },
-          // ---- SISTEMATIKA UUD 1945 (6 Kartu) ----
-          { id: 'fc-9', topic: 'uud-1945', front: 'Bagaimana sistematika UUD 1945 SETELAH 4 kali Amandemen?', back: 'Pembukaan (tetap 4 alinea) + Pasal-Pasal (21 Bab, 73 Pasal, 170 Ayat, 3 Pasal Aturan Peralihan, 2 Pasal Aturan Tambahan). Bagian Penjelasan DIHAPUS.' },
-          { id: 'fc-s2', topic: 'uud-1945', front: 'Bagaimana sistematika UUD 1945 SEBELUM Amandemen?', back: 'Pembukaan (4 alinea), Batang Tubuh (16 Bab, 37 Pasal, 49 Ayat, 4 Pasal Aturan Peralihan, 2 Ayat Aturan Tambahan), dan Penjelasan.' },
-          { id: 'fc-s3', topic: 'uud-1945', front: 'Sebutkan tanggal pengesahan 4 kali Amandemen UUD 1945!', back: 'Amandemen I: 19 Okt 1999\nAmandemen II: 18 Ags 2000\nAmandemen III: 9 Nov 2001\nAmandemen IV: 10 Ags 2002.' },
-          { id: 'fc-s4', topic: 'uud-1945', front: 'Apa makna masing-masing 4 Alinea Pembukaan UUD 1945?', back: 'Alinea I: Alasan merdeka & anti penjajahan.\nAlinea II: Perjuangan & cita-cita merdeka, bersatu, berdaulat, adil, makmur.\nAlinea III: Pernyataan merdeka atas rahmat Tuhan.\nAlinea IV: Tujuan negara, bentuk republik & rumusan Pancasila.' },
-          { id: 'fc-11', topic: 'uud-1945', front: 'Sebutkan 5 Pasal UUD 1945 yang TIDAK PERNAH diamandemen!', back: 'Pasal 4, Pasal 10, Pasal 12, Pasal 29, dan Pasal 35.' },
-          { id: 'fc-s6', topic: 'uud-1945', front: 'Sebutkan 5 Periode Sejarah Keberlakuan Konstitusi di Indonesia!', back: '1. UUD 1945 (18 Ags 1945–27 Des 1949)\n2. Konstitusi RIS (27 Des 1949–17 Ags 1950)\n3. UUDS 1950 (17 Ags 1950–5 Jul 1959)\n4. UUD 1945 Orla/Orba (5 Jul 1959–1999)\n5. UUD NRI 1945 Amandemen (1999–sekarang).' },
-          // ---- SINONIM & ANTONIM (11 Kartu — 1 Kata per Kartu) ----
+          // ---- HAFALAN PASAL UUD 1945 (35 Kartu — Tepat 1 Pasal & 1 Ayat per Kartu) ----
+          { id: 'fc-p1a1', topic: 'pasal-uud', front: 'Isi Pasal 1 ayat (1) UUD 1945 adalah...', back: 'Negara Indonesia ialah Negara Kesatuan, yang berbentuk Republik.' },
+          { id: 'fc-p1a2', topic: 'pasal-uud', front: 'Isi Pasal 1 ayat (2) UUD 1945 adalah...', back: 'Kedaulatan berada di tangan rakyat dan dilaksanakan menurut Undang-Undang Dasar.' },
+          { id: 'fc-p1a3', topic: 'pasal-uud', front: 'Isi Pasal 1 ayat (3) UUD 1945 adalah...', back: 'Negara Indonesia adalah negara hukum.' },
+          { id: 'fc-p4a1', topic: 'pasal-uud', front: 'Isi Pasal 4 ayat (1) UUD 1945 adalah...', back: 'Presiden Republik Indonesia memegang kekuasaan pemerintahan menurut Undang-Undang Dasar.' },
+          { id: 'fc-p7', topic: 'pasal-uud', front: 'Isi Pasal 7 UUD 1945 adalah...', back: 'Presiden dan Wakil Presiden memegang jabatan selama 5 tahun, dan sesudahnya dapat dipilih kembali dalam jabatan yang sama hanya untuk 1 kali masa jabatan.' },
+          { id: 'fc-p7a', topic: 'pasal-uud', front: 'Isi Pasal 7A UUD 1945 adalah...', back: 'Presiden dan/atau Wakil Presiden dapat diberhentikan oleh MPR atas usul DPR jika terbukti pengkhianatan negara, korupsi, penyuapan, tindak pidana berat, perbuatan tercela, atau tidak lagi memenuhi syarat.' },
+          { id: 'fc-p8a3', topic: 'pasal-uud', front: 'Isi Pasal 8 ayat (3) UUD 1945 adalah...', back: 'Jika Presiden dan Wakil Presiden mangkat/berhenti bersamaan, pelaksana tugas kepresidenan adalah Menlu, Mendagri, dan Menhan secara bersama-sama.' },
+          { id: 'fc-p10', topic: 'pasal-uud', front: 'Isi Pasal 10 UUD 1945 adalah...', back: 'Presiden memegang kekuasaan yang tertinggi atas Angkatan Darat, Angkatan Laut, dan Angkatan Udara.' },
+          { id: 'fc-p12', topic: 'pasal-uud', front: 'Isi Pasal 12 UUD 1945 adalah...', back: 'Presiden menyatakan keadaan bahaya. Syarat-syarat dan akibatnya keadaan bahaya ditetapkan dengan undang-undang.' },
+          { id: 'fc-p14a1', topic: 'pasal-uud', front: 'Isi Pasal 14 ayat (1) UUD 1945 adalah...', back: 'Presiden memberi grasi dan rehabilitasi dengan memperhatikan pertimbangan Mahkamah Agung (MA).' },
+          { id: 'fc-p14a2', topic: 'pasal-uud', front: 'Isi Pasal 14 ayat (2) UUD 1945 adalah...', back: 'Presiden memberi amnesti dan abolisi dengan memperhatikan pertimbangan Dewan Perwakilan Rakyat (DPR).' },
+          { id: 'fc-p18a1', topic: 'pasal-uud', front: 'Isi Pasal 18 ayat (1) UUD 1945 adalah...', back: 'NKRI dibagi atas daerah-daerah provinsi dan daerah provinsi itu dibagi atas kabupaten dan kota, yang tiap-tiapnya mempunyai pemerintahan daerah.' },
+          { id: 'fc-p20aa1', topic: 'pasal-uud', front: 'Isi Pasal 20A ayat (1) UUD 1945 adalah...', back: 'Dewan Perwakilan Rakyat (DPR) memiliki fungsi legislasi, fungsi anggaran, dan fungsi pengawasan.' },
+          { id: 'fc-p22da1', topic: 'pasal-uud', front: 'Isi Pasal 22D ayat (1) UUD 1945 adalah...', back: 'DPD dapat mengajukan kepada DPR RUU yang berkaitan dengan otonomi daerah, hubungan pusat & daerah, pemekaran daerah, pengelolaan SDA, dan perimbangan keuangan.' },
+          { id: 'fc-p23ea2', topic: 'pasal-uud', front: 'Isi Pasal 23E ayat (2) UUD 1945 adalah...', back: 'Hasil pemeriksaan keuangan negara oleh BPK diserahkan kepada DPR, DPD, dan DPRD sesuai dengan kewenangannya.' },
+          { id: 'fc-p24a1', topic: 'pasal-uud', front: 'Isi Pasal 24 ayat (1) UUD 1945 adalah...', back: 'Kekuasaan kehakiman merupakan kekuasaan yang merdeka untuk menyelenggarakan peradilan guna menegakkan hukum dan keadilan.' },
+          { id: 'fc-p24aa1', topic: 'pasal-uud', front: 'Isi Pasal 24A ayat (1) UUD 1945 adalah...', back: 'Mahkamah Agung (MA) berwenang mengadili tingkat kasasi dan menguji peraturan perundang-undangan di bawah undang-undang terhadap undang-undang.' },
+          { id: 'fc-p24ba1', topic: 'pasal-uud', front: 'Isi Pasal 24B ayat (1) UUD 1945 adalah...', back: 'Komisi Yudisial (KY) bersifat mandiri yang berwenang mengusulkan pengangkatan hakim agung serta menjaga kehormatan, keluhuran martabat, dan perilaku hakim.' },
+          { id: 'fc-p24ca1', topic: 'pasal-uud', front: 'Isi Pasal 24C ayat (1) UUD 1945 adalah...', back: 'Mahkamah Konstitusi (MK) berwenang menguji UU terhadap UUD, memutus sengketa lembaga negara, pembubaran parpol, dan perselisihan hasil pemilu.' },
+          { id: 'fc-p27a1', topic: 'pasal-uud', front: 'Isi Pasal 27 ayat (1) UUD 1945 adalah...', back: 'Segala warga negara bersamaan kedudukannya di dalam hukum dan pemerintahan dan wajib menjunjung hukum dan pemerintahan itu dengan tidak ada kecualinya.' },
+          { id: 'fc-p27a2', topic: 'pasal-uud', front: 'Isi Pasal 27 ayat (2) UUD 1945 adalah...', back: 'Tiap-tiap warga negara berhak atas pekerjaan dan penghidupan yang layak bagi kemanusiaan.' },
+          { id: 'fc-p27a3', topic: 'pasal-uud', front: 'Isi Pasal 27 ayat (3) UUD 1945 adalah...', back: 'Setiap warga negara berhak dan wajib ikut serta dalam upaya pembelaan negara.' },
+          { id: 'fc-p28ea3', topic: 'pasal-uud', front: 'Isi Pasal 28E ayat (3) UUD 1945 adalah...', back: 'Setiap orang berhak atas kebebasan berserikat, berkumpul, dan mengeluarkan pendapat.' },
+          { id: 'fc-p28ia1', topic: 'pasal-uud', front: 'Isi Pasal 28I ayat (1) UUD 1945 adalah...', back: '7 hak non-derogable rights: hak hidup, tidak disiksa, merdeka pikiran & hati nurani, beragama, tidak diperbudak, diakui pribadi di hadapan hukum, dan tidak dituntut hukum surut.' },
+          { id: 'fc-p28ja2', topic: 'pasal-uud', front: 'Isi Pasal 28J ayat (2) UUD 1945 adalah...', back: 'Setiap orang wajib tunduk kepada pembatasan yang ditetapkan dengan UU demi menghormati hak orang lain, moral, nilai agama, keamanan, dan ketertiban umum.' },
+          { id: 'fc-p29a1', topic: 'pasal-uud', front: 'Isi Pasal 29 ayat (1) UUD 1945 adalah...', back: 'Negara berdasar atas Ketuhanan Yang Maha Esa.' },
+          { id: 'fc-p29a2', topic: 'pasal-uud', front: 'Isi Pasal 29 ayat (2) UUD 1945 adalah...', back: 'Negara menjamin kemerdekaan tiap-tiap penduduk untuk memeluk agamanya masing-masing dan untuk beribadat menurut agamanya dan kepercayaannya itu.' },
+          { id: 'fc-p30a1', topic: 'pasal-uud', front: 'Isi Pasal 30 ayat (1) UUD 1945 adalah...', back: 'Tiap-tiap warga negara berhak dan wajib ikut serta dalam usaha pertahanan dan keamanan negara.' },
+          { id: 'fc-p31a4', topic: 'pasal-uud', front: 'Isi Pasal 31 ayat (4) UUD 1945 adalah...', back: 'Negara memprioritaskan anggaran pendidikan sekurang-kurangnya 20% dari APBN serta dari APBD.' },
+          { id: 'fc-p33a3', topic: 'pasal-uud', front: 'Isi Pasal 33 ayat (3) UUD 1945 adalah...', back: 'Bumi dan air dan kekayaan alam yang terkandung di dalamnya dikuasai oleh negara dan dipergunakan untuk sebesar-besar kemakmuran rakyat.' },
+          { id: 'fc-p34a1', topic: 'pasal-uud', front: 'Isi Pasal 34 ayat (1) UUD 1945 adalah...', back: 'Fakir miskin dan anak-anak yang terlantar dipelihara oleh negara.' },
+          { id: 'fc-p35', topic: 'pasal-uud', front: 'Isi Pasal 35 UUD 1945 adalah...', back: 'Bendera Negara Indonesia ialah Sang Merah Putih.' },
+          { id: 'fc-p36', topic: 'pasal-uud', front: 'Isi Pasal 36 UUD 1945 adalah...', back: 'Bahasa Negara ialah Bahasa Indonesia.' },
+          { id: 'fc-p36a', topic: 'pasal-uud', front: 'Isi Pasal 36A UUD 1945 adalah...', back: 'Lambang Negara ialah Garuda Pancasila dengan semboyan Bhinneka Tunggal Ika.' },
+          { id: 'fc-p37a5', topic: 'pasal-uud', front: 'Isi Pasal 37 ayat (5) UUD 1945 adalah...', back: 'Khusus mengenai bentuk Negara Kesatuan Republik Indonesia tidak dapat dilakukan perubahan.' },
+          // ---- SISTEMATIKA UUD 1945 (12 Kartu — 1 Fakta per Kartu) ----
+          { id: 'fc-s1', topic: 'uud-1945', front: 'Sistematika UUD 1945 SEBELUM Amandemen adalah...', back: 'Pembukaan (4 alinea), Batang Tubuh (16 Bab, 37 Pasal, 49 Ayat, 4 Pasal Aturan Peralihan, 2 Ayat Aturan Tambahan), dan Penjelasan.' },
+          { id: 'fc-s2', topic: 'uud-1945', front: 'Sistematika UUD 1945 SESUDAH 4 kali Amandemen adalah...', back: 'Pembukaan (4 alinea) dan Pasal-Pasal (21 Bab, 73 Pasal, 170 Ayat, 3 Pasal Aturan Peralihan, 2 Pasal Aturan Tambahan). Bagian Penjelasan DIHAPUS.' },
+          { id: 'fc-sa1', topic: 'uud-1945', front: 'Tanggal pengesahan Amandemen I UUD 1945 adalah...', back: '19 Oktober 1999 (fokus: pembatasan masa jabatan Presiden maks. 2 periode & penguatan DPR).' },
+          { id: 'fc-sa2', topic: 'uud-1945', front: 'Tanggal pengesahan Amandemen II UUD 1945 adalah...', back: '18 Agustus 2000 (fokus: Otonomi Daerah Ps. 18, HAM Ps. 28A–28J, Atribut Negara Ps. 36A–C).' },
+          { id: 'fc-sa3', topic: 'uud-1945', front: 'Tanggal pengesahan Amandemen III UUD 1945 adalah...', back: '9 November 2001 (fokus: Kedaulatan rakyat Ps. 1, DPD, Pemilu langsung, MK, KY, dan BPK).' },
+          { id: 'fc-sa4', topic: 'uud-1945', front: 'Tanggal pengesahan Amandemen IV UUD 1945 adalah...', back: '10 Agustus 2002 (fokus: penghapusan DPA, Pendidikan Ps. 31, Perekonomian Ps. 33–34, Perubahan UUD Ps. 37).' },
+          { id: 'fc-al1', topic: 'uud-1945', front: 'Makna Alinea I Pembukaan UUD 1945 adalah...', back: 'Alasan kemerdekaan dan sikap tegas anti penjajahan di atas dunia karena tidak sesuai dengan perikemanusiaan dan perikeadilan.' },
+          { id: 'fc-al2', topic: 'uud-1945', front: 'Makna Alinea II Pembukaan UUD 1945 adalah...', back: 'Proses perjuangan kemerdekaan serta cita-cita bangsa: negara Indonesia yang merdeka, bersatu, berdaulat, adil, dan makmur.' },
+          { id: 'fc-al3', topic: 'uud-1945', front: 'Makna Alinea III Pembukaan UUD 1945 adalah...', back: 'Pernyataan kemerdekaan bangsa Indonesia sekaligus pengakuan religius bahwa kemerdekaan adalah berkat rahmat Allah Yang Maha Kuasa.' },
+          { id: 'fc-al4', topic: 'uud-1945', front: 'Makna Alinea IV Pembukaan UUD 1945 adalah...', back: 'Memuat 4 tujuan negara, bentuk negara Republik berkedaulatan rakyat, serta rumusan resmi dasar negara Pancasila.' },
+          { id: 'fc-11', topic: 'uud-1945', front: '5 Pasal UUD 1945 yang TIDAK PERNAH diamandemen adalah...', back: 'Pasal 4, Pasal 10, Pasal 12, Pasal 29, dan Pasal 35.' },
+          { id: 'fc-s6', topic: 'uud-1945', front: 'Syarat kuorum perubahan UUD 1945 (Pasal 37) adalah...', back: 'Diusulkan min. 1/3 anggota MPR, sidang dihadiri min. 2/3 anggota MPR, dan disetujui 50% + 1 dari seluruh anggota MPR.' },
+          // ---- SINONIM & ANTONIM (20 Kartu — 1 Kata per Kartu) ----
           { id: 'fc-13', topic: 'sinonim-antonim', front: 'Sinonim & Antonim kata: EPIGON', back: 'Sinonim: Peniru / pengikut tanpa gagasan baru.\nAntonim: Pelopor / inovator / maestro.' },
           { id: 'fc-14', topic: 'sinonim-antonim', front: 'Sinonim & Antonim kata: EVOKASI', back: 'Sinonim: Penggugah rasa / daya bangkit emosi.\nAntonim: Apatis / mati rasa.' },
           { id: 'fc-15', topic: 'sinonim-antonim', front: 'Sinonim & Antonim kata: SPORADIS', back: 'Sinonim: Jarang / tidak menentu / kadang-kadang.\nAntonim: Rutin / sering / kontinu.' },
@@ -3744,8 +3765,17 @@
           { id: 'fc-19', topic: 'sinonim-antonim', front: 'Sinonim & Antonim kata: ANOMALI', back: 'Sinonim: Penyimpangan / tidak lazim / kelainan.\nAntonim: Normal / lazim / wajar.' },
           { id: 'fc-20', topic: 'sinonim-antonim', front: 'Sinonim & Antonim kata: EGALITER', back: 'Sinonim: Sederajat / setara / sama rata.\nAntonim: Elitis / diskriminatif / feodal.' },
           { id: 'fc-21', topic: 'sinonim-antonim', front: 'Sinonim & Antonim kata: PARADOKS', back: 'Sinonim: Bertentangan / kontradiksi / berlawanan.\nAntonim: Selaras / konsisten / sejalan.' },
-          { id: 'fc-22', topic: 'sinonim-antonim', front: 'Arti & Sinonim kata KBBI: MANGKUS', back: 'Sinonim: Efektif / manjur / berhasil guna.\nAntonim: Tidak efektif / gagal guna.' },
-          { id: 'fc-23', topic: 'sinonim-antonim', front: 'Arti & Sinonim kata KBBI: SANGKIL', back: 'Sinonim: Efisien / berdaya guna / tepat guna.\nAntonim: Boros / tidak efisien.' }
+          { id: 'fc-22', topic: 'sinonim-antonim', front: 'Sinonim & Antonim kata: MANGKUS', back: 'Sinonim: Efektif / manjur / berhasil guna.\nAntonim: Tidak efektif / gagal guna.' },
+          { id: 'fc-23', topic: 'sinonim-antonim', front: 'Sinonim & Antonim kata: SANGKIL', back: 'Sinonim: Efisien / berdaya guna / tepat guna.\nAntonim: Boros / tidak efisien.' },
+          { id: 'fc-24', topic: 'sinonim-antonim', front: 'Sinonim & Antonim kata: STAGNAN', back: 'Sinonim: Mandek / terhenti / macet.\nAntonim: Dinamis / berkembang / progresif.' },
+          { id: 'fc-25', topic: 'sinonim-antonim', front: 'Sinonim & Antonim kata: ABSOLUT', back: 'Sinonim: Mutlak / penuh / tidak terbatas.\nAntonim: Relatif / nisbi / terbatas.' },
+          { id: 'fc-26', topic: 'sinonim-antonim', front: 'Sinonim & Antonim kata: HETEROGEN', back: 'Sinonim: Beragam / beraneka / majemuk.\nAntonim: Homogen / seragam / sejenis.' },
+          { id: 'fc-27', topic: 'sinonim-antonim', front: 'Sinonim & Antonim kata: KOHESI', back: 'Sinonim: Daya lekat / keterpaduan / persatuan.\nAntonim: Friksi / perpecahan / dislokasi.' },
+          { id: 'fc-28', topic: 'sinonim-antonim', front: 'Sinonim & Antonim kata: MILITAN', back: 'Sinonim: Bersemangat tinggi / penuh gairah juang.\nAntonim: Pasif / apatis / lesu.' },
+          { id: 'fc-29', topic: 'sinonim-antonim', front: 'Sinonim & Antonim kata: GALAT', back: 'Sinonim: Keliru / cacat / kesalahan.\nAntonim: Benar / tepat / akurat.' },
+          { id: 'fc-30', topic: 'sinonim-antonim', front: 'Sinonim & Antonim kata: NISBAH', back: 'Sinonim: Perbandingan / rasio / proporsi.\nAntonim: Ketimpangan / ketidakselarasan.' },
+          { id: 'fc-31', topic: 'sinonim-antonim', front: 'Sinonim & Antonim kata: ELUSIF', back: 'Sinonim: Sulit dipahami / sukar ditangkap / samar.\nAntonim: Jelas / gamblang / eksplisit.' },
+          { id: 'fc-32', topic: 'sinonim-antonim', front: 'Sinonim & Antonim kata: BONAFIDE', back: 'Sinonim: Dapat dipercaya / jujur / kredibel.\nAntonim: Curang / meragukan / tidak tepercaya.' }
         ],
         quizQuestions: [
           { id: 'q-n1', topic: 'perubahan-2026', subtes: 'TIU', question: 'Berdasarkan Catatan Perubahan Materi SKD CPNS 2026 (KepmenPANRB 674/2026), dua materi TIU yang BARU muncul di daftar 2026 adalah...', options: ['Analogi Verbal dan Figural Ketidaksamaan', 'Penalaran Induktif dan Figural Penalaran Matriks', 'Sinonim–Antonim dan Geometri Ruang', 'Statistika Lanjut dan Figural Rotasi 3D'], answer: 1, explanation: 'Di SKD 2026, Penalaran Induktif dan Figural Penalaran Matriks masuk sebagai materi baru, sementara Analogi Verbal dan Figural Ketidaksamaan tidak lagi tercantum.' },
