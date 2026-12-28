@@ -299,6 +299,7 @@ async function handleApi(request, env) {
       let fcDone = 0;
       let totalTo = Number(r.tryout_count || 0);
       let streak = Number(r.streak || 0);
+      let avatar = null;
       if (r.state_json) {
         try {
           const st = JSON.parse(r.state_json);
@@ -307,6 +308,9 @@ async function handleApi(request, env) {
           if (st.masteredFlashcards) fcDone = Object.values(st.masteredFlashcards).filter(Boolean).length;
           if (Array.isArray(st.scoreHistory)) totalTo = st.scoreHistory.length;
           if (typeof st.streak === 'number') streak = st.streak;
+          if (st.avatar && typeof st.avatar === 'object' && (st.avatar.type === 'photo' || st.avatar.type === 'icon') && typeof st.avatar.value === 'string') {
+            avatar = { type: st.avatar.type, value: st.avatar.value.slice(0, 60000), bg: typeof st.avatar.bg === 'string' ? st.avatar.bg.slice(0, 120) : '' };
+          }
         } catch {}
       }
       const xp = (doneTasks * 20) + (kisiDone * 25) + (fcDone * 10) + (totalTo * 50) + (streak * 15);
@@ -318,6 +322,7 @@ async function handleApi(request, env) {
         id: r.id,
         displayName: r.display_name || r.username,
         username: r.username,
+        avatar,
         xp, level, levelName, streak, tryoutCount: totalTo,
         isMe: r.id === me.id
       };
