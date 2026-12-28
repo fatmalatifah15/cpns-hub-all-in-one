@@ -197,6 +197,7 @@
     .topbar-sub { display: block; font-size: 12.5px; color: var(--text-soft); }
     .topbar-right { display: flex; align-items: center; gap: 8px; }
 
+    .timer-pill-mini[hidden], #topbarTimerJump[hidden] { display: none !important; }
     .timer-pill-mini {
       display: inline-flex; align-items: center; gap: 8px;
       background: var(--twk-soft); color: var(--twk);
@@ -1320,7 +1321,6 @@
       .toast { bottom: calc(var(--bottom-nav-h) + 14px); left: 16px; right: 16px; text-align: center; }
       input, select, textarea { font-size: 16px !important; }
 
-      #topbarTimerJump[hidden] { display: none !important; }
       .bottom-nav {
         display: grid; grid-template-columns: repeat(4, 1fr);
         position: fixed; bottom: 0; left: 0; right: 0; height: var(--bottom-nav-h);
@@ -5117,9 +5117,9 @@
 
         const topPill = document.getElementById('topbarTimerJump');
         const sideBadge = document.getElementById('sidebarTimerBadge');
-        topPill.hidden = !timerRunning && timerRemainingSec === timerTotalSec;
+        topPill.hidden = !timerRunning;
         sideBadge.hidden = !timerRunning;
-        document.getElementById('topbarTimerText').textContent = timerRunning ? disp : `${disp} (Jeda)`;
+        document.getElementById('topbarTimerText').textContent = disp;
 
         const segPill = document.getElementById('timerActiveSegment');
         const tipEl = document.getElementById('timerSegmentTip');
