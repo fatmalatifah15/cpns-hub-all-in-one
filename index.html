@@ -1791,7 +1791,7 @@
             <div>
               <span class="kisi-banner-eyebrow">📋 DASAR SURAT KEP. MENPAN-RB NO. 678 TAHUN 2026</span>
               <h2>Rak Materi &amp; Kuis SKD CPNS</h2>
-              <p>21 kisi-kisi resmi lengkap dengan ringkasan materi, cheatsheet, ebook TWK, kuis per topik, serta 16 flashcard hafalan cepat.</p>
+              <p>21 kisi-kisi resmi lengkap dengan ringkasan materi, cheatsheet, ebook TWK, kuis per topik, serta 24 flashcard hafalan cepat.</p>
             </div>
             <div class="kisi-progress-box">
               <strong id="kisiMasteredCount">0 / 21</strong>
@@ -1802,16 +1802,15 @@
           <div class="study-mode-bar" style="margin-bottom:14px;">
             <div class="segmented" id="resModeSwitch">
               <button type="button" class="seg-btn active" data-res-mode="topics">📚 21 Topik Materi &amp; Kuis</button>
-              <button type="button" class="seg-btn" data-res-mode="flashcards">🃏 Flashcard Cepat (16)</button>
+              <button type="button" class="seg-btn" data-res-mode="flashcards">🃏 Flashcard Cepat (24)</button>
             </div>
             <div class="topic-select-wrap" id="resFcFilterWrap" hidden>
               <label for="studyTopicFilter" class="sr-only">Filter Topik Flashcard</label>
               <select id="studyTopicFilter">
-                <option value="all">Semua 16 Flashcard</option>
-                <option value="pendalaman-tiu-2026">🧮 Pendalaman TIU 2026</option>
-                <option value="bhinneka">🦅 Bhinneka Tunggal Ika</option>
-                <option value="uud-1945">📜 Sistematika UUD 1945</option>
-                <option value="sinonim-antonim">🔤 Sinonim–Antonim TIU</option>
+                <option value="all">Semua 24 Flashcard</option>
+                <option value="pasal-uud">⚖️ Hafalan Pasal UUD 1945 (8)</option>
+                <option value="uud-1945">📜 Sistematika UUD 1945 (6)</option>
+                <option value="sinonim-antonim">🔤 Sinonim &amp; Antonim (10)</option>
               </select>
             </div>
           </div>
@@ -3648,22 +3647,33 @@
           }
         ],
         flashcards: [
-          { id: 'fc-n3', topic: 'pendalaman-tiu-2026', front: 'Jebakan Perbandingan Kuantitatif: Jika x > 0, bagaimana hubungan antara x² dan x?', back: 'TIDAK DAPAT DITENTUKAN!\nKarena untuk x = 2 → x² > x; untuk x = 0,5 → x² < x; untuk x = 1 → x² = x.' },
-          { id: 'fc-n4', topic: 'pendalaman-tiu-2026', front: 'Apa prinsip utama mengerjakan soal Penalaran Induktif (TIU 2026)?', back: 'Tarik dugaan/pola umum murni dari fakta/contoh khusus yang tersedia — JANGAN membuat kesimpulan lebih luas dari bukti data.' },
-          { id: 'fc-5', topic: 'bhinneka', front: 'Dari kitab apakah semboyan Bhinneka Tunggal Ika berasal dan siapa pengarangnya?', back: 'Kitab Sutasoma (Kakawin Sutasoma) karya Mpu Tantular pada masa Kerajaan Majapahit.' },
-          { id: 'fc-6', topic: 'bhinneka', front: 'Apa makna kalimat "Tan Hana Dharma Mangrwa"?', back: 'Tidak ada kebenaran / kewajiban yang mendua (kebenaran hakiki itu tunggal meski jalannya beragam).' },
-          { id: 'fc-7', topic: 'bhinneka', front: 'Apa yang dimaksud prinsip "Common Denominator" dalam Bhinneka Tunggal Ika?', back: 'Mencari titik persamaan di tengah keberagaman untuk persatuan, bukan menyeragamkan perbedaan.' },
-          { id: 'fc-8', topic: 'bhinneka', front: 'Pasal berapa dalam UUD 1945 yang mengatur Lambang Negara & semboyan Bhinneka Tunggal Ika?', back: 'Pasal 36A UUD 1945 (ditambahkan pada Amandemen II tahun 2000).' },
-          { id: 'fc-9', topic: 'uud-1945', front: 'Bagaimana sistematika UUD 1945 SETELAH 4 kali Amandemen?', back: 'Pembukaan (4 alinea) dan Pasal-Pasal (21 Bab, 73 Pasal, 170 Ayat, 3 Pasal Aturan Peralihan, 2 Pasal Aturan Tambahan). Bagian Penjelasan dihapus.' },
-          { id: 'fc-10', topic: 'uud-1945', front: 'Pasal berapa yang mengatur hak & kewajiban Bela Negara serta Pertahanan Keamanan?', back: 'Pasal 27 ayat (3) tentang Bela Negara, dan Pasal 30 tentang Pertahanan & Keamanan Negara.' },
-          { id: 'fc-11', topic: 'uud-1945', front: 'Apa syarat kuorum perubahan UUD 1945 menurut Pasal 37?', back: 'Diusulkan min. 1/3 MPR, hadir min. 2/3 MPR, disetujui 50% + 1 seluruh anggota MPR. Khusus bentuk NKRI tidak dapat diubah.' },
-          { id: 'fc-12', topic: 'uud-1945', front: 'Berapa minimal anggaran pendidikan dalam APBN & APBD menurut Pasal 31 ayat (4)?', back: 'Sekurang-kurangnya 20% dari APBN serta dari APBD.' },
+          // ---- HAFALAN PASAL UUD 1945 (8 Kartu) ----
+          { id: 'fc-p1', topic: 'pasal-uud', front: 'Isi Pasal 1 ayat (1), (2), dan (3) UUD 1945?', back: '(1) Negara Indonesia ialah Negara Kesatuan berbentuk Republik.\n(2) Kedaulatan berada di tangan rakyat & dilaksanakan menurut UUD.\n(3) Negara Indonesia adalah negara hukum.' },
+          { id: 'fc-p2', topic: 'pasal-uud', front: 'Pasal 14 UUD 1945: Apa beda pertimbangan Grasi/Rehabilitasi vs Amnesti/Abolisi?', back: 'Pasal 14 (1): Grasi & Rehabilitasi → pertimbangan Mahkamah Agung (MA).\nPasal 14 (2): Amnesti & Abolisi → pertimbangan DPR.' },
+          { id: 'fc-p3', topic: 'pasal-uud', front: 'Pasal 24A vs Pasal 24C UUD 1945: Beda uji materiil MA dan MK?', back: 'MA (Ps. 24A): Menguji peraturan perundang-undangan di bawah UU terhadap UU (PP, Perpres, Perda).\nMK (Ps. 24C): Menguji UU terhadap UUD 1945, sengketa lembaga negara, pembubaran parpol, & hasil pemilu.' },
+          { id: 'fc-p4', topic: 'pasal-uud', front: 'Isi Pasal 27 ayat (1), (2), dan (3) UUD 1945?', back: '(1) Kesamaan kedudukan di dalam hukum & pemerintahan.\n(2) Hak atas pekerjaan & penghidupan yang layak.\n(3) Hak & kewajiban ikut serta dalam upaya pembelaan negara.' },
+          { id: 'fc-p5', topic: 'pasal-uud', front: 'Apa yang diatur Pasal 28I ayat (1) dan Pasal 28J ayat (2) UUD 1945?', back: 'Ps. 28I (1): 7 hak non-derogable rights (hak hidup, tidak disiksa, merdeka pikiran, beragama, tidak diperbudak, diakui hukum, tidak dituntut hukum surut).\nPs. 28J (2): Pembatasan HAM oleh UU demi hak orang lain, moral, agama, keamanan & ketertiban umum.' },
+          { id: 'fc-p6', topic: 'pasal-uud', front: 'Pasal 29, Pasal 30, dan Pasal 31 ayat (4) UUD 1945 mengatur tentang apa?', back: 'Ps. 29: Negara berdasar Ketuhanan YME & kebebasan beribadah.\nPs. 30: Pertahanan & keamanan negara (Sishankamrata).\nPs. 31 (4): Anggaran pendidikan minimal 20% dari APBN dan APBD.' },
+          { id: 'fc-p7', topic: 'pasal-uud', front: 'Pasal 33, Pasal 34, dan Pasal 36A UUD 1945 mengatur tentang apa?', back: 'Ps. 33: Perekonomian asas kekeluargaan; bumi, air & kekayaan alam dikuasai negara.\nPs. 34: Fakir miskin & anak terlantar dipelihara negara.\nPs. 36A: Lambang Negara Garuda Pancasila dengan semboyan Bhinneka Tunggal Ika.' },
+          { id: 'fc-p8', topic: 'pasal-uud', front: 'Sebutkan 5 Pasal UUD 1945 yang TIDAK PERNAH diamandemen!', back: 'Pasal 4 (kekuasaan Presiden), Pasal 10 (Presiden panglima tertinggi AD/AL/AU), Pasal 12 (keadaan bahaya), Pasal 29 (Agama), dan Pasal 35 (Bendera Merah Putih).' },
+          // ---- SISTEMATIKA UUD 1945 (6 Kartu) ----
+          { id: 'fc-9', topic: 'uud-1945', front: 'Bagaimana sistematika UUD 1945 SETELAH 4 kali Amandemen?', back: 'Pembukaan (tetap 4 alinea) + Pasal-Pasal (21 Bab, 73 Pasal, 170 Ayat, 3 Pasal Aturan Peralihan, 2 Pasal Aturan Tambahan). Bagian Penjelasan DIHAPUS.' },
+          { id: 'fc-s2', topic: 'uud-1945', front: 'Bagaimana sistematika UUD 1945 SEBELUM Amandemen?', back: 'Pembukaan (4 alinea), Batang Tubuh (16 Bab, 37 Pasal, 49 Ayat, 4 Pasal Aturan Peralihan, 2 Ayat Aturan Tambahan), dan Penjelasan.' },
+          { id: 'fc-s3', topic: 'uud-1945', front: 'Sebutkan tanggal pengesahan 4 kali Amandemen UUD 1945!', back: 'Amandemen I: 19 Okt 1999\nAmandemen II: 18 Ags 2000\nAmandemen III: 9 Nov 2001\nAmandemen IV: 10 Ags 2002.' },
+          { id: 'fc-s4', topic: 'uud-1945', front: 'Apa makna masing-masing 4 Alinea Pembukaan UUD 1945?', back: 'Alinea I: Alasan merdeka & anti penjajahan.\nAlinea II: Perjuangan & cita-cita merdeka, bersatu, berdaulat, adil, makmur.\nAlinea III: Pernyataan merdeka atas rahmat Tuhan.\nAlinea IV: Tujuan negara, bentuk republik & rumusan Pancasila.' },
+          { id: 'fc-11', topic: 'uud-1945', front: 'Apa syarat kuorum perubahan UUD 1945 menurut Pasal 37?', back: 'Usul min. 1/3 MPR, sidang dihadiri min. 2/3 MPR, disetujui 50% + 1 seluruh anggota MPR. Khusus bentuk NKRI (Ps. 37 ayat 5) TIDAK dapat diubah.' },
+          { id: 'fc-s6', topic: 'uud-1945', front: 'Sebutkan 5 Periode Sejarah Keberlakuan Konstitusi di Indonesia!', back: '1. UUD 1945 (18 Ags 1945–27 Des 1949)\n2. Konstitusi RIS (27 Des 1949–17 Ags 1950)\n3. UUDS 1950 (17 Ags 1950–5 Jul 1959)\n4. UUD 1945 Orla/Orba (5 Jul 1959–1999)\n5. UUD NRI 1945 Amandemen (1999–sekarang).' },
+          // ---- SINONIM & ANTONIM (10 Kartu) ----
           { id: 'fc-13', topic: 'sinonim-antonim', front: 'Sinonim & Antonim kata: EPIGON', back: 'Sinonim: Peniru / pengikut tanpa gagasan baru.\nAntonim: Pelopor / inovator / maestro.' },
           { id: 'fc-14', topic: 'sinonim-antonim', front: 'Sinonim & Antonim kata: EVOKASI', back: 'Sinonim: Penggugah rasa / daya bangkit emosi.\nAntonim: Apatis / mati rasa.' },
           { id: 'fc-15', topic: 'sinonim-antonim', front: 'Sinonim & Antonim kata: SPORADIS', back: 'Sinonim: Jarang / tidak menentu / kadang-kadang.\nAntonim: Rutin / sering / kontinu.' },
           { id: 'fc-16', topic: 'sinonim-antonim', front: 'Sinonim & Antonim kata: FRIKSI', back: 'Sinonim: Perpecahan / gesekan / benturan.\nAntonim: Kohesi / harmoni / persatuan.' },
           { id: 'fc-17', topic: 'sinonim-antonim', front: 'Sinonim & Antonim kata: TENTATIF', back: 'Sinonim: Belum pasti / sementara.\nAntonim: Pasti / definitif / permanen.' },
-          { id: 'fc-18', topic: 'sinonim-antonim', front: 'Sinonim & Antonim kata: PROMINEN', back: 'Sinonim: Terkemuka / menonjol / terkenal.\nAntonim: Biasa / tidak dikenal.' }
+          { id: 'fc-18', topic: 'sinonim-antonim', front: 'Sinonim & Antonim kata: PROMINEN', back: 'Sinonim: Terkemuka / menonjol / terkenal.\nAntonim: Biasa / tidak dikenal.' },
+          { id: 'fc-19', topic: 'sinonim-antonim', front: 'Sinonim & Antonim kata: ANOMALI', back: 'Sinonim: Penyimpangan / tidak lazim / kelainan.\nAntonim: Normal / lazim / wajar.' },
+          { id: 'fc-20', topic: 'sinonim-antonim', front: 'Sinonim & Antonim kata: EGALITER', back: 'Sinonim: Sederajat / setara / sama rata.\nAntonim: Elitis / diskriminatif / feodal.' },
+          { id: 'fc-21', topic: 'sinonim-antonim', front: 'Sinonim & Antonim kata: PARADOKS', back: 'Sinonim: Bertentangan / kontradiksi / berlawanan.\nAntonim: Selaras / konsisten / sejalan.' },
+          { id: 'fc-22', topic: 'sinonim-antonim', front: 'Arti & Sinonim kata KBBI: MANGKUS & SANGKIL', back: 'Mangkus = Efektif / manjur / berhasil guna.\nSangkil = Efisien / berdaya guna / tepat guna.' }
         ],
         quizQuestions: [
           { id: 'q-n1', topic: 'perubahan-2026', subtes: 'TIU', question: 'Berdasarkan Catatan Perubahan Materi SKD CPNS 2026 (KepmenPANRB 674/2026), dua materi TIU yang BARU muncul di daftar 2026 adalah...', options: ['Analogi Verbal dan Figural Ketidaksamaan', 'Penalaran Induktif dan Figural Penalaran Matriks', 'Sinonim–Antonim dan Geometri Ruang', 'Statistika Lanjut dan Figural Rotasi 3D'], answer: 1, explanation: 'Di SKD 2026, Penalaran Induktif dan Figural Penalaran Matriks masuk sebagai materi baru, sementara Analogi Verbal dan Figural Ketidaksamaan tidak lagi tercantum.' },
