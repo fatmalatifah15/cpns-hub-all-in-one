@@ -332,7 +332,7 @@ async function handleApi(request, env) {
     const meEntry = withRank.find(u => u.isMe) || null;
     return json({
       totalUsers: withRank.length,
-      leaderboard: withRank.slice(0, 15),
+      leaderboard: withRank,
       me: meEntry
     });
   }
