@@ -1502,7 +1502,7 @@
         </button>
         <button type="button" class="nav-item" data-tab="timer">
           <svg class="hi hi-lg"><use href="#hi-stopwatch"/></svg>
-          <span>Timer CAT 100 Mnt</span>
+          <span>Uji Coba TO</span>
           <span class="nav-pill" id="sidebarTimerBadge" hidden>LIVE</span>
         </button>
         <button type="button" class="nav-item" data-tab="evaluator">
@@ -1570,7 +1570,7 @@
               <h1><span id="heroGreeting">Belajar CPNS dari</span> <em>NOL</em> 👋</h1>
               <p>Satu langkah lebih dekat menuju NIP impian. Kelola 5 fase, 21 kisi-kisi + cheatsheet, dan jaga streak belajar harianmu!</p>
               <div class="hero-actions">
-                <button type="button" class="btn-hero-white" data-goto="timer"><svg class="hi"><use href="#hi-stopwatch"/></svg><span>Mulai Timer 100 Mnt</span></button>
+                <button type="button" class="btn-hero-white" data-goto="timer"><svg class="hi"><use href="#hi-stopwatch"/></svg><span>Mulai Uji Coba TO</span></button>
                 <button type="button" class="btn-hero-glass" data-goto="resources"><svg class="hi"><use href="#hi-book"/></svg><span>Buka Rak Materi</span></button>
               </div>
             </div>
@@ -1608,7 +1608,7 @@
             </button>
             <button type="button" class="skill-tile amber" data-goto="timer">
               <div class="skill-icon-circle"><svg class="hi hi-lg"><use href="#hi-stopwatch"/></svg></div>
-              <div><strong>Simulasi CAT</strong><span>Timer 100 Mnt + Checkpoint</span></div>
+              <div><strong>Uji Coba TO</strong><span>3 Paket CAT + Timer 100 Mnt</span></div>
             </button>
           </div>
 
@@ -1821,7 +1821,6 @@
               <button type="button" class="seg-btn active" data-mode="notes">📖 Catatan</button>
               <button type="button" class="seg-btn" data-mode="flashcards">🃏 Flashcard (18)</button>
               <button type="button" class="seg-btn" data-mode="quiz">✅ Kuis (14)</button>
-              <button type="button" class="seg-btn" data-mode="tryout">🏆 Tryout (3 Paket)</button>
             </div>
             <div class="topic-select-wrap">
               <label for="studyTopicFilter" class="sr-only">Filter Topik</label>
@@ -1873,15 +1872,26 @@
           <div class="study-view" id="study-quiz">
             <div class="card quiz-shell" id="quizContainer"></div>
           </div>
-
-          <div class="study-view" id="study-tryout">
-            <div id="tryoutContainer"></div>
-          </div>
         </section>
 
-        <!-- ===================== TAB 4: TIMER CAT 100 MENIT ===================== -->
+        <!-- ===================== TAB 4: UJI COBA TRYOUT (TO) & TIMER CAT ===================== -->
         <section class="tab-panel" id="tab-timer">
-          <div class="timer-layout">
+          <div class="study-mode-bar" style="margin-bottom:16px;">
+            <div class="segmented" id="toPageModeSwitch">
+              <button type="button" class="seg-btn active" data-to-page="tryout">🏆 Uji Coba TO (3 Paket)</button>
+              <button type="button" class="seg-btn" data-to-page="stopwatch">⏱️ Timer CAT 100 Mnt</button>
+            </div>
+            <span class="muted-sm">Soal salah di TO otomatis masuk Error Log &amp; Riwayat Tryout</span>
+          </div>
+
+          <!-- Sub-View 1 (Default): Uji Coba TO Interaktif -->
+          <div id="toPage-tryout">
+            <div id="tryoutContainer"></div>
+          </div>
+
+          <!-- Sub-View 2: Timer CAT 100 Menit Standalone -->
+          <div id="toPage-stopwatch" hidden>
+            <div class="timer-layout">
             <div class="card timer-hero">
               <div class="timer-top-meta">
                 <span class="segment-pill" id="timerActiveSegment">SIAP MULAI • TWK (25 mnt)</span>
@@ -1934,6 +1944,7 @@
               </div>
               <div class="checkpoint-list" id="checkpointList"></div>
             </div>
+          </div>
           </div>
         </section>
 
@@ -2243,7 +2254,7 @@
       </button>
       <button type="button" class="bnav-item" data-tab="timer">
         <svg class="hi hi-lg"><use href="#hi-stopwatch"/></svg>
-        <small>Timer</small>
+        <small>Tryout</small>
       </button>
       <button type="button" class="bnav-item" data-tab="evaluator">
         <svg class="hi hi-lg"><use href="#hi-chart-bar"/></svg>
@@ -3585,7 +3596,7 @@
         dashboard: { title: 'Dashboard & Tracker', sub: 'Progres 5 fase, ritme harian & target SKD' },
         resources: { title: 'Rak Materi & Bank Soal', sub: 'Semua tautan Google Drive & portal tryout dalam satu klik' },
         study: { title: 'Ringkasan, Flashcard & Kuis', sub: 'Bhinneka Tunggal Ika, Sistematika UUD 1945 & Sinonim–Antonim TIU' },
-        timer: { title: 'Timer Simulasi CAT 100 Menit', sub: 'TWK 25m • TIU 40m • TKP 30m • Buffer 5m + Checkpoint 20 soal' },
+        timer: { title: 'Uji Coba Tryout (TO) CAT', sub: 'Kerjakan paket TO langsung di web atau gunakan Timer CAT 100 Menit' },
         evaluator: { title: 'Capaian, Streak & Evaluasi', sub: 'Level XP, lencana capaian, target streak, kalkulator PG & error log' },
         admin: { title: 'Admin Panel & Audit', sub: 'Statistik pengguna, progres belajar & rekam jejak aktivitas Cloudflare D1' }
       };
@@ -5364,11 +5375,19 @@
           const f = document.getElementById('errorLogForm');
           f.hidden = !f.hidden;
         });
+        document.getElementById('toPageModeSwitch').addEventListener('click', e => {
+          const b = e.target.closest('[data-to-page]'); if (!b) return;
+          const mode = b.dataset.toPage;
+          document.querySelectorAll('#toPageModeSwitch .seg-btn').forEach(x => x.classList.toggle('active', x === b));
+          document.getElementById('toPage-tryout').hidden = mode !== 'tryout';
+          document.getElementById('toPage-stopwatch').hidden = mode !== 'stopwatch';
+        });
+
         document.getElementById('jumpToTryoutBtn').addEventListener('click', () => {
-          switchTab('study');
-          activeStudyMode = 'tryout';
-          document.querySelectorAll('#studyModeSwitch .seg-btn').forEach(x => x.classList.toggle('active', x.dataset.mode === 'tryout'));
-          document.querySelectorAll('.study-view').forEach(v => v.classList.toggle('active', v.id === 'study-tryout'));
+          switchTab('timer');
+          document.querySelectorAll('#toPageModeSwitch .seg-btn').forEach(x => x.classList.toggle('active', x.dataset.toPage === 'tryout'));
+          document.getElementById('toPage-tryout').hidden = false;
+          document.getElementById('toPage-stopwatch').hidden = true;
           renderTryout();
         });
 
