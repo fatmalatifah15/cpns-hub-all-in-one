@@ -1886,6 +1886,50 @@
             </div>
           </div>
 
+          <!-- Checklist Ritme Harian & Streak -->
+          <div class="card" style="margin-bottom:18px;">
+            <div class="card-head">
+              <div>
+                <h3>Checklist Ritme Harian &amp; Streak</h3>
+                <p id="todayDateLabel">Hari ini</p>
+              </div>
+              <button type="button" class="btn btn-ghost btn-xs" id="resetDailyBtn">Reset Hari Ini</button>
+            </div>
+
+            <!-- 7-Day Streak Tracker ala Lingora -->
+            <div class="week-streak-row" id="weekStreakRow"></div>
+
+            <!-- Pengingat Notifikasi HP -->
+            <div class="notif-box">
+              <div class="notif-head">
+                <strong><svg class="hi hi-sm"><use href="#hi-bell"/></svg> Pengingat Streak di Notif HP</strong>
+                <span class="muted-sm" id="notifStatusLabel">Nonaktif</span>
+              </div>
+              <div class="notif-controls">
+                <input type="time" id="notifTimeInput" value="19:30" aria-label="Jam Pengingat Harian" />
+                <button type="button" class="btn btn-primary btn-xs" id="enableNotifBtn">Aktifkan Notif</button>
+                <button type="button" class="btn btn-ghost btn-xs" id="testNotifBtn">Tes Notif</button>
+                <button type="button" class="btn btn-ghost btn-xs" id="downloadIcsBtn" title="Pasang pengingat harian otomatis di Kalender iPhone/Android">📅 Alarm Kalender HP</button>
+              </div>
+            </div>
+
+            <div class="daily-list" id="dailyChecklistContainer"></div>
+            <form class="inline-add-form" id="addDailyForm">
+              <input type="text" id="newDailyInput" placeholder="Tambah rutinitas belajar baru..." required />
+              <button type="submit" class="btn btn-primary btn-sm">+ Tambah</button>
+            </form>
+
+            <div class="quick-launch-box">
+              <div class="quick-launch-title">Akses Cepat Sesi Belajar</div>
+              <div class="quick-launch-grid">
+                <button type="button" class="quick-btn" data-goto="timer"><svg class="hi hi-sm"><use href="#hi-stopwatch"/></svg> Tryout CAT</button>
+                <button type="button" class="quick-btn" data-goto="resources"><svg class="hi hi-sm"><use href="#hi-graduation"/></svg> Rak Materi &amp; Kuis</button>
+                <button type="button" class="quick-btn" data-goto="evaluator"><svg class="hi hi-sm"><use href="#hi-chart-bar"/></svg> Capaian &amp; Error Log</button>
+                <button type="button" class="quick-btn" data-goto="evaluator"><svg class="hi hi-sm"><use href="#hi-chart-bar"/></svg> Catat Error Log</button>
+              </div>
+            </div>
+          </div>
+
           <!-- Timeline SSCASN 2026–2027 Reminder -->
           <div class="card sscasn-card" id="sscasnTimelineCard">
             <div class="card-head">
@@ -1990,60 +2034,15 @@
             </div>
           </div>
 
-          <div class="dashboard-grid">
-            <div class="card">
-              <div class="card-head">
-                <div>
-                  <h3>Alur 5 Fase Belajar CPNS</h3>
-                  <p>Centang target tiap fase untuk memantau kesiapanmu menuju hari ujian</p>
-                </div>
-                <span class="badge-soft" id="activePhaseBadge">Fase 1 Aktif</span>
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h3>Alur 5 Fase Belajar CPNS</h3>
+                <p>Centang target tiap fase untuk memantau kesiapanmu menuju hari ujian</p>
               </div>
-              <div class="phases-list" id="phasesContainer"></div>
+              <span class="badge-soft" id="activePhaseBadge">Fase 1 Aktif</span>
             </div>
-
-            <div class="card">
-              <div class="card-head">
-                <div>
-                  <h3>Checklist Ritme Harian &amp; Streak</h3>
-                  <p id="todayDateLabel">Hari ini</p>
-                </div>
-                <button type="button" class="btn btn-ghost btn-xs" id="resetDailyBtn">Reset Hari Ini</button>
-              </div>
-
-              <!-- 7-Day Streak Tracker ala Lingora -->
-              <div class="week-streak-row" id="weekStreakRow"></div>
-
-              <!-- Pengingat Notifikasi HP -->
-              <div class="notif-box">
-                <div class="notif-head">
-                  <strong><svg class="hi hi-sm"><use href="#hi-bell"/></svg> Pengingat Streak di Notif HP</strong>
-                  <span class="muted-sm" id="notifStatusLabel">Nonaktif</span>
-                </div>
-                <div class="notif-controls">
-                  <input type="time" id="notifTimeInput" value="19:30" aria-label="Jam Pengingat Harian" />
-                  <button type="button" class="btn btn-primary btn-xs" id="enableNotifBtn">Aktifkan Notif</button>
-                  <button type="button" class="btn btn-ghost btn-xs" id="testNotifBtn">Tes Notif</button>
-                  <button type="button" class="btn btn-ghost btn-xs" id="downloadIcsBtn" title="Pasang pengingat harian otomatis di Kalender iPhone/Android">📅 Alarm Kalender HP</button>
-                </div>
-              </div>
-
-              <div class="daily-list" id="dailyChecklistContainer"></div>
-              <form class="inline-add-form" id="addDailyForm">
-                <input type="text" id="newDailyInput" placeholder="Tambah rutinitas belajar baru..." required />
-                <button type="submit" class="btn btn-primary btn-sm">+ Tambah</button>
-              </form>
-
-              <div class="quick-launch-box">
-                <div class="quick-launch-title">Akses Cepat Sesi Belajar</div>
-                <div class="quick-launch-grid">
-                  <button type="button" class="quick-btn" data-goto="timer"><svg class="hi hi-sm"><use href="#hi-stopwatch"/></svg> Tryout CAT</button>
-                  <button type="button" class="quick-btn" data-goto="resources"><svg class="hi hi-sm"><use href="#hi-graduation"/></svg> Rak Materi &amp; Kuis</button>
-                  <button type="button" class="quick-btn" data-goto="evaluator"><svg class="hi hi-sm"><use href="#hi-chart-bar"/></svg> Capaian &amp; Error Log</button>
-                  <button type="button" class="quick-btn" data-goto="evaluator"><svg class="hi hi-sm"><use href="#hi-chart-bar"/></svg> Catat Error Log</button>
-                </div>
-              </div>
-            </div>
+            <div class="phases-list" id="phasesContainer"></div>
           </div>
         </section>
 
