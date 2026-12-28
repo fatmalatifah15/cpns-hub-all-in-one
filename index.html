@@ -629,13 +629,51 @@
     }
     .lb-rank.top { font-size: 17px; }
     .lb-avatar {
-      width: 34px; height: 34px; border-radius: 50%; flex-shrink: 0;
+      width: 34px; height: 34px; border-radius: 50%; flex-shrink: 0; overflow: hidden;
       display: grid; place-items: center; font-weight: 800; font-size: 13px; color: #fff;
       background: linear-gradient(135deg, #38bdf8, #0284c7);
     }
     .lb-avatar.r1 { background: linear-gradient(135deg, #f59e0b, #d97706); }
     .lb-avatar.r2 { background: linear-gradient(135deg, #94a3b8, #64748b); }
     .lb-avatar.r3 { background: linear-gradient(135deg, #fb923c, #c2410c); }
+    .lb-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .lb-avatar.is-icon { font-size: 17px; }
+
+    /* Profile Avatar (Topbar & Account Modal Picker) */
+    .topbar-avatar {
+      width: 22px; height: 22px; border-radius: 50%; overflow: hidden; flex-shrink: 0;
+      display: inline-grid; place-items: center; font-size: 12px; font-weight: 800;
+      background: var(--primary-soft); color: var(--primary);
+    }
+    .topbar-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .avatar-editor {
+      margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--border-strong);
+    }
+    .avatar-editor-top {
+      display: flex; align-items: center; gap: 12px; margin-bottom: 10px;
+    }
+    .avatar-preview {
+      width: 58px; height: 58px; border-radius: 50%; overflow: hidden; flex-shrink: 0;
+      display: grid; place-items: center; font-size: 20px; font-weight: 800; color: #fff;
+      background: linear-gradient(135deg, #0ea5e9, #0284c7);
+      border: 2.5px solid var(--surface); box-shadow: 0 4px 12px -4px rgba(2, 132, 199, 0.45);
+    }
+    .avatar-preview img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .avatar-preview.is-icon { font-size: 28px; }
+    .avatar-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 5px; }
+    .avatar-icon-grid {
+      display: grid; grid-template-columns: repeat(6, 1fr); gap: 7px; margin-top: 8px;
+    }
+    .avatar-icon-btn {
+      height: 40px; border-radius: 12px; border: 2px solid transparent;
+      display: grid; place-items: center; font-size: 19px; cursor: pointer;
+      transition: transform 0.14s, border-color 0.14s, box-shadow 0.14s;
+    }
+    .avatar-icon-btn:hover { transform: translateY(-2px); }
+    .avatar-icon-btn.active {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(14, 165, 233, 0.25);
+    }
     .lb-info { flex: 1; min-width: 0; }
     .lb-name {
       font-size: 13px; font-weight: 700; color: var(--text);
@@ -1731,7 +1769,7 @@
           <button type="button" class="admin-pill-btn" id="topbarAdminBtn" hidden><svg class="hi hi-sm"><use href="#hi-shield"/></svg><span>Admin</span></button>
           <button type="button" class="account-pill" id="accountBtn" title="Masuk / Akun & Sinkronisasi Cloud">
             <span class="sync-dot offline" id="syncDot"></span>
-            <svg class="hi hi-sm"><use href="#hi-user"/></svg>
+            <span class="topbar-avatar" id="topbarAvatar"><svg class="hi hi-sm"><use href="#hi-user"/></svg></span>
             <span id="accountBtnLabel">Masuk</span>
           </button>
           <button type="button" class="icon-btn mobile-only" id="mobileThemeBtn" aria-label="Ganti Tema"><svg class="hi"><use href="#hi-moon"/></svg></button>
@@ -2606,6 +2644,23 @@
             <span class="role-badge user" id="loggedRoleBadge">USER</span>
           </div>
           <div class="muted-sm" id="loggedSyncInfo" style="margin-top:8px;">☁️ Tersinkron otomatis dengan Cloudflare D1</div>
+
+          <div class="avatar-editor">
+            <div class="avatar-editor-top">
+              <div class="avatar-preview" id="accountAvatarPreview">U</div>
+              <div style="flex:1;min-width:0;">
+                <div style="font-size:12.5px;font-weight:800;">Foto Profil / Ikon Akun</div>
+                <div class="muted-sm" style="font-size:11px;">Tampil di topbar &amp; Peringkat Pejuang NIP</div>
+                <div class="avatar-actions">
+                  <button type="button" class="btn btn-primary btn-xs" id="uploadAvatarBtn">📷 Upload Foto</button>
+                  <button type="button" class="btn btn-ghost btn-xs" id="removeAvatarBtn">Reset Inisial</button>
+                  <input type="file" id="avatarFileInput" accept="image/*" hidden />
+                </div>
+              </div>
+            </div>
+            <div class="muted-sm" style="font-size:11px;font-weight:700;">Atau pilih ikon cepat:</div>
+            <div class="avatar-icon-grid" id="avatarIconGrid"></div>
+          </div>
         </div>
 
         <form id="changePassForm" class="calc-form" style="margin-bottom:14px;">
@@ -4194,6 +4249,96 @@
         }, delay);
       }
 
+      const AVATAR_PRESETS = [
+        { icon: '🎓', bg: 'linear-gradient(135deg,#0ea5e9,#0284c7)' },
+        { icon: '🦅', bg: 'linear-gradient(135deg,#f59e0b,#d97706)' },
+        { icon: '🦉', bg: 'linear-gradient(135deg,#8b5cf6,#6d28d9)' },
+        { icon: '🚀', bg: 'linear-gradient(135deg,#06b6d4,#0284c7)' },
+        { icon: '🏆', bg: 'linear-gradient(135deg,#eab308,#ca8a04)' },
+        { icon: '🔥', bg: 'linear-gradient(135deg,#f97316,#dc2626)' },
+        { icon: '📚', bg: 'linear-gradient(135deg,#10b981,#059669)' },
+        { icon: '🧠', bg: 'linear-gradient(135deg,#ec4899,#db2777)' },
+        { icon: '⚖️', bg: 'linear-gradient(135deg,#3b82f6,#1d4ed8)' },
+        { icon: '⭐', bg: 'linear-gradient(135deg,#fbbf24,#f59e0b)' },
+        { icon: '🐱', bg: 'linear-gradient(135deg,#fb7185,#e11d48)' },
+        { icon: '🦊', bg: 'linear-gradient(135deg,#fb923c,#ea580c)' }
+      ];
+
+      function isSafeAvatarPhoto(val) {
+        return typeof val === 'string' && /^data:image\/(jpeg|jpg|png|webp|gif);base64,[A-Za-z0-9+/=]+$/.test(val);
+      }
+
+      function applyAvatarToEl(el, avatar, fallbackName) {
+        if (!el) return;
+        const initials = String(fallbackName || 'U').trim().slice(0, 2).toUpperCase();
+        el.classList.remove('is-icon');
+        el.style.background = '';
+        if (avatar && avatar.type === 'photo' && isSafeAvatarPhoto(avatar.value)) {
+          el.innerHTML = `<img src="${avatar.value}" alt="Avatar" />`;
+        } else if (avatar && avatar.type === 'icon' && avatar.value) {
+          el.classList.add('is-icon');
+          if (avatar.bg) el.style.background = avatar.bg;
+          el.textContent = avatar.value;
+        } else {
+          el.textContent = initials;
+        }
+      }
+
+      function renderAccountAvatarUI() {
+        const name = currentUser ? (currentUser.displayName || currentUser.username) : 'Pejuang';
+        const topAv = document.getElementById('topbarAvatar');
+        if (topAv) {
+          if (currentUser && state.avatar) {
+            applyAvatarToEl(topAv, state.avatar, name);
+          } else if (currentUser) {
+            topAv.classList.remove('is-icon');
+            topAv.style.background = 'linear-gradient(135deg,#0ea5e9,#0284c7)';
+            topAv.style.color = '#fff';
+            topAv.textContent = name.trim().slice(0, 2).toUpperCase();
+          } else {
+            topAv.classList.remove('is-icon');
+            topAv.style.background = '';
+            topAv.style.color = '';
+            topAv.innerHTML = '<svg class="hi hi-sm"><use href="#hi-user"/></svg>';
+          }
+        }
+        const prev = document.getElementById('accountAvatarPreview');
+        if (prev) applyAvatarToEl(prev, state.avatar, name);
+
+        const grid = document.getElementById('avatarIconGrid');
+        if (grid) {
+          grid.innerHTML = AVATAR_PRESETS.map((p, idx) => {
+            const isAct = state.avatar && state.avatar.type === 'icon' && state.avatar.value === p.icon;
+            return `<button type="button" class="avatar-icon-btn ${isAct ? 'active' : ''}" data-avatar-idx="${idx}" style="background:${p.bg};" title="Pilih ikon ${p.icon}">${p.icon}</button>`;
+          }).join('');
+        }
+      }
+
+      function compressImageToAvatar(file) {
+        return new Promise((resolve, reject) => {
+          if (!file || !file.type.startsWith('image/')) return reject(new Error('Pilih file gambar (JPG/PNG/WebP).'));
+          const reader = new FileReader();
+          reader.onerror = () => reject(new Error('Gagal membaca file gambar.'));
+          reader.onload = () => {
+            const img = new Image();
+            img.onerror = () => reject(new Error('Format gambar tidak didukung.'));
+            img.onload = () => {
+              const size = 128;
+              const canvas = document.createElement('canvas');
+              canvas.width = size; canvas.height = size;
+              const ctx = canvas.getContext('2d');
+              const minSide = Math.min(img.width, img.height);
+              const sx = (img.width - minSide) / 2;
+              const sy = (img.height - minSide) / 2;
+              ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+              resolve(canvas.toDataURL('image/jpeg', 0.8));
+            };
+            img.src = reader.result;
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
       function updateAccountUI() {
         const btn = document.getElementById('accountBtn');
         const lbl = document.getElementById('accountBtnLabel');
@@ -4228,6 +4373,7 @@
           guestView.hidden = false;
           loggedView.hidden = true;
         }
+        renderAccountAvatarUI();
       }
 
       function applyCloudProgress(cloudState) {
@@ -4235,7 +4381,7 @@
         state = Object.assign(defaultState(), cloudState);
         if (state.dailyDate !== todayStr()) { state.dailyChecked = {}; state.dailyDate = todayStr(); }
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
-        applyTheme(); renderDashboard(); renderResources(); renderFlashcard(); renderScoreHistory(); renderErrorLogs();
+        applyTheme(); renderAccountAvatarUI(); renderDashboard(); renderResources(); renderFlashcard(); renderScoreHistory(); renderErrorLogs();
       }
 
       function getDaysUntilCat() {
@@ -4653,10 +4799,21 @@
           const medal = u.rank === 1 ? '🥇' : u.rank === 2 ? '🥈' : u.rank === 3 ? '🥉' : `#${u.rank}`;
           const avCls = u.rank <= 3 ? `r${u.rank}` : '';
           const initials = String(u.displayName || u.username || 'P').trim().slice(0, 2).toUpperCase();
+          const av = u.avatar || (u.isMe ? state.avatar : null);
+          let avInner = escapeHtml(initials);
+          let avExtraCls = avCls;
+          let avStyle = '';
+          if (av && av.type === 'photo' && isSafeAvatarPhoto(av.value)) {
+            avInner = `<img src="${av.value}" alt="Avatar" />`;
+          } else if (av && av.type === 'icon' && av.value) {
+            avExtraCls = 'is-icon';
+            avInner = escapeHtml(av.value);
+            if (av.bg) avStyle = ` style="background:${escapeHtml(av.bg)};"`;
+          }
           return `
             <div class="lb-row ${u.isMe ? 'me' : ''}">
               <div class="lb-rank ${u.rank <= 3 ? 'top' : ''}">${medal}</div>
-              <div class="lb-avatar ${avCls}">${escapeHtml(initials)}</div>
+              <div class="lb-avatar ${avExtraCls}"${avStyle}>${avInner}</div>
               <div class="lb-info">
                 <div class="lb-name">${escapeHtml(u.displayName || u.username)}${u.isMe ? '<span class="lb-me-badge">Kamu</span>' : ''}</div>
                 <div class="lb-sub">Lv.${u.level || 1} ${escapeHtml(u.levelName || 'Pejuang Pemula')} • ${u.tryoutCount || 0} TO</div>
@@ -6735,6 +6892,44 @@
           await loadLeaderboard();
           if (b) b.disabled = false;
           showToast('Peringkat XP diperbarui!');
+        });
+
+        // Profile Avatar (Photo / Icon) Picker Events
+        document.getElementById('uploadAvatarBtn')?.addEventListener('click', () => {
+          document.getElementById('avatarFileInput')?.click();
+        });
+        document.getElementById('avatarFileInput')?.addEventListener('change', async e => {
+          const file = e.target.files?.[0];
+          e.target.value = '';
+          if (!file) return;
+          try {
+            const dataUrl = await compressImageToAvatar(file);
+            state.avatar = { type: 'photo', value: dataUrl };
+            saveState('UPDATE_AVATAR', 'Mengunggah foto profil baru');
+            renderAccountAvatarUI();
+            setTimeout(loadLeaderboard, 450);
+            showToast('Foto profil berhasil diperbarui!');
+          } catch (err) {
+            showToast(err.message || 'Gagal mengunggah foto.');
+          }
+        });
+        document.getElementById('avatarIconGrid')?.addEventListener('click', e => {
+          const btn = e.target.closest('[data-avatar-idx]');
+          if (!btn) return;
+          const p = AVATAR_PRESETS[Number(btn.dataset.avatarIdx)];
+          if (!p) return;
+          state.avatar = { type: 'icon', value: p.icon, bg: p.bg };
+          saveState('UPDATE_AVATAR', `Memilih ikon profil ${p.icon}`);
+          renderAccountAvatarUI();
+          setTimeout(loadLeaderboard, 450);
+          showToast(`Ikon profil ${p.icon} dipasang!`);
+        });
+        document.getElementById('removeAvatarBtn')?.addEventListener('click', () => {
+          state.avatar = null;
+          saveState('UPDATE_AVATAR', 'Reset avatar ke inisial');
+          renderAccountAvatarUI();
+          setTimeout(loadLeaderboard, 450);
+          showToast('Avatar dikembalikan ke inisial nama.');
         });
 
         document.getElementById('adminRefreshBtn').addEventListener('click', loadAdminStats);
