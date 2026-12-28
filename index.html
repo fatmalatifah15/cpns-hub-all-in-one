@@ -1940,8 +1940,23 @@
           </div>
         </section>
 
-        <!-- ===================== TAB 4: UJI COBA TRYOUT (TO) & TIMER CAT ===================== -->
+        <!-- ===================== TAB 4: TRYOUT & TIMER LATIHAN ===================== -->
         <section class="tab-panel" id="tab-timer">
+          <!-- Kotak Motivasi Belajar (10 Variasi Berubah Otomatis + Klik Ganti) -->
+          <div id="toMotivBox" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:13px 16px;margin-bottom:14px;border-radius:14px;background:linear-gradient(135deg,#e0f2fe 0%,#f0f9ff 55%,#ecfeff 100%);border:1px solid #7dd3fc;box-shadow:0 4px 14px rgba(2,132,199,0.08);">
+            <div style="display:flex;align-items:center;gap:12px;flex:1;min-width:220px;">
+              <span id="toMotivIcon" style="display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:11px;background:#0284c7;color:#fff;font-size:18px;flex-shrink:0;">🔥</span>
+              <div>
+                <div style="display:flex;align-items:center;gap:6px;margin-bottom:2px;">
+                  <span style="font-size:10.5px;font-weight:800;letter-spacing:.04em;color:#0369a1;text-transform:uppercase;">Motivasi Pejuang NIP</span>
+                  <span id="toMotivCounter" style="font-size:10.5px;font-weight:700;padding:1px 7px;border-radius:999px;background:#bae6fd;color:#0c4a6e;">1 / 10</span>
+                </div>
+                <div id="toMotivText" style="font-size:13.8px;font-weight:700;color:#0f2537;line-height:1.45;transition:opacity .25s ease;"></div>
+              </div>
+            </div>
+            <button type="button" class="btn btn-outline btn-xs" id="toMotivNextBtn" style="white-space:nowrap;flex-shrink:0;">↻ Ganti Motivasi</button>
+          </div>
+
           <div class="study-mode-bar" style="margin-bottom:16px;">
             <div class="segmented" id="toPageModeSwitch">
               <button type="button" class="seg-btn active" data-to-page="tryout">🏆 Tryout (47 Paket)</button>
@@ -5484,6 +5499,41 @@
         `;
       }
 
+      const TO_MOTIVATIONS = [
+        { icon: '🔥', text: 'Setiap 110 soal yang kamu kerjakan hari ini adalah satu langkah nyata lebih dekat menuju NIP impianmu!' },
+        { icon: '🎯', text: 'Bukan yang paling pintar yang lolos CAT CPNS, melainkan yang paling konsisten berlatih dan belajar dari salahnya.' },
+        { icon: '🚀', text: 'Lelah saat latihan hari ini jauh lebih ringan daripada penyesalan saat melihat papan skor nanti. Semangat!' },
+        { icon: '💡', text: 'Satu kesalahan di Tryout hari ini adalah satu jebakan yang berhasil kamu hindari di hari ujian CAT nanti.' },
+        { icon: '🌟', text: 'Passing Grade bukan batas maksimalmu — jadikan 400+ sebagai standar barumu mulai dari sesi Tryout ini!' },
+        { icon: '⏱️', text: 'Kecepatan lahir dari kebiasaan. Latih tempo 100 menit sekarang agar tenang dan percaya diri di ruang CAT!' },
+        { icon: '🌱', text: 'Progres kecil setiap hari jauh lebih kuat daripada belajar semalam suntuk. Terus jaga streak belajarmu!' },
+        { icon: '🏆', text: 'Bayangkan senyum orang tua saat namamu tercantum di pengumuman kelulusan CPNS 2026. Kamu pasti bisa!' },
+        { icon: '⚡', text: 'Soal sulit bukan tanda kamu tidak mampu, tapi sinyal tepat di mana skormu akan melompat paling tinggi!' },
+        { icon: '✨', text: 'Fokus, tarik napas, baca teliti, dan tuntaskan satu sesi penuh hari ini — masa depan ASN menunggumu!' }
+      ];
+      let toMotivIdx = Math.floor(Math.random() * TO_MOTIVATIONS.length);
+      function renderToMotivation(step = 0) {
+        toMotivIdx = (toMotivIdx + step + TO_MOTIVATIONS.length) % TO_MOTIVATIONS.length;
+        const m = TO_MOTIVATIONS[toMotivIdx];
+        const tEl = document.getElementById('toMotivText');
+        const iEl = document.getElementById('toMotivIcon');
+        const cEl = document.getElementById('toMotivCounter');
+        if (tEl) {
+          tEl.style.opacity = '0.25';
+          setTimeout(() => {
+            tEl.textContent = `"${m.text}"`;
+            if (iEl) iEl.textContent = m.icon;
+            if (cEl) cEl.textContent = `${toMotivIdx + 1} / ${TO_MOTIVATIONS.length}`;
+            tEl.style.opacity = '1';
+          }, 120);
+        }
+      }
+      setInterval(() => {
+        if (document.getElementById('tab-timer')?.classList.contains('active') && !activeTo) {
+          renderToMotivation(1);
+        }
+      }, 8000);
+
       // ===================== TIMER CAT =====================
       let timerTotalSec = 6000, timerRemainingSec = 6000, timerRunning = false, timerEndTs = null, timerInt = null, lastSegId = 'twk', checkpointRecords = {};
 
@@ -6128,6 +6178,8 @@
           renderTryout();
         });
 
+        document.getElementById('toMotivNextBtn')?.addEventListener('click', () => renderToMotivation(1));
+        renderToMotivation(0);
         document.getElementById('tryoutContainer').addEventListener('click', e => {
           const grp = e.target.closest('[data-to-group]');
           if (grp) { activeToGroup = grp.dataset.toGroup; renderTryout(); return; }
