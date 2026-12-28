@@ -922,6 +922,20 @@
     .fc-controls { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
 
     /* Tryout CAT Engine in-app */
+    .to-pack-card.done {
+      background: linear-gradient(180deg, #ecfdf5 0%, #f0fdf4 100%);
+      border-color: #10b981;
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.12);
+    }
+    [data-theme="dark"] .to-pack-card.done {
+      background: linear-gradient(180deg, rgba(6, 78, 59, 0.45) 0%, rgba(6, 95, 70, 0.25) 100%);
+      border-color: #10b981;
+    }
+    .to-done-badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 3px 9px; border-radius: 999px;
+      background: #10b981; color: #fff; font-size: 11px; font-weight: 800;
+    }
     .to-pack-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 16px; }
     .to-pack-card {
       background: var(--surface); border: 1.5px solid var(--border); border-radius: 16px;
@@ -5188,8 +5202,12 @@
           correctCnt, totalQ: qs.length, unansweredCnt, pct, autoLoggedCnt, reviewItems
         };
 
+        if (!state.completedTryouts || typeof state.completedTryouts !== 'object') state.completedTryouts = {};
+        state.completedTryouts[activeTo.pkg.id] = { total, passed, date: todayStr() };
+
         state.scoreHistory.unshift({
           id: 'hist-' + Date.now(),
+          pkgId: activeTo.pkg.id,
           label: `${activeTo.pkg.title} (${passed ? 'LULUS PG' : 'Belum PG'})`,
           twk, tiu, tkp, total, passed,
           date: todayStr()
@@ -5252,12 +5270,18 @@
 
         // 1. Pilih Paket Simulasi CAT Asli (Tryout CAT 1 s.d. 47)
         if (!activeTo) {
+          const doneMap = state.completedTryouts || {};
           el.innerHTML = `
             <div class="to-pack-grid">
-              ${TRYOUT_PACKAGES.map((p, idx) => `
-                <div class="to-pack-card">
+              ${TRYOUT_PACKAGES.map((p, idx) => {
+                const histMatch = (state.scoreHistory || []).find(h => h.pkgId === p.id || (h.label && (h.label.includes(`Tryout CAT ${idx + 1} `) || h.label.includes(`#${String(p.bab).padStart(2, '0')}`))));
+                const doneInfo = doneMap[p.id] || (histMatch ? { total: histMatch.total, passed: histMatch.passed } : null);
+                const isDone = !!doneInfo;
+                return `
+                <div class="to-pack-card ${isDone ? 'done' : ''}">
                   <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;">
                     <span class="badge-soft">110 Soal • 100 Menit</span>
+                    ${isDone ? `<span class="to-done-badge">✓ Selesai • ${doneInfo.total}/550</span>` : ''}
                   </div>
                   <h4>Tryout CAT ${idx + 1}</h4>
                   <p class="to-pack-meta" style="flex:1;">${escapeHtml(p.desc)}</p>
@@ -5266,11 +5290,12 @@
                     <span class="subtes-badge tiu">TIU 35</span>
                     <span class="subtes-badge tkp">TKP 45</span>
                   </div>
-                  <button type="button" class="btn btn-primary btn-sm btn-block" data-to-start="${p.id}" ${loadingToId ? 'disabled' : ''}>
-                    ${loadingToId === p.id ? '⏳ Memuat 110 Soal...' : '▶ Mulai Tryout (100 Mnt)'}
+                  <button type="button" class="btn ${isDone ? 'btn-success' : 'btn-primary'} btn-sm btn-block" data-to-start="${p.id}" ${loadingToId ? 'disabled' : ''}>
+                    ${loadingToId === p.id ? '⏳ Memuat 110 Soal...' : (isDone ? '🔁 Ulangi Tryout' : '▶ Mulai Tryout (100 Mnt)')}
                   </button>
                 </div>
-              `).join('')}
+              `;
+              }).join('')}
             </div>
 
             <details class="card" style="margin-top:16px;padding:16px;">
