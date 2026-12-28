@@ -1763,9 +1763,9 @@
               <div class="quick-launch-box">
                 <div class="quick-launch-title">Akses Cepat Sesi Belajar</div>
                 <div class="quick-launch-grid">
-                  <button type="button" class="quick-btn" data-goto="timer"><svg class="hi hi-sm"><use href="#hi-stopwatch"/></svg> Timer CAT 100 Mnt</button>
+                  <button type="button" class="quick-btn" data-goto="timer"><svg class="hi hi-sm"><use href="#hi-stopwatch"/></svg> Uji Coba TO CAT</button>
                   <button type="button" class="quick-btn" data-goto="study"><svg class="hi hi-sm"><use href="#hi-graduation"/></svg> Flashcard &amp; Kuis</button>
-                  <button type="button" class="quick-btn" data-goto="resources"><svg class="hi hi-sm"><use href="#hi-folder"/></svg> Folder Bank Soal</button>
+                  <button type="button" class="quick-btn" data-goto="resources"><svg class="hi hi-sm"><use href="#hi-folder"/></svg> Rak Materi 21 Topik</button>
                   <button type="button" class="quick-btn" data-goto="evaluator"><svg class="hi hi-sm"><use href="#hi-chart-bar"/></svg> Catat Error Log</button>
                 </div>
               </div>
@@ -2582,10 +2582,10 @@
           }
         ],
         defaultDailyChecklist: [
-          { id: 'd-1', text: 'Pemanasan 10 flashcard Sinonim–Antonim / UUD 1945 (10–15 mnt)', tag: 'Pagi' },
-          { id: 'd-2', text: 'Baca 1 topik Catatan SKD / Ebook Materi (25–30 mnt)', tag: 'Materi' },
-          { id: 'd-3', text: 'Drilling 30–50 soal Bank Soal dengan timer (40–45 mnt)', tag: 'Latihan' },
-          { id: 'd-4', text: 'Catat minimal 3 temuan salah ke Error Log & pahami konsepnya (15 mnt)', tag: 'Evaluasi' }
+          { id: 'd-1', text: 'Pemanasan 10 flashcard Sinonim–Antonim / UUD 1945 (10–15 mnt)', tag: 'Pagi', tab: 'study', studyMode: 'flashcards', cta: '🃏 Buka Flashcard →' },
+          { id: 'd-2', text: 'Baca 1 topik Rak Materi SKD & Cheatsheet (25–30 mnt)', tag: 'Materi', tab: 'resources', cta: '📚 Buka Materi →' },
+          { id: 'd-3', text: 'Latihan 1 sesi Uji Coba TO CAT 110 Soal (40–100 mnt)', tag: 'Latihan', tab: 'timer', cta: '🏆 Mulai TO CAT →' },
+          { id: 'd-4', text: 'Evaluasi minimal 3 temuan salah di Error Log & pahami konsepnya (15 mnt)', tag: 'Evaluasi', tab: 'evaluator', cta: '📝 Cek Error Log →' }
         ],
         // Kisi-kisi Resmi SKD CPNS (Kep. MenPAN-RB No. 678/2026) + Integrasi Cheatsheet SKD 50 Lembar & Kuis Review
         syllabus: [
@@ -4176,14 +4176,25 @@
           `;
         }).join('');
 
+        const QUEST_PRESETS = {
+          'd-1': { tab: 'study', studyMode: 'flashcards', cta: '🃏 Flashcard →' },
+          'd-2': { tab: 'resources', cta: '📚 Materi →' },
+          'd-3': { tab: 'timer', cta: '🏆 Mulai TO →' },
+          'd-4': { tab: 'evaluator', cta: '📝 Error Log →' }
+        };
         document.getElementById('todayDateLabel').textContent = new Date().toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
         document.getElementById('dailyChecklistContainer').innerHTML = state.dailyItems.map(item => {
           const checked = !!state.dailyChecked[item.id];
+          const preset = QUEST_PRESETS[item.id] || (item.tab ? item : null);
+          const tabAttr = preset ? `data-quest-tab="${preset.tab}" ${preset.studyMode ? `data-quest-mode="${preset.studyMode}"` : ''}` : '';
+          const ctaLabel = preset ? (preset.cta || 'Kerjakan →') : '';
           return `
-            <div class="daily-row ${checked ? 'checked' : ''}">
-              <input type="checkbox" id="chk-${item.id}" data-daily-check="${item.id}" ${checked ? 'checked' : ''} />
-              <label for="chk-${item.id}">${escapeHtml(item.text)}</label>
-              ${item.tag ? `<span class="daily-tag">${escapeHtml(item.tag)}</span>` : ''}
+            <div class="daily-row ${checked ? 'checked' : ''}" style="gap:10px;align-items:center;">
+              <input type="checkbox" id="chk-${item.id}" data-daily-check="${item.id}" ${checked ? 'checked' : ''} title="Tandai quest selesai" />
+              <div style="flex:1;min-width:0;${preset ? 'cursor:pointer;' : ''}" ${tabAttr}>
+                <div style="font-weight:600;font-size:13.5px;line-height:1.35;${checked ? 'text-decoration:line-through;opacity:0.65;' : ''}">${escapeHtml(item.text)}</div>
+              </div>
+              ${preset ? `<button type="button" class="btn btn-primary btn-xs" style="white-space:nowrap;flex-shrink:0;" ${tabAttr}>${ctaLabel}</button>` : (item.tag ? `<span class="daily-tag">${escapeHtml(item.tag)}</span>` : '')}
               <button type="button" class="daily-del" data-daily-del="${item.id}" title="Hapus">✕</button>
             </div>
           `;
@@ -5354,7 +5365,25 @@
         });
         document.getElementById('dailyChecklistContainer').addEventListener('click', e => {
           const d = e.target.closest('[data-daily-del]');
-          if (d) { state.dailyItems = state.dailyItems.filter(i => i.id !== d.dataset.dailyDel); delete state.dailyChecked[d.dataset.dailyDel]; saveState(); renderDashboard(); }
+          if (d) { state.dailyItems = state.dailyItems.filter(i => i.id !== d.dataset.dailyDel); delete state.dailyChecked[d.dataset.dailyDel]; saveState(); renderDashboard(); return; }
+          const qNav = e.target.closest('[data-quest-tab]');
+          if (qNav) {
+            const targetTab = qNav.dataset.questTab;
+            const targetMode = qNav.dataset.questMode;
+            switchTab(targetTab);
+            if (targetTab === 'study' && targetMode) {
+              activeStudyMode = targetMode;
+              document.querySelectorAll('#studyModeSwitch .seg-btn').forEach(x => x.classList.toggle('active', x.dataset.mode === targetMode));
+              ['notes', 'flashcards', 'quiz'].forEach(m => {
+                const el = document.getElementById('study-' + m);
+                if (el) el.hidden = m !== targetMode;
+              });
+              if (targetMode === 'flashcards') renderFlashcard();
+              else if (targetMode === 'quiz') renderQuiz();
+            } else if (targetTab === 'evaluator') {
+              setTimeout(() => document.getElementById('errorLogList')?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 120);
+            }
+          }
         });
         document.getElementById('addDailyForm').addEventListener('submit', e => {
           e.preventDefault(); const inp = document.getElementById('newDailyInput'); if (!inp.value.trim()) return;
