@@ -2267,8 +2267,6 @@
       </div>
       <div id="topicModalBody"></div>
       <div class="modal-actions">
-        <a class="btn btn-ghost btn-sm" id="topicModalDriveBtn" href="#" target="_blank" rel="noopener noreferrer">📁 Bank Soal ↗</a>
-        <a class="btn btn-ghost btn-sm" href="https://drive.google.com/file/d/1EjWOi-6Wvgbz318pSGrg_HJQwyDkBwIY/view" target="_blank" rel="noopener noreferrer">📄 PDF Cheatsheet ↗</a>
         <div class="spacer"></div>
         <button type="button" class="btn btn-success btn-sm" id="topicModalMasterBtn">✓ Tandai Dikuasai</button>
       </div>
@@ -4664,15 +4662,6 @@
         document.getElementById('topicModalSheets').textContent = id === 'syl-update-2026' ? s.sheets : `Cheatsheet ${s.sheets || ''}`;
         document.getElementById('topicModalTitle').textContent = s.title;
         document.getElementById('topicModalQuizTabBtn').textContent = `🎯 Kuis Review (${(s.quiz || []).length})`;
-
-        const driveBtn = document.getElementById('topicModalDriveBtn');
-        if (s.pdfUrl) {
-          driveBtn.href = s.pdfUrl;
-          driveBtn.textContent = '📄 Buka PDF Perubahan 2026 ↗';
-        } else {
-          driveBtn.href = getSubtesDriveUrl(s.subtes);
-          driveBtn.textContent = `📁 Bank Soal ${s.subtes} ↗`;
-        }
 
         const mBtn = document.getElementById('topicModalMasterBtn');
         mBtn.hidden = id === 'syl-update-2026';
