@@ -1779,7 +1779,7 @@
             <div>
               <span class="kisi-banner-eyebrow">📋 DASAR SURAT KEP. MENPAN-RB NO. 678 TAHUN 2026</span>
               <h2>Rak Materi Per Pembahasan SKD CPNS</h2>
-              <p>21 kisi-kisi resmi lengkap dengan jumlah soal, bentuk soal, ringkasan materi, dan akses cepat bank soal Google Drive.</p>
+              <p>21 kisi-kisi resmi lengkap dengan jumlah soal, bentuk soal, ringkasan materi cheatsheet, dan kuis latihan per topik.</p>
             </div>
             <div class="kisi-progress-box">
               <strong id="kisiMasteredCount">0 / 21</strong>
@@ -1791,27 +1791,18 @@
             <div class="toolbar-row">
               <div class="search-wrap">
                 <span class="search-icon"><svg class="hi hi-sm"><use href="#hi-search"/></svg></span>
-                <input type="search" id="resourceSearch" placeholder="Cari pembahasan (cth. Silogisme, Integritas, Deret, Pelayanan) atau folder Drive..." />
+                <input type="search" id="resourceSearch" placeholder="Cari pembahasan (cth. Silogisme, Integritas, Deret, Pelayanan)..." />
               </div>
-              <button type="button" class="btn btn-primary btn-sm" id="addResourceBtn">+ Tambah Link Drive</button>
             </div>
             <div class="filter-pills" id="resourceFilters">
               <button type="button" class="pill active" data-cat="all">Semua Pembahasan (21)</button>
               <button type="button" class="pill twk" data-cat="TWK">TWK • 5 Topik (30 Soal)</button>
               <button type="button" class="pill tiu" data-cat="TIU">TIU • 10 Topik (35 Soal)</button>
               <button type="button" class="pill tkp" data-cat="TKP">TKP • 6 Topik (46 Soal)</button>
-              <button type="button" class="pill" data-cat="links">📁 Bank Soal &amp; Tryout</button>
             </div>
           </div>
 
           <div id="syllabusContainer"></div>
-          <div id="driveLinksSection" style="margin-top:24px;">
-            <div class="topic-group-head">
-              <div class="topic-group-title"><span>📁</span><span>Folder Google Drive &amp; Portal Tryout</span></div>
-              <span class="muted-sm">Klik untuk buka langsung atau edit tautan</span>
-            </div>
-            <div class="resource-grid" id="resourceGrid"></div>
-          </div>
         </section>
 
         <!-- ===================== TAB 3: RINGKASAN & KUIS ===================== -->
@@ -3594,7 +3585,7 @@
       const STORAGE_KEY = 'cpns_hub_state_v1';
       const TAB_META = {
         dashboard: { title: 'Dashboard & Tracker', sub: 'Progres 5 fase, ritme harian & target SKD' },
-        resources: { title: 'Rak Materi & Bank Soal', sub: 'Semua tautan Google Drive & portal tryout dalam satu klik' },
+        resources: { title: 'Rak Materi Per Pembahasan', sub: '21 kisi-kisi resmi SKD CPNS 2026 lengkap dengan ringkasan cheatsheet & kuis' },
         study: { title: 'Ringkasan, Flashcard & Kuis', sub: 'Bhinneka Tunggal Ika, Sistematika UUD 1945 & Sinonim–Antonim TIU' },
         timer: { title: 'Uji Coba Tryout (TO) CAT', sub: 'Kerjakan paket TO langsung di web atau gunakan Timer CAT 100 Menit' },
         evaluator: { title: 'Capaian, Streak & Evaluasi', sub: 'Level XP, lencana capaian, target streak, kalkulator PG & error log' },
@@ -4211,114 +4202,75 @@
 
       function renderResources() {
         const sylContainer = document.getElementById('syllabusContainer');
-        const driveSection = document.getElementById('driveLinksSection');
-        const grid = document.getElementById('resourceGrid');
         const q = resSearchQuery.trim().toLowerCase();
 
         const masteredCnt = DATA.syllabus.filter(s => state.masteredSyllabus[s.id]).length;
         document.getElementById('kisiMasteredCount').textContent = `${masteredCnt} / ${DATA.syllabus.length}`;
 
-        if (activeResCat === 'links') {
-          sylContainer.innerHTML = '';
-          driveSection.style.marginTop = '0px';
-          driveSection.hidden = false;
-        } else {
-          driveSection.style.marginTop = '26px';
-          driveSection.hidden = false;
-          const filteredSyl = DATA.syllabus.filter(s => {
-            const matchSub = activeResCat === 'all' || s.subtes === activeResCat;
-            const matchQ = !q ||
-              s.title.toLowerCase().includes(q) ||
-              s.bentuk.toLowerCase().includes(q) ||
-              s.subtes.toLowerCase().includes(q) ||
-              s.tip.toLowerCase().includes(q) ||
-              (s.cues || []).some(c => c.toLowerCase().includes(q)) ||
-              (s.points || []).some(p => p.toLowerCase().includes(q));
-            return matchSub && matchQ;
-          });
-
-          const groups = [
-            { key: 'TWK', label: 'Tes Wawasan Kebangsaan (TWK)', meta: '5 Pembahasan • 30 Soal • PG 65' },
-            { key: 'TIU', label: 'Tes Intelegensi Umum (TIU)', meta: '10 Pembahasan • 35 Soal • PG 80' },
-            { key: 'TKP', label: 'Tes Karakteristik Pribadi (TKP)', meta: '6 Pembahasan • 46 Soal • PG 166' }
-          ];
-
-          const htmlParts = [];
-          groups.forEach(g => {
-            const items = filteredSyl.filter(s => s.subtes === g.key);
-            if (!items.length) return;
-            htmlParts.push(`
-              <div class="topic-group-head">
-                <div class="topic-group-title">
-                  <span class="subtes-badge ${g.key.toLowerCase()}">${g.key}</span>
-                  <span>${g.label}</span>
-                </div>
-                <span class="muted-sm">${g.meta}</span>
-              </div>
-              <div class="topic-grid">
-                ${items.map(s => {
-                  const done = !!state.masteredSyllabus[s.id];
-                  const qCount = (s.quiz || []).length;
-                  return `
-                    <div class="topic-card ${s.subtes.toLowerCase()} ${done ? 'studied' : ''}">
-                      <div class="topic-card-top">
-                        <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">
-                          <span class="subtes-badge ${s.subtes.toLowerCase()}">${s.subtes}</span>
-                          <span class="sheet-pill">${escapeHtml(s.sheets || '')}</span>
-                        </div>
-                        <span class="soal-count-pill">${s.count} SOAL</span>
-                      </div>
-                      <h4>${escapeHtml(s.title)}</h4>
-                      <div class="topic-bentuk">
-                        <strong>Bentuk Soal</strong>
-                        ${escapeHtml(s.bentuk)}
-                      </div>
-                      <p class="topic-tip-preview">${escapeHtml(s.tip)}</p>
-                      <div class="topic-actions">
-                        <button type="button" class="btn btn-primary btn-sm" data-topic-open="${s.id}" data-open-mode="materi"><svg class="hi hi-sm"><use href="#hi-book-open"/></svg> Materi</button>
-                        <button type="button" class="btn btn-ghost btn-sm" data-topic-open="${s.id}" data-open-mode="quiz"><svg class="hi hi-sm"><use href="#hi-graduation"/></svg> Kuis (${qCount})</button>
-                        <button type="button" class="btn ${done ? 'btn-success' : 'btn-ghost'} btn-sm" data-topic-toggle="${s.id}" title="Tandai Sudah Dipelajari"><svg class="hi hi-sm"><use href="#hi-check"/></svg></button>
-                      </div>
-                    </div>
-                  `;
-                }).join('')}
-              </div>
-            `);
-          });
-
-          sylContainer.innerHTML = htmlParts.length
-            ? htmlParts.join('')
-            : `<div class="card" style="text-align:center;padding:28px;">Tidak ada pembahasan yang cocok dengan kata kunci "<strong>${escapeHtml(resSearchQuery)}</strong>".</div>`;
-        }
-
-        const list = state.resources.filter(r => {
-          if (activeResCat === 'TWK') return r.id === 'res-twk' || r.category === 'materi' || r.category === 'tryout';
-          if (activeResCat === 'TIU') return r.id === 'res-tiu' || r.category === 'materi' || r.category === 'tryout';
-          if (activeResCat === 'TKP') return r.id === 'res-tkp' || r.category === 'materi' || r.category === 'tryout';
-          return !q || r.title.toLowerCase().includes(q) || (r.description || '').toLowerCase().includes(q);
+        const filteredSyl = DATA.syllabus.filter(s => {
+          const matchSub = activeResCat === 'all' || s.subtes === activeResCat;
+          const matchQ = !q ||
+            s.title.toLowerCase().includes(q) ||
+            s.bentuk.toLowerCase().includes(q) ||
+            s.subtes.toLowerCase().includes(q) ||
+            s.tip.toLowerCase().includes(q) ||
+            (s.cues || []).some(c => c.toLowerCase().includes(q)) ||
+            (s.points || []).some(p => p.toLowerCase().includes(q));
+          return matchSub && matchQ;
         });
 
-        const catLabel = { tryout: 'Portal Tryout', subtes: 'Bank Soal Subtes', materi: 'Materi & Ebook', admin: 'Administrasi', tambahan: 'Drive Tambahan' };
-        grid.innerHTML = list.length ? list.map(r => {
-          const isBroken = r.needsFix || r.url.endsWith('/fold');
-          return `
-            <div class="res-card ${isBroken ? 'needs-fix' : ''}">
-              <div class="res-top">
-                <span class="res-cat-tag ${r.category === 'tryout' ? 'tryout' : ''} ${isBroken ? 'warn' : ''}">
-                  ${isBroken ? '⚠️ Perlu Lengkapi URL' : (catLabel[r.category] || 'Tautan')}
-                </span>
-                <span class="muted-sm">${escapeHtml(r.type || 'Link')}</span>
+        const groups = [
+          { key: 'TWK', label: 'Tes Wawasan Kebangsaan (TWK)', meta: '5 Pembahasan • 30 Soal • PG 65' },
+          { key: 'TIU', label: 'Tes Intelegensi Umum (TIU)', meta: '10 Pembahasan • 35 Soal • PG 80' },
+          { key: 'TKP', label: 'Tes Karakteristik Pribadi (TKP)', meta: '6 Pembahasan • 46 Soal • PG 166' }
+        ];
+
+        const htmlParts = [];
+        groups.forEach(g => {
+          const items = filteredSyl.filter(s => s.subtes === g.key);
+          if (!items.length) return;
+          htmlParts.push(`
+            <div class="topic-group-head">
+              <div class="topic-group-title">
+                <span class="subtes-badge ${g.key.toLowerCase()}">${g.key}</span>
+                <span>${g.label}</span>
               </div>
-              <h4>${escapeHtml(r.title)}</h4>
-              <p class="res-desc">${escapeHtml(r.description || '')}</p>
-              ${isBroken && r.note ? `<div class="res-note">${escapeHtml(r.note)}</div>` : ''}
-              <div class="res-actions">
-                <a class="btn btn-primary btn-sm" href="${escapeHtml(r.url)}" target="_blank" rel="noopener noreferrer"><span>Buka Tautan</span><svg class="hi hi-sm"><use href="#hi-ext"/></svg></a>
-                <button type="button" class="btn btn-ghost btn-sm" data-res-edit="${r.id}"><svg class="hi hi-sm"><use href="#hi-edit"/></svg><span>Edit</span></button>
-              </div>
+              <span class="muted-sm">${g.meta}</span>
             </div>
-          `;
-        }).join('') : `<div class="card" style="grid-column:1/-1;text-align:center;padding:22px;">Tidak ada folder Drive yang cocok.</div>`;
+            <div class="topic-grid">
+              ${items.map(s => {
+                const done = !!state.masteredSyllabus[s.id];
+                const qCount = (s.quiz || []).length;
+                return `
+                  <div class="topic-card ${s.subtes.toLowerCase()} ${done ? 'studied' : ''}">
+                    <div class="topic-card-top">
+                      <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">
+                        <span class="subtes-badge ${s.subtes.toLowerCase()}">${s.subtes}</span>
+                        <span class="sheet-pill">${escapeHtml(s.sheets || '')}</span>
+                      </div>
+                      <span class="soal-count-pill">${s.count} SOAL</span>
+                    </div>
+                    <h4>${escapeHtml(s.title)}</h4>
+                    <div class="topic-bentuk">
+                      <strong>Bentuk Soal</strong>
+                      ${escapeHtml(s.bentuk)}
+                    </div>
+                    <p class="topic-tip-preview">${escapeHtml(s.tip)}</p>
+                    <div class="topic-actions">
+                      <button type="button" class="btn btn-primary btn-sm" data-topic-open="${s.id}" data-open-mode="materi"><svg class="hi hi-sm"><use href="#hi-book-open"/></svg> Materi</button>
+                      <button type="button" class="btn btn-ghost btn-sm" data-topic-open="${s.id}" data-open-mode="quiz"><svg class="hi hi-sm"><use href="#hi-graduation"/></svg> Kuis (${qCount})</button>
+                      <button type="button" class="btn ${done ? 'btn-success' : 'btn-ghost'} btn-sm" data-topic-toggle="${s.id}" title="Tandai Sudah Dipelajari"><svg class="hi hi-sm"><use href="#hi-check"/></svg></button>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          `);
+        });
+
+        sylContainer.innerHTML = htmlParts.length
+          ? htmlParts.join('')
+          : `<div class="card" style="text-align:center;padding:28px;">Tidak ada pembahasan yang cocok dengan kata kunci "<strong>${escapeHtml(resSearchQuery)}</strong>".</div>`;
       }
 
       let activeTopicModalTab = 'materi';
@@ -5415,8 +5367,8 @@
           const p = e.target.closest('.pill'); if (!p) return; activeResCat = p.dataset.cat;
           document.querySelectorAll('#resourceFilters .pill').forEach(x => x.classList.toggle('active', x === p)); renderResources();
         });
-        document.getElementById('addResourceBtn').addEventListener('click', () => openResourceModal(null));
-        document.getElementById('resourceGrid').addEventListener('click', e => { const ed = e.target.closest('[data-res-edit]'); if (ed) openResourceModal(ed.dataset.resEdit); });
+        document.getElementById('addResourceBtn')?.addEventListener('click', () => openResourceModal(null));
+        document.getElementById('resourceGrid')?.addEventListener('click', e => { const ed = e.target.closest('[data-res-edit]'); if (ed) openResourceModal(ed.dataset.resEdit); });
 
         // Syllabus + Cheatsheet + Mini-Quiz interactions
         document.getElementById('syllabusContainer').addEventListener('click', e => {
