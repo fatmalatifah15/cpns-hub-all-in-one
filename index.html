@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <link rel="manifest" href="/manifest.json" />
-  <title>CPNS Hub All-in-One — Belajar CPNS dari NOL</title>
+  <title>CPNS Hub All-in-One — Belajar CPNS Setiap Hari Yuk!</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -1412,7 +1412,7 @@
         <span>CPNS<em>Hub</em></span>
       </div>
       <div class="gate-side-body">
-        <h1>Belajar CPNS dari <em>NOL</em></h1>
+        <h1>Belajar CPNS <em>Setiap Hari Yuk!</em></h1>
         <div class="gate-points">
           <div class="gate-point">
             <span class="gate-point-icon"><svg class="hi hi-lg"><use href="#hi-stopwatch"/></svg></span>
@@ -1567,7 +1567,7 @@
           <div class="hero-banner">
             <div style="flex:1;min-width:250px;">
               <div class="hero-eyebrow">✨ TARGET SKD CPNS 2026 · SISTEM CAT</div>
-              <h1><span id="heroGreeting">Belajar CPNS dari</span> <em>NOL</em> 👋</h1>
+              <h1><span id="heroGreeting">Belajar CPNS</span> <em>Setiap Hari Yuk!</em> 👋</h1>
               <p>Satu langkah lebih dekat menuju NIP impian. Kelola 5 fase, 21 kisi-kisi + cheatsheet, dan jaga streak belajar harianmu!</p>
               <div class="hero-actions">
                 <button type="button" class="btn-hero-white" data-goto="timer"><svg class="hi"><use href="#hi-stopwatch"/></svg><span>Mulai Uji Coba TO</span></button>
@@ -4071,7 +4071,7 @@
 
         const greetEl = document.getElementById('heroGreeting');
         if (greetEl) {
-          greetEl.textContent = currentUser ? `Hai ${currentUser.displayName || currentUser.username}, Belajar CPNS dari` : 'Belajar CPNS dari';
+          greetEl.textContent = currentUser ? `Hai ${currentUser.displayName || currentUser.username}, Belajar CPNS` : 'Belajar CPNS';
         }
         const xpVal = (doneTasks * 20) + (DATA.syllabus.filter(s => state.masteredSyllabus[s.id]).length * 25) + (state.scoreHistory.length * 50) + ((state.streak || 0) * 15);
         const topSt = document.getElementById('topbarStreakVal');
@@ -5240,7 +5240,7 @@
           }
           const ok = await sendStreakNotification(
             `🔥 Jaga Streak ${state.streak || 0} Hari — CPNS Hub!`,
-            'Waktunya belajar CPNS dari NOL! Selesaikan checklist ritme harianmu hari ini.'
+            'Waktunya Belajar CPNS Setiap Hari Yuk! Selesaikan checklist ritme harianmu hari ini.'
           );
           if (ok) showToast('Notifikasi tes terkirim!');
         });
@@ -5259,7 +5259,7 @@
             `DTSTART:${dtStart}`,
             `DTEND:${dtEnd}`,
             'RRULE:FREQ=DAILY',
-            'SUMMARY:🔥 Belajar CPNS dari NOL — Jaga Streak Harian!',
+            'SUMMARY:🔥 Belajar CPNS Setiap Hari Yuk! — Jaga Streak Harian!',
             'DESCRIPTION:Buka https://cpns-hub-all-in-one.pages.dev dan selesaikan ritme belajar harianmu!',
             'BEGIN:VALARM',
             'TRIGGER:-PT0M',
