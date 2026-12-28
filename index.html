@@ -268,28 +268,30 @@
     .btn-hero-glass:hover { background: #fff; border-color: #0284c7; }
     [data-theme="dark"] .btn-hero-glass { background: rgba(255,255,255,0.14); color: #fff; border-color: rgba(255,255,255,0.28); }
 
+    @keyframes heroChibiFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
     .hero-right-col {
       position: relative; z-index: 1;
-      display: flex; flex-direction: column; gap: 12px;
-      width: 340px; max-width: 100%; flex-shrink: 0;
+      display: flex; flex-direction: column; align-items: center; gap: 10px;
+      width: 350px; max-width: 100%; flex-shrink: 0;
     }
     .hero-asn-wrap {
-      border-radius: 20px; overflow: hidden;
-      border: 2px solid rgba(255, 255, 255, 0.88);
-      background: linear-gradient(180deg, #e0f2fe 0%, #bae6fd 100%);
-      box-shadow: 0 12px 26px -12px rgba(2, 132, 199, 0.34);
-    }
-    [data-theme="dark"] .hero-asn-wrap {
-      border-color: rgba(125, 211, 252, 0.3);
-      background: rgba(15, 32, 54, 0.6);
+      width: 100%; background: transparent; border: none; box-shadow: none;
+      overflow: visible; padding: 0; margin-bottom: -6px;
     }
     .hero-asn-img {
-      width: 100%; height: auto; aspect-ratio: 16 / 9;
-      object-fit: cover; object-position: center 22%;
-      display: block;
+      width: 100%; height: auto; display: block;
+      filter: drop-shadow(0 12px 18px rgba(2, 132, 199, 0.24));
+      animation: heroChibiFloat 3.6s ease-in-out infinite;
+      pointer-events: none; user-select: none;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .hero-asn-img { animation: none; }
     }
     .hero-mascot-card {
-      position: relative; z-index: 1;
+      position: relative; z-index: 1; width: 100%;
       background: rgba(255, 255, 255, 0.82); backdrop-filter: blur(10px);
       border: 1.5px solid rgba(255, 255, 255, 0.9);
       border-radius: 22px; padding: 14px 18px;
@@ -1830,7 +1832,7 @@
             </div>
             <div class="hero-right-col">
               <div class="hero-asn-wrap">
-                <img class="hero-asn-img" src="https://raw.githubusercontent.com/fatmalatifah15/cpns-hub-all-in-one/main/assets/hero-asn-3d.jpg" alt="Ilustrasi 3D Tim ASN Batik KORPRI CPNS 2026" loading="eager" />
+                <img class="hero-asn-img" src="https://raw.githubusercontent.com/fatmalatifah15/cpns-hub-all-in-one/main/assets/hero-asn-chibi.png" alt="Animasi Chibi 3D Tim ASN Batik KORPRI CPNS 2026" loading="eager" />
               </div>
               <div class="hero-mascot-card">
                 <div class="daily-ring" id="heroDailyRing" style="--ring-pct:0%;">
