@@ -246,6 +246,17 @@
       background: linear-gradient(135deg, #0c2d4d 0%, #0f3d66 55%, #075985 100%);
       color: #f0f9ff; border-color: rgba(56, 189, 248, 0.25);
     }
+    .hero-banner::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 0;
+      opacity: 0.22;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='none' stroke='%230369a1' stroke-width='1.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M80 0 L160 80 L80 160 L0 80 Z' stroke-opacity='0.35'/%3E%3Cpath d='M80 14 L146 80 L80 146 L14 80 Z' stroke-opacity='0.22' stroke-dasharray='3 4'/%3E%3C!-- Ukiran Sulur Bunga Atas & Bawah --%3E%3Cpath d='M80 20 C72 28 62 30 56 24 C59 34 68 40 80 42 C92 40 101 34 104 24 C98 30 88 28 80 20 Z' stroke-opacity='0.65'/%3E%3Cpath d='M80 42 C70 46 62 52 58 60 C68 58 75 53 80 48 C85 53 92 58 102 60 C98 52 90 46 80 42 Z' stroke-opacity='0.55'/%3E%3Cpath d='M80 140 C72 132 62 130 56 136 C59 126 68 120 80 118 C92 120 101 126 104 136 C98 130 88 132 80 140 Z' stroke-opacity='0.65'/%3E%3Cpath d='M80 118 C70 114 62 108 58 100 C68 102 75 107 80 112 C85 107 92 102 102 100 C98 108 90 114 80 118 Z' stroke-opacity='0.55'/%3E%3C!-- Siluet Halus Sayap & Pohon Beringin KORPRI Tengah --%3E%3Cpath d='M54 74 C52 88 64 96 80 96 C96 96 108 88 106 74 C101 82 93 87 80 87 C67 87 59 82 54 74 Z' stroke-opacity='0.78' stroke-width='1.35'/%3E%3Cpath d='M67 85 L67 79 L93 79 L93 85 M72 79 L72 85 M77 79 L77 85 M83 79 L83 85 M88 79 L88 85' stroke-opacity='0.65'/%3E%3Cpath d='M69 78 C66 71 71 64 80 63 C89 64 94 71 91 78' stroke-opacity='0.75' stroke-width='1.25'/%3E%3Cpath d='M73 74 C74 69 77 67 80 67 C83 67 86 69 87 74' stroke-opacity='0.5'/%3E%3C!-- Ornamen Sulur Kiri Kanan --%3E%3Cpath d='M18 80 C24 72 30 68 38 72 C34 78 28 80 22 80 C28 80 34 82 38 88 C30 92 24 88 18 80 Z' stroke-opacity='0.55'/%3E%3Cpath d='M142 80 C136 72 130 68 122 72 C126 78 132 80 138 80 C132 80 126 82 122 88 C130 92 136 88 142 80 Z' stroke-opacity='0.55'/%3E%3C!-- Bunga Kecil Sudut --%3E%3Ccircle cx='34' cy='34' r='5' stroke-opacity='0.45'/%3E%3Ccircle cx='126' cy='34' r='5' stroke-opacity='0.45'/%3E%3Ccircle cx='34' cy='126' r='5' stroke-opacity='0.45'/%3E%3Ccircle cx='126' cy='126' r='5' stroke-opacity='0.45'/%3E%3C/g%3E%3Cg fill='%23ffffff' fill-opacity='0.55'%3E%3Ccircle cx='80' cy='14' r='2.1'/%3E%3Ccircle cx='80' cy='146' r='2.1'/%3E%3Ccircle cx='34' cy='34' r='1.8'/%3E%3Ccircle cx='126' cy='34' r='1.8'/%3E%3Ccircle cx='34' cy='126' r='1.8'/%3E%3Ccircle cx='126' cy='126' r='1.8'/%3E%3Ccircle cx='50' cy='50' r='1.4'/%3E%3Ccircle cx='110' cy='50' r='1.4'/%3E%3Ccircle cx='50' cy='110' r='1.4'/%3E%3Ccircle cx='110' cy='110' r='1.4'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 160px 160px;
+    }
+    [data-theme="dark"] .hero-banner::before {
+      opacity: 0.16;
+      filter: brightness(2.2);
+    }
+    .hero-banner > * { position: relative; z-index: 1; }
     .hero-banner::after {
       content: ""; position: absolute; right: -20px; bottom: -30px;
       width: 240px; height: 240px; border-radius: 50%;
