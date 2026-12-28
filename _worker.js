@@ -1,0 +1,404 @@
+// CPNS Hub All-in-One — Cloudflare Pages Worker + D1 Database (Auth, Sync & Admin Audit)
+
+const GITHUB_INDEX_URL = 'https://raw.githubusercontent.com/fatmalatifah15/cpns-hub-all-in-one/main/index.html';
+const SESSION_COOKIE = 'cpns_session';
+const SESSION_DAYS = 30;
+
+function json(data, status = 200, extraHeaders = {}) {
+  return new Response(JSON.stringify(data), {
+    status,
+    headers: {
+      'Content-Type': 'application/json; charset=utf-8',
+      'Cache-Control': 'no-store',
+      ...extraHeaders
+    }
+  });
+}
+
+function toHex(buf) {
+  return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
+function randomHex(bytes = 32) {
+  const arr = new Uint8Array(bytes);
+  crypto.getRandomValues(arr);
+  return toHex(arr);
+}
+
+async function hashPassword(password, saltHex) {
+  const enc = new TextEncoder();
+  const key = await crypto.subtle.importKey('raw', enc.encode(password), 'PBKDF2', false, ['deriveBits']);
+  const bits = await crypto.subtle.deriveBits(
+    { name: 'PBKDF2', salt: enc.encode(saltHex), iterations: 100000, hash: 'SHA-256' },
+    key,
+    256
+  );
+  return toHex(bits);
+}
+
+function parseDeviceLabel(ua = '') {
+  if (/iPad/i.test(ua)) return 'iPad';
+  if (/iPhone/i.test(ua)) return 'iPhone';
+  if (/Android/i.test(ua)) return /Mobile/i.test(ua) ? 'Android HP' : 'Android Tablet';
+  if (/Windows/i.test(ua)) return 'Windows';
+  if (/Macintosh/i.test(ua)) return 'Mac';
+  return 'Browser';
+}
+
+function getTokenFromRequest(request) {
+  const auth = request.headers.get('Authorization') || '';
+  if (auth.startsWith('Bearer ')) return auth.slice(7).trim();
+  const cookie = request.headers.get('Cookie') || '';
+  const match = cookie.match(new RegExp(`(?:^|;\\s*)${SESSION_COOKIE}=([^;]+)`));
+  return match ? decodeURIComponent(match[1]) : null;
+}
+
+function makeSessionCookie(token, maxAgeSec) {
+  return `${SESSION_COOKIE}=${encodeURIComponent(token)}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${maxAgeSec}`;
+}
+
+async function logAudit(db, userId, username, action, detail, request) {
+  try {
+    const ua = parseDeviceLabel(request.headers.get('User-Agent') || '');
+    await db.prepare(
+      'INSERT INTO audit_logs (user_id, username, action, detail, user_agent, created_at) VALUES (?, ?, ?, ?, ?, ?)'
+    ).bind(userId || null, username || 'anonymous', action, detail || '', ua, new Date().toISOString()).run();
+  } catch (e) {
+    console.error('Audit log error:', e);
+  }
+}
+
+async function ensureDefaultAdmin(db) {
+  const countRow = await db.prepare('SELECT COUNT(*) AS cnt FROM users').first();
+  if (countRow && countRow.cnt > 0) return;
+  const salt = randomHex(16);
+  const hash = await hashPassword('admin123', salt);
+  const now = new Date().toISOString();
+  await db.prepare(
+    'INSERT OR IGNORE INTO users (username, display_name, password_hash, salt, role, created_at, last_active_at) VALUES (?, ?, ?, ?, ?, ?, ?)'
+  ).bind('admin', 'Administrator', hash, salt, 'admin', now, now).run();
+}
+
+async function getAuthUser(db, request) {
+  const token = getTokenFromRequest(request);
+  if (!token) return null;
+  const now = new Date().toISOString();
+  const row = await db.prepare(
+    `SELECT u.id, u.username, u.display_name, u.role, u.created_at, u.last_login_at, s.token
+     FROM sessions s
+     JOIN users u ON u.id = s.user_id
+     WHERE s.token = ? AND s.expires_at > ?`
+  ).bind(token, now).first();
+  return row || null;
+}
+
+async function createSession(db, userId) {
+  const token = randomHex(32);
+  const now = new Date();
+  const exp = new Date(now.getTime() + SESSION_DAYS * 86400 * 1000);
+  await db.prepare(
+    'INSERT INTO sessions (token, user_id, created_at, expires_at) VALUES (?, ?, ?, ?)'
+  ).bind(token, userId, now.toISOString(), exp.toISOString()).run();
+  return token;
+}
+
+async function handleApi(request, env) {
+  const db = env.DB;
+  if (!db) {
+    return json({ error: 'Database D1 (DB) belum terhubung di environment Cloudflare Pages.' }, 500);
+  }
+
+  await ensureDefaultAdmin(db);
+
+  const url = new URL(request.url);
+  const path = url.pathname;
+  const method = request.method;
+
+  // ---------- POST /api/auth/register ----------
+  if (path === '/api/auth/register' && method === 'POST') {
+    const body = await request.json().catch(() => ({}));
+    const rawUser = String(body.username || '').trim().toLowerCase();
+    const displayName = String(body.displayName || rawUser).trim().slice(0, 50);
+    const password = String(body.password || '');
+
+    if (!/^[a-z0-9_.-]{3,24}$/.test(rawUser)) {
+      return json({ error: 'Username harus 3–24 karakter (huruf kecil, angka, titik, atau underscore).' }, 400);
+    }
+    if (password.length < 4) {
+      return json({ error: 'Password minimal 4 karakter.' }, 400);
+    }
+
+    const exists = await db.prepare('SELECT id FROM users WHERE username = ?').bind(rawUser).first();
+    if (exists) {
+      return json({ error: 'Username sudah terdaftar. Silakan pilih username lain atau login.' }, 409);
+    }
+
+    const salt = randomHex(16);
+    const hash = await hashPassword(password, salt);
+    const now = new Date().toISOString();
+    const res = await db.prepare(
+      'INSERT INTO users (username, display_name, password_hash, salt, role, created_at, last_login_at, last_active_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)'
+    ).bind(rawUser, displayName || rawUser, hash, salt, 'user', now, now, now).run();
+
+    const userId = res.meta?.last_row_id;
+    const token = await createSession(db, userId);
+    await logAudit(db, userId, rawUser, 'REGISTER', `Pendaftaran akun baru (${displayName})`, request);
+
+    return json(
+      { user: { id: userId, username: rawUser, displayName: displayName || rawUser, role: 'user' }, token },
+      201,
+      { 'Set-Cookie': makeSessionCookie(token, SESSION_DAYS * 86400) }
+    );
+  }
+
+  // ---------- POST /api/auth/login ----------
+  if (path === '/api/auth/login' && method === 'POST') {
+    const body = await request.json().catch(() => ({}));
+    const username = String(body.username || '').trim().toLowerCase();
+    const password = String(body.password || '');
+
+    const user = await db.prepare('SELECT * FROM users WHERE username = ?').bind(username).first();
+    if (!user) {
+      return json({ error: 'Username atau password salah.' }, 401);
+    }
+    const calcHash = await hashPassword(password, user.salt);
+    if (calcHash !== user.password_hash) {
+      return json({ error: 'Username atau password salah.' }, 401);
+    }
+
+    const now = new Date().toISOString();
+    await db.prepare('UPDATE users SET last_login_at = ?, last_active_at = ? WHERE id = ?').bind(now, now, user.id).run();
+    const token = await createSession(db, user.id);
+    await logAudit(db, user.id, user.username, 'LOGIN', `Login berhasil (role: ${user.role})`, request);
+
+    const prog = await db.prepare('SELECT state_json, updated_at FROM user_progress WHERE user_id = ?').bind(user.id).first();
+    return json(
+      {
+        user: { id: user.id, username: user.username, displayName: user.display_name, role: user.role },
+        token,
+        progress: prog ? JSON.parse(prog.state_json) : null,
+        updatedAt: prog ? prog.updated_at : null
+      },
+      200,
+      { 'Set-Cookie': makeSessionCookie(token, SESSION_DAYS * 86400) }
+    );
+  }
+
+  // ---------- POST /api/auth/logout ----------
+  if (path === '/api/auth/logout' && method === 'POST') {
+    const user = await getAuthUser(db, request);
+    if (user) {
+      await db.prepare('DELETE FROM sessions WHERE token = ?').bind(user.token).run();
+      await logAudit(db, user.id, user.username, 'LOGOUT', 'Logout dari aplikasi', request);
+    }
+    return json({ ok: true }, 200, { 'Set-Cookie': makeSessionCookie('', 0) });
+  }
+
+  // ---------- GET /api/auth/me ----------
+  if (path === '/api/auth/me' && method === 'GET') {
+    const user = await getAuthUser(db, request);
+    if (!user) return json({ user: null });
+    const now = new Date().toISOString();
+    await db.prepare('UPDATE users SET last_active_at = ? WHERE id = ?').bind(now, user.id).run();
+    const prog = await db.prepare('SELECT state_json, updated_at FROM user_progress WHERE user_id = ?').bind(user.id).first();
+    return json({
+      user: { id: user.id, username: user.username, displayName: user.display_name, role: user.role },
+      progress: prog ? JSON.parse(prog.state_json) : null,
+      updatedAt: prog ? prog.updated_at : null
+    });
+  }
+
+  // ---------- POST /api/auth/change-password ----------
+  if (path === '/api/auth/change-password' && method === 'POST') {
+    const user = await getAuthUser(db, request);
+    if (!user) return json({ error: 'Harus login terlebih dahulu.' }, 401);
+    const body = await request.json().catch(() => ({}));
+    const oldPassword = String(body.oldPassword || '');
+    const newPassword = String(body.newPassword || '');
+    if (newPassword.length < 4) return json({ error: 'Password baru minimal 4 karakter.' }, 400);
+
+    const dbUser = await db.prepare('SELECT password_hash, salt FROM users WHERE id = ?').bind(user.id).first();
+    const checkHash = await hashPassword(oldPassword, dbUser.salt);
+    if (checkHash !== dbUser.password_hash) return json({ error: 'Password lama tidak sesuai.' }, 400);
+
+    const newSalt = randomHex(16);
+    const newHash = await hashPassword(newPassword, newSalt);
+    await db.prepare('UPDATE users SET password_hash = ?, salt = ? WHERE id = ?').bind(newHash, newSalt, user.id).run();
+    await logAudit(db, user.id, user.username, 'CHANGE_PASSWORD', 'Pengguna mengganti password', request);
+    return json({ ok: true });
+  }
+
+  // ---------- PUT /api/progress ----------
+  if (path === '/api/progress' && method === 'PUT') {
+    const user = await getAuthUser(db, request);
+    if (!user) return json({ error: 'Unauthorized' }, 401);
+
+    const body = await request.json().catch(() => ({}));
+    const stateObj = body.state;
+    const metrics = body.metrics || {};
+    const eventAction = body.eventAction || null;
+    const eventDetail = body.eventDetail || '';
+    if (!stateObj || typeof stateObj !== 'object') {
+      return json({ error: 'Payload state tidak valid.' }, 400);
+    }
+
+    const now = new Date().toISOString();
+    await db.prepare(
+      `INSERT INTO user_progress (user_id, state_json, phase_pct, syllabus_done, streak, tryout_count, best_score, passed_count, error_count, updated_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+       ON CONFLICT(user_id) DO UPDATE SET
+         state_json = excluded.state_json,
+         phase_pct = excluded.phase_pct,
+         syllabus_done = excluded.syllabus_done,
+         streak = excluded.streak,
+         tryout_count = excluded.tryout_count,
+         best_score = excluded.best_score,
+         passed_count = excluded.passed_count,
+         error_count = excluded.error_count,
+         updated_at = excluded.updated_at`
+    ).bind(
+      user.id,
+      JSON.stringify(stateObj),
+      Number(metrics.phasePct || 0),
+      Number(metrics.syllabusDone || 0),
+      Number(metrics.streak || 0),
+      Number(metrics.tryoutCount || 0),
+      Number(metrics.bestScore || 0),
+      Number(metrics.passedCount || 0),
+      Number(metrics.errorCount || 0),
+      now
+    ).run();
+
+    await db.prepare('UPDATE users SET last_active_at = ? WHERE id = ?').bind(now, user.id).run();
+    if (eventAction) {
+      await logAudit(db, user.id, user.username, eventAction, eventDetail, request);
+    }
+
+    return json({ ok: true, updatedAt: now });
+  }
+
+  // ===================== ADMIN ENDPOINTS =====================
+  if (path.startsWith('/api/admin/')) {
+    const user = await getAuthUser(db, request);
+    if (!user) return json({ error: 'Unauthorized' }, 401);
+    if (user.role !== 'admin') return json({ error: 'Akses ditolak. Khusus Admin.' }, 403);
+
+    // GET /api/admin/stats
+    if (path === '/api/admin/stats' && method === 'GET') {
+      const sevenDaysAgo = new Date(Date.now() - 7 * 86400 * 1000).toISOString();
+      const summary = await db.prepare(
+        `SELECT
+          (SELECT COUNT(*) FROM users) AS totalUsers,
+          (SELECT COUNT(*) FROM users WHERE last_active_at >= ?) AS active7d,
+          (SELECT COALESCE(SUM(tryout_count), 0) FROM user_progress) AS totalTryouts,
+          (SELECT COALESCE(SUM(passed_count), 0) FROM user_progress) AS totalPassed,
+          (SELECT COALESCE(SUM(error_count), 0) FROM user_progress) AS totalErrors,
+          (SELECT ROUND(COALESCE(AVG(phase_pct), 0)) FROM user_progress) AS avgPhasePct,
+          (SELECT ROUND(COALESCE(AVG(NULLIF(best_score, 0)), 0)) FROM user_progress) AS avgBestScore`
+      ).bind(sevenDaysAgo).first();
+
+      const usersRes = await db.prepare(
+        `SELECT u.id, u.username, u.display_name, u.role, u.created_at, u.last_login_at, u.last_active_at,
+                COALESCE(p.phase_pct, 0) AS phase_pct,
+                COALESCE(p.syllabus_done, 0) AS syllabus_done,
+                COALESCE(p.streak, 0) AS streak,
+                COALESCE(p.tryout_count, 0) AS tryout_count,
+                COALESCE(p.best_score, 0) AS best_score,
+                COALESCE(p.passed_count, 0) AS passed_count,
+                COALESCE(p.error_count, 0) AS error_count
+         FROM users u
+         LEFT JOIN user_progress p ON p.user_id = u.id
+         ORDER BY COALESCE(u.last_active_at, u.created_at) DESC`
+      ).all();
+
+      const logsRes = await db.prepare(
+        `SELECT id, user_id, username, action, detail, user_agent, created_at
+         FROM audit_logs
+         ORDER BY id DESC
+         LIMIT 100`
+      ).all();
+
+      return json({
+        summary,
+        users: usersRes.results || [],
+        auditLogs: logsRes.results || []
+      });
+    }
+
+    // POST /api/admin/user-role
+    if (path === '/api/admin/user-role' && method === 'POST') {
+      const body = await request.json().catch(() => ({}));
+      const targetId = Number(body.userId);
+      const newRole = body.role === 'admin' ? 'admin' : 'user';
+      if (!targetId || targetId === user.id) {
+        return json({ error: 'Tidak dapat mengubah role akun sendiri.' }, 400);
+      }
+      const target = await db.prepare('SELECT username FROM users WHERE id = ?').bind(targetId).first();
+      if (!target) return json({ error: 'User tidak ditemukan.' }, 404);
+      await db.prepare('UPDATE users SET role = ? WHERE id = ?').bind(newRole, targetId).run();
+      await logAudit(db, user.id, user.username, 'ADMIN_ROLE_CHANGE', `Ubah role @${target.username} menjadi ${newRole}`, request);
+      return json({ ok: true });
+    }
+
+    // POST /api/admin/reset-password
+    if (path === '/api/admin/reset-password' && method === 'POST') {
+      const body = await request.json().catch(() => ({}));
+      const targetId = Number(body.userId);
+      const newPassword = String(body.newPassword || '');
+      if (!targetId || newPassword.length < 4) {
+        return json({ error: 'Password baru minimal 4 karakter.' }, 400);
+      }
+      const target = await db.prepare('SELECT username FROM users WHERE id = ?').bind(targetId).first();
+      if (!target) return json({ error: 'User tidak ditemukan.' }, 404);
+      const salt = randomHex(16);
+      const hash = await hashPassword(newPassword, salt);
+      await db.prepare('UPDATE users SET password_hash = ?, salt = ? WHERE id = ?').bind(hash, salt, targetId).run();
+      await db.prepare('DELETE FROM sessions WHERE user_id = ?').bind(targetId).run();
+      await logAudit(db, user.id, user.username, 'ADMIN_RESET_PASSWORD', `Reset password akun @${target.username}`, request);
+      return json({ ok: true });
+    }
+
+    // DELETE /api/admin/user/:id
+    const delMatch = path.match(/^\/api\/admin\/user\/(\d+)$/);
+    if (delMatch && method === 'DELETE') {
+      const targetId = Number(delMatch[1]);
+      if (targetId === user.id) return json({ error: 'Tidak dapat menghapus akun sendiri.' }, 400);
+      const target = await db.prepare('SELECT username FROM users WHERE id = ?').bind(targetId).first();
+      if (!target) return json({ error: 'User tidak ditemukan.' }, 404);
+      await db.prepare('DELETE FROM sessions WHERE user_id = ?').bind(targetId).run();
+      await db.prepare('DELETE FROM user_progress WHERE user_id = ?').bind(targetId).run();
+      await db.prepare('DELETE FROM users WHERE id = ?').bind(targetId).run();
+      await logAudit(db, user.id, user.username, 'ADMIN_DELETE_USER', `Hapus akun @${target.username}`, request);
+      return json({ ok: true });
+    }
+  }
+
+  return json({ error: 'Endpoint tidak ditemukan.' }, 404);
+}
+
+export default {
+  async fetch(request, env, ctx) {
+    const url = new URL(request.url);
+    if (url.pathname.startsWith('/api/')) {
+      return handleApi(request, env);
+    }
+    if (url.pathname === '/favicon.ico') {
+      return new Response(null, { status: 204 });
+    }
+    const resp = await fetch(GITHUB_INDEX_URL, {
+      cf: { cacheTtl: 60, cacheEverything: true }
+    });
+    if (!resp.ok) {
+      return new Response('Gagal memuat CPNS Hub dari GitHub.', { status: 502 });
+    }
+    const html = await resp.text();
+    return new Response(html, {
+      status: 200,
+      headers: {
+        'Content-Type': 'text/html; charset=utf-8',
+        'Cache-Control': 'public, max-age=60, s-maxage=300',
+        'X-Content-Type-Options': 'nosniff'
+      }
+    });
+  }
+};
