@@ -301,13 +301,21 @@
     [data-theme="dark"] .gamify-pill.fire { background: rgba(234, 88, 12, 0.16); border-color: rgba(251, 146, 60, 0.3); color: #fb923c; }
     [data-theme="dark"] .gamify-pill.xp { background: rgba(56, 189, 248, 0.16); border-color: rgba(56, 189, 248, 0.3); color: #38bdf8; }
 
-    /* 4 Kartu Skill Pastel Berwarna (ala Lingora & Pabna) */
+    /* 4 Kartu Skill Pastel Berwarna + Jadwal & Peringkat di Samping */
+    .dash-top-split {
+      display: grid; grid-template-columns: minmax(250px, 0.92fr) 1.35fr; gap: 16px;
+      align-items: stretch; margin-bottom: 18px;
+    }
+    .dash-top-right {
+      display: flex; flex-direction: column; gap: 16px; min-width: 0;
+    }
     .skills-strip {
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 18px;
+      display: flex; flex-direction: column; gap: 11px; margin-bottom: 0; height: 100%;
     }
     .skill-tile {
-      border: 1px solid transparent; border-radius: 18px; padding: 14px 15px;
-      display: flex; align-items: center; gap: 12px; cursor: pointer; text-align: left;
+      border: 1px solid transparent; border-radius: 18px; padding: 15px 16px;
+      display: flex; align-items: center; gap: 13px; cursor: pointer; text-align: left;
+      flex: 1; min-height: 82px;
       transition: transform 0.16s, box-shadow 0.16s;
     }
     .skill-tile:hover { transform: translateY(-2px); box-shadow: var(--shadow-sm); }
@@ -1522,7 +1530,9 @@
 
     /* iPad Portrait & Tablet Kecil (<= 900px) */
     @media (max-width: 900px) {
-      .kpi-grid, .pg-cards, .skills-strip { grid-template-columns: repeat(2, 1fr); }
+      .dash-top-split { grid-template-columns: 1fr; }
+      .kpi-grid, .pg-cards { grid-template-columns: repeat(2, 1fr); }
+      .skills-strip { display: flex; flex-direction: column; gap: 10px; }
       .sscasn-grid { grid-template-columns: repeat(3, 1fr); }
       .badges-grid { grid-template-columns: repeat(2, 1fr); }
       .sidebar { display: none; }
@@ -1808,24 +1818,65 @@
             </div>
           </div>
 
-          <!-- 4 Kartu Skill Pastel Berwarna (ala Lingora & Pabna) -->
-          <div class="skills-strip">
-            <button type="button" class="skill-tile purple" data-skill-cat="TWK">
-              <div class="skill-icon-circle"><svg class="hi hi-lg"><use href="#hi-book-open"/></svg></div>
-              <div><strong>TWK • 30 Soal</strong><span>5 Pembahasan &amp; Cheatsheet</span></div>
-            </button>
-            <button type="button" class="skill-tile coral" data-skill-cat="TIU">
-              <div class="skill-icon-circle"><svg class="hi hi-lg"><use href="#hi-graduation"/></svg></div>
-              <div><strong>TIU • 35 Soal</strong><span>10 Pembahasan &amp; Rumus</span></div>
-            </button>
-            <button type="button" class="skill-tile mint" data-skill-cat="TKP">
-              <div class="skill-icon-circle"><svg class="hi hi-lg"><use href="#hi-check"/></svg></div>
-              <div><strong>TKP • 46 Soal</strong><span>6 Pilar &amp; Skor 5</span></div>
-            </button>
-            <button type="button" class="skill-tile amber" data-goto="timer">
-              <div class="skill-icon-circle"><svg class="hi hi-lg"><use href="#hi-stopwatch"/></svg></div>
-              <div><strong>Tryout</strong><span>47 Paket CAT (110 Soal)</span></div>
-            </button>
+          <!-- 4 Kartu Skill Turun Ke Bawah + Jadwal Belajar & Peringkat di Samping -->
+          <div class="dash-top-split">
+            <div class="skills-strip">
+              <button type="button" class="skill-tile purple" data-skill-cat="TWK">
+                <div class="skill-icon-circle"><svg class="hi hi-lg"><use href="#hi-book-open"/></svg></div>
+                <div><strong>TWK • 30 Soal</strong><span>5 Pembahasan &amp; Cheatsheet</span></div>
+              </button>
+              <button type="button" class="skill-tile coral" data-skill-cat="TIU">
+                <div class="skill-icon-circle"><svg class="hi hi-lg"><use href="#hi-graduation"/></svg></div>
+                <div><strong>TIU • 35 Soal</strong><span>10 Pembahasan &amp; Rumus</span></div>
+              </button>
+              <button type="button" class="skill-tile mint" data-skill-cat="TKP">
+                <div class="skill-icon-circle"><svg class="hi hi-lg"><use href="#hi-check"/></svg></div>
+                <div><strong>TKP • 46 Soal</strong><span>6 Pilar &amp; Skor 5</span></div>
+              </button>
+              <button type="button" class="skill-tile amber" data-goto="timer">
+                <div class="skill-icon-circle"><svg class="hi hi-lg"><use href="#hi-stopwatch"/></svg></div>
+                <div><strong>Tryout</strong><span>47 Paket CAT (110 Soal)</span></div>
+              </button>
+            </div>
+
+            <div class="dash-top-right">
+              <!-- Schedule Calendar Widget -->
+              <div class="card" id="dashScheduleCard">
+                <div class="sched-cal-head">
+                  <div class="sched-cal-title-wrap">
+                    <h3>Jadwal Belajar</h3>
+                    <button type="button" class="sched-nav-btn" id="schedPrevBtn" aria-label="Minggu sebelumnya" title="Geser ke kiri">&lsaquo;</button>
+                    <button type="button" class="sched-nav-btn" id="schedNextBtn" aria-label="Minggu berikutnya" title="Geser ke kanan">&rsaquo;</button>
+                  </div>
+                  <button type="button" class="sched-month-pill" id="schedMonthPill" title="Kembali ke hari ini">
+                    <svg class="hi hi-sm"><use href="#hi-calendar"/></svg>
+                    <span id="schedMonthLabel">Des 2026</span>
+                  </button>
+                </div>
+                <div class="sched-strip" id="schedStrip"></div>
+                <div class="sched-detail" id="schedDetail">Pilih tanggal untuk melihat catatan aktivitas belajar &amp; jadwal SSCASN.</div>
+                <div class="sched-legend">
+                  <span><i class="sched-dot streak"></i> Streak</span>
+                  <span><i class="sched-dot tryout"></i> Tryout</span>
+                  <span><i class="sched-dot sscasn"></i> Jadwal SSCASN</span>
+                </div>
+              </div>
+
+              <!-- XP Leaderboard Widget (Peringkat Antar User) -->
+              <div class="card" id="dashLeaderboardCard">
+                <div class="lb-head">
+                  <div>
+                    <h3>🏆 Peringkat Pejuang NIP</h3>
+                    <p id="lbSubMeta">Peringkat pengguna berdasarkan total XP</p>
+                  </div>
+                  <button type="button" class="btn btn-ghost btn-xs" id="refreshLbBtn" title="Muat ulang peringkat">↻ Segarkan</button>
+                </div>
+                <div class="lb-list" id="dashLeaderboardList">
+                  <div class="muted-sm" style="text-align:center;padding:18px;">Memuat peringkat XP...</div>
+                </div>
+                <div class="lb-me-footer" id="dashLeaderboardMe" hidden></div>
+              </div>
+            </div>
           </div>
 
           <!-- Timeline SSCASN 2026–2027 Reminder -->
@@ -1944,84 +1995,45 @@
               <div class="phases-list" id="phasesContainer"></div>
             </div>
 
-            <div class="dash-side-col">
-              <!-- Schedule Calendar Widget -->
-              <div class="card" id="dashScheduleCard">
-                <div class="sched-cal-head">
-                  <div class="sched-cal-title-wrap">
-                    <h3>Jadwal Belajar</h3>
-                    <button type="button" class="sched-nav-btn" id="schedPrevBtn" aria-label="Minggu sebelumnya" title="Geser ke kiri">&lsaquo;</button>
-                    <button type="button" class="sched-nav-btn" id="schedNextBtn" aria-label="Minggu berikutnya" title="Geser ke kanan">&rsaquo;</button>
-                  </div>
-                  <button type="button" class="sched-month-pill" id="schedMonthPill" title="Kembali ke hari ini">
-                    <svg class="hi hi-sm"><use href="#hi-calendar"/></svg>
-                    <span id="schedMonthLabel">Des 2026</span>
-                  </button>
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h3>Checklist Ritme Harian &amp; Streak</h3>
+                  <p id="todayDateLabel">Hari ini</p>
                 </div>
-                <div class="sched-strip" id="schedStrip"></div>
-                <div class="sched-detail" id="schedDetail">Pilih tanggal untuk melihat catatan aktivitas belajar &amp; jadwal SSCASN.</div>
-                <div class="sched-legend">
-                  <span><i class="sched-dot streak"></i> Streak</span>
-                  <span><i class="sched-dot tryout"></i> Tryout</span>
-                  <span><i class="sched-dot sscasn"></i> Jadwal SSCASN</span>
+                <button type="button" class="btn btn-ghost btn-xs" id="resetDailyBtn">Reset Hari Ini</button>
+              </div>
+
+              <!-- 7-Day Streak Tracker ala Lingora -->
+              <div class="week-streak-row" id="weekStreakRow"></div>
+
+              <!-- Pengingat Notifikasi HP -->
+              <div class="notif-box">
+                <div class="notif-head">
+                  <strong><svg class="hi hi-sm"><use href="#hi-bell"/></svg> Pengingat Streak di Notif HP</strong>
+                  <span class="muted-sm" id="notifStatusLabel">Nonaktif</span>
+                </div>
+                <div class="notif-controls">
+                  <input type="time" id="notifTimeInput" value="19:30" aria-label="Jam Pengingat Harian" />
+                  <button type="button" class="btn btn-primary btn-xs" id="enableNotifBtn">Aktifkan Notif</button>
+                  <button type="button" class="btn btn-ghost btn-xs" id="testNotifBtn">Tes Notif</button>
+                  <button type="button" class="btn btn-ghost btn-xs" id="downloadIcsBtn" title="Pasang pengingat harian otomatis di Kalender iPhone/Android">📅 Alarm Kalender HP</button>
                 </div>
               </div>
 
-              <!-- XP Leaderboard Widget (Peringkat Antar User) -->
-              <div class="card" id="dashLeaderboardCard">
-                <div class="lb-head">
-                  <div>
-                    <h3>🏆 Peringkat Pejuang NIP</h3>
-                    <p id="lbSubMeta">Peringkat pengguna berdasarkan total XP</p>
-                  </div>
-                  <button type="button" class="btn btn-ghost btn-xs" id="refreshLbBtn" title="Muat ulang peringkat">↻ Segarkan</button>
-                </div>
-                <div class="lb-list" id="dashLeaderboardList">
-                  <div class="muted-sm" style="text-align:center;padding:18px;">Memuat peringkat XP...</div>
-                </div>
-                <div class="lb-me-footer" id="dashLeaderboardMe" hidden></div>
-              </div>
+              <div class="daily-list" id="dailyChecklistContainer"></div>
+              <form class="inline-add-form" id="addDailyForm">
+                <input type="text" id="newDailyInput" placeholder="Tambah rutinitas belajar baru..." required />
+                <button type="submit" class="btn btn-primary btn-sm">+ Tambah</button>
+              </form>
 
-              <div class="card">
-                <div class="card-head">
-                  <div>
-                    <h3>Checklist Ritme Harian &amp; Streak</h3>
-                    <p id="todayDateLabel">Hari ini</p>
-                  </div>
-                  <button type="button" class="btn btn-ghost btn-xs" id="resetDailyBtn">Reset Hari Ini</button>
-                </div>
-
-                <!-- 7-Day Streak Tracker ala Lingora -->
-                <div class="week-streak-row" id="weekStreakRow"></div>
-
-                <!-- Pengingat Notifikasi HP -->
-                <div class="notif-box">
-                  <div class="notif-head">
-                    <strong><svg class="hi hi-sm"><use href="#hi-bell"/></svg> Pengingat Streak di Notif HP</strong>
-                    <span class="muted-sm" id="notifStatusLabel">Nonaktif</span>
-                  </div>
-                  <div class="notif-controls">
-                    <input type="time" id="notifTimeInput" value="19:30" aria-label="Jam Pengingat Harian" />
-                    <button type="button" class="btn btn-primary btn-xs" id="enableNotifBtn">Aktifkan Notif</button>
-                    <button type="button" class="btn btn-ghost btn-xs" id="testNotifBtn">Tes Notif</button>
-                    <button type="button" class="btn btn-ghost btn-xs" id="downloadIcsBtn" title="Pasang pengingat harian otomatis di Kalender iPhone/Android">📅 Alarm Kalender HP</button>
-                  </div>
-                </div>
-
-                <div class="daily-list" id="dailyChecklistContainer"></div>
-                <form class="inline-add-form" id="addDailyForm">
-                  <input type="text" id="newDailyInput" placeholder="Tambah rutinitas belajar baru..." required />
-                  <button type="submit" class="btn btn-primary btn-sm">+ Tambah</button>
-                </form>
-
-                <div class="quick-launch-box">
-                  <div class="quick-launch-title">Akses Cepat Sesi Belajar</div>
-                  <div class="quick-launch-grid">
-                    <button type="button" class="quick-btn" data-goto="timer"><svg class="hi hi-sm"><use href="#hi-stopwatch"/></svg> Tryout CAT</button>
-                    <button type="button" class="quick-btn" data-goto="resources"><svg class="hi hi-sm"><use href="#hi-graduation"/></svg> Rak Materi &amp; Kuis</button>
-                    <button type="button" class="quick-btn" data-goto="evaluator"><svg class="hi hi-sm"><use href="#hi-chart-bar"/></svg> Capaian &amp; Error Log</button>
-                    <button type="button" class="quick-btn" data-goto="evaluator"><svg class="hi hi-sm"><use href="#hi-chart-bar"/></svg> Catat Error Log</button>
-                  </div>
+              <div class="quick-launch-box">
+                <div class="quick-launch-title">Akses Cepat Sesi Belajar</div>
+                <div class="quick-launch-grid">
+                  <button type="button" class="quick-btn" data-goto="timer"><svg class="hi hi-sm"><use href="#hi-stopwatch"/></svg> Tryout CAT</button>
+                  <button type="button" class="quick-btn" data-goto="resources"><svg class="hi hi-sm"><use href="#hi-graduation"/></svg> Rak Materi &amp; Kuis</button>
+                  <button type="button" class="quick-btn" data-goto="evaluator"><svg class="hi hi-sm"><use href="#hi-chart-bar"/></svg> Capaian &amp; Error Log</button>
+                  <button type="button" class="quick-btn" data-goto="evaluator"><svg class="hi hi-sm"><use href="#hi-chart-bar"/></svg> Catat Error Log</button>
                 </div>
               </div>
             </div>
