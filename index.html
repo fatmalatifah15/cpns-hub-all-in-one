@@ -1050,72 +1050,106 @@
     .topic-modal-section h4 { font-size: 14px; font-weight: 800; color: var(--primary); margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.03em; }
     .topic-modal-section ul { margin: 0; padding-left: 19px; display: flex; flex-direction: column; gap: 8px; font-size: 14.8px; line-height: 1.7; }
 
-    /* Poin Catatan Materi & Rumus (TWK, TIU, TKP) */
-    .study-notes-list, .study-points-list {
-      display: flex; flex-direction: column; gap: 10px;
+    /* GoodNotes / Study Sheet Layout untuk Materi TWK, TIU & TKP */
+    .gn-sheet {
+      --gn-solid: #0284c7;
+      --gn-soft: #e0f2fe;
+      --gn-accent: #0369a1;
+      --gn-term: #be185d;
+      --gn-hl: #d9f99d;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 26px 28px 30px;
+      box-shadow: 0 8px 28px -16px rgba(15, 23, 42, 0.14);
     }
-    .study-note-item {
-      display: flex; align-items: flex-start; gap: 12px;
-      padding: 13px 15px; border-radius: 14px;
-      background: var(--surface-2); border: 1px solid var(--border);
+    .gn-sheet.twk { --gn-solid: #e11d48; --gn-soft: #ffe4e6; --gn-accent: #be123c; --gn-term: #9d174d; --gn-hl: #fef08a; }
+    .gn-sheet.tiu { --gn-solid: #0284c7; --gn-soft: #e0f2fe; --gn-accent: #0369a1; --gn-term: #0284c7; --gn-hl: #d9f99d; }
+    .gn-sheet.tkp { --gn-solid: #059669; --gn-soft: #d1fae5; --gn-accent: #047857; --gn-term: #047857; --gn-hl: #d9f99d; }
+    [data-theme="dark"] .gn-sheet { background: #0f1b2d; border-color: rgba(148, 163, 184, 0.18); }
+    [data-theme="dark"] .gn-sheet.twk { --gn-soft: rgba(225, 29, 72, 0.2); --gn-accent: #fda4af; --gn-term: #f472b6; --gn-hl: rgba(250, 204, 21, 0.28); }
+    [data-theme="dark"] .gn-sheet.tiu { --gn-soft: rgba(2, 132, 199, 0.22); --gn-accent: #7dd3fc; --gn-term: #38bdf8; --gn-hl: rgba(163, 230, 53, 0.24); }
+    [data-theme="dark"] .gn-sheet.tkp { --gn-soft: rgba(5, 150, 105, 0.22); --gn-accent: #6ee7b7; --gn-term: #34d399; --gn-hl: rgba(163, 230, 53, 0.24); }
+
+    .gn-sheet-title {
+      text-align: center; font-size: clamp(19px, 2.3vw, 24px); font-weight: 800;
+      color: var(--gn-accent); letter-spacing: -0.01em; margin: 0 0 20px;
+      padding-bottom: 12px; border-bottom: 2px dashed var(--gn-soft);
     }
-    .sn-num {
-      width: 26px; height: 26px; border-radius: 8px; flex-shrink: 0;
-      display: grid; place-items: center; font-family: 'JetBrains Mono', monospace;
-      font-size: 12px; font-weight: 800; margin-top: 1px;
-      background: var(--primary-soft); color: var(--primary);
+    .gn-cols {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 26px; align-items: start;
     }
-    .study-note-item.twk .sn-num { background: var(--twk-soft); color: var(--twk); }
-    .study-note-item.tiu .sn-num { background: var(--tiu-soft); color: var(--tiu); }
-    .study-note-item.tkp .sn-num { background: var(--tkp-soft); color: var(--tkp); }
-    .sn-content { flex: 1; min-width: 0; }
-    .sn-head {
-      font-size: 14.5px; font-weight: 800; color: var(--text);
-      margin-bottom: 4px; line-height: 1.4;
+    .gn-cols.single { grid-template-columns: 1fr; }
+    @media (max-width: 820px) {
+      .gn-sheet { padding: 18px 15px 22px; }
+      .gn-cols { grid-template-columns: 1fr; gap: 18px; }
     }
-    .sn-body {
-      font-size: 14.2px; color: var(--text-muted); line-height: 1.68;
+    .gn-col { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+
+    .gn-bar-solid {
+      background: var(--gn-solid); color: #ffffff;
+      font-size: 12px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase;
+      text-align: center; padding: 7px 14px; border-radius: 7px;
     }
-    .sn-formula-row {
-      display: flex; flex-wrap: wrap; gap: 7px; margin-top: 6px;
+    .gn-bar-soft {
+      background: var(--gn-soft); color: var(--text);
+      font-size: 12px; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase;
+      padding: 6px 12px; border-radius: 6px;
     }
-    .sn-formula-chip {
-      display: inline-block; padding: 5px 10px; border-radius: 9px;
-      background: var(--surface); border: 1px solid rgba(14, 165, 233, 0.28);
+    .gn-subhead {
+      font-size: 12.5px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase;
+      color: var(--gn-accent); margin: 4px 0 2px;
+    }
+    .gn-lead {
+      font-size: 14px; line-height: 1.65; color: var(--text); margin: 0;
+    }
+    .gn-lead mark, .gn-sheet .hl-key {
+      background: var(--gn-hl); color: var(--text);
+      padding: 1px 5px; border-radius: 4px; font-weight: 700;
+    }
+    [data-theme="dark"] .gn-lead mark, [data-theme="dark"] .gn-sheet .hl-key { color: #f8fafc; }
+
+    .gn-def-list { display: flex; flex-direction: column; gap: 11px; }
+    .gn-def-item { font-size: 14px; line-height: 1.68; color: var(--text); }
+    .gn-term { font-weight: 800; color: var(--gn-term); }
+
+    .gn-bullets {
+      margin: 4px 0 0; padding-left: 19px;
+      display: flex; flex-direction: column; gap: 6px;
+      font-size: 13.8px; line-height: 1.62; color: var(--text);
+    }
+    .gn-bullets li::marker { color: var(--gn-solid); }
+
+    .gn-formula-list {
+      display: flex; flex-direction: column; gap: 6px; margin-top: 6px;
+    }
+    .gn-formula-line {
       font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700;
-      color: #0369a1; line-height: 1.45;
-    }
-    [data-theme="dark"] .sn-formula-chip {
-      background: rgba(14, 165, 233, 0.14); color: #7dd3fc; border-color: rgba(56, 189, 248, 0.3);
+      color: var(--gn-accent); background: var(--gn-soft);
+      padding: 6px 11px; border-radius: 8px; line-height: 1.5;
+      border-left: 3px solid var(--gn-solid);
     }
 
-    .study-point-card {
-      padding: 14px 16px; border-radius: 14px;
-      background: var(--surface); border: 1px solid var(--border);
-      border-left: 4px solid var(--primary);
+    .gn-table-wrap { overflow-x: auto; border-radius: 10px; border: 1px solid var(--border); }
+    .gn-mini-table {
+      width: 100%; border-collapse: collapse; font-size: 13.2px; line-height: 1.55;
     }
-    .study-point-card.twk { border-left-color: var(--twk); }
-    .study-point-card.tiu { border-left-color: var(--tiu); }
-    .study-point-card.tkp { border-left-color: var(--tkp); }
-    .sp-title {
-      font-size: 14.6px; font-weight: 800; color: var(--text);
-      margin-bottom: 5px; display: flex; align-items: center; gap: 7px; line-height: 1.4;
+    .gn-mini-table th {
+      background: var(--gn-soft); color: var(--text); font-weight: 800;
+      text-align: left; padding: 8px 11px; border-bottom: 1.5px solid var(--border);
     }
-    .sp-text {
-      font-size: 14.4px; color: var(--text-muted); line-height: 1.72;
+    .gn-mini-table td {
+      padding: 8px 11px; border-bottom: 1px solid var(--border); vertical-align: top; color: var(--text);
     }
-    .sp-sublist {
-      margin: 8px 0 0; padding-left: 18px;
-      display: flex; flex-direction: column; gap: 6px;
+    .gn-mini-table tr:last-child td { border-bottom: none; }
+    .gn-mini-table td:first-child { font-weight: 700; color: var(--gn-accent); white-space: nowrap; }
+
+    .gn-tip-note {
+      border-left: 3.5px dashed var(--gn-solid);
+      background: var(--surface-2); border-radius: 0 12px 12px 0;
+      padding: 11px 14px; font-size: 13.5px; line-height: 1.62; color: var(--text-muted);
     }
-    .sp-sublist li {
-      font-size: 14px; line-height: 1.62; color: var(--text);
-    }
-    .sp-sublist.tiu-formulas li {
-      font-family: 'JetBrains Mono', monospace; font-size: 13.2px; font-weight: 600;
-      background: var(--surface-2); padding: 6px 10px; border-radius: 8px;
-      list-style: none; margin-left: -18px; border: 1px solid var(--border);
-    }
+    .gn-tip-note strong { color: var(--gn-accent); display: block; margin-bottom: 3px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; }
     .topic-example-box {
       background: var(--surface-2); border: 1px solid var(--border); border-left: 3.5px solid var(--tkp);
       border-radius: 10px; padding: 11px 13px; font-size: 13.2px;
@@ -5397,122 +5431,160 @@
         if (activeTopicModalTab === 'materi') {
           const subCls = (s.subtes || '').toLowerCase();
           const isTiu = s.subtes === 'TIU';
-          const cueTitle = isTiu
-            ? `🧮 Catatan Rumus &amp; Konsep Cepat (${escapeHtml(s.sheets || 'TIU')})`
-            : `⚡ Catatan Hafalan Cepat (${escapeHtml(s.sheets || s.subtes || '')})`;
+          const isUpdateDoc = s.id === 'syl-update-2026';
 
-          const renderCueItem = (c, idx) => {
+          // Pisahkan cues yang cocok jadi tabel ringkas (mis. Pecahan = %, pasangan "X = Y | A = B") vs catatan poin biasa
+          const tableCues = [];
+          const noteCues = [];
+          (s.cues || []).forEach(c => {
             const parts = c.split('→');
             if (parts.length >= 2) {
-              const head = escapeHtml(parts[0].trim());
-              const rawRest = parts.slice(1).join('→').trim();
-              const pipeParts = rawRest.split(/\s*\|\s*/).filter(Boolean);
-              let bodyHtml = '';
-              if (pipeParts.length >= 2) {
-                if (isTiu) {
-                  bodyHtml = `<div class="sn-formula-row">${pipeParts.map(pp => `<span class="sn-formula-chip">${escapeHtml(pp.replace(/\.$/, ''))}</span>`).join('')}</div>`;
-                } else {
-                  bodyHtml = `<ul class="sp-sublist">${pipeParts.map(pp => `<li>${hlStudyText(escapeHtml(pp))}</li>`).join('')}</ul>`;
-                }
-              } else {
-                bodyHtml = `<div class="sn-body">${hlStudyText(escapeHtml(rawRest))}</div>`;
+              const head = parts[0].trim();
+              const rest = parts.slice(1).join('→').trim();
+              const pipeItems = rest.split(/\s*\|\s*/).filter(Boolean);
+              const isPairTable = pipeItems.length >= 3 && pipeItems.every(x => x.includes('=') && x.length < 32);
+              if (isPairTable) {
+                tableCues.push({ head, pairs: pipeItems.map(x => x.replace(/\.$/, '').split('=').map(t => t.trim())) });
+                return;
+              }
+              noteCues.push({ head, rest, pipeItems });
+            } else {
+              noteCues.push({ head: '', rest: c, pipeItems: [] });
+            }
+          });
+
+          const renderCueDef = (item) => {
+            if (!item.head) {
+              return `<div class="gn-def-item">${hlStudyText(escapeHtml(item.rest))}</div>`;
+            }
+            if (item.pipeItems.length >= 2) {
+              if (isTiu) {
+                return `
+                  <div class="gn-def-item">
+                    <span class="gn-term">${escapeHtml(item.head)}:</span>
+                    <div class="gn-formula-list">
+                      ${item.pipeItems.map(pp => `<div class="gn-formula-line">${escapeHtml(pp.replace(/\.$/, ''))}</div>`).join('')}
+                    </div>
+                  </div>
+                `;
               }
               return `
-                <div class="study-note-item ${subCls}">
-                  <div class="sn-num">${idx + 1}</div>
-                  <div class="sn-content">
-                    <div class="sn-head">${head}</div>
-                    ${bodyHtml}
-                  </div>
+                <div class="gn-def-item">
+                  <span class="gn-term">${escapeHtml(item.head)}:</span>
+                  <ul class="gn-bullets">
+                    ${item.pipeItems.map(pp => `<li>${hlStudyText(escapeHtml(pp))}</li>`).join('')}
+                  </ul>
                 </div>
               `;
             }
             return `
-              <div class="study-note-item ${subCls}">
-                <div class="sn-num">${idx + 1}</div>
-                <div class="sn-content">
-                  <div class="sn-body">${hlStudyText(escapeHtml(c))}</div>
-                </div>
+              <div class="gn-def-item">
+                <span class="gn-term">${escapeHtml(item.head)}:</span> ${hlStudyText(escapeHtml(item.rest))}
               </div>
             `;
           };
 
-          const renderPointCard = (p) => {
+          const renderRightPoint = (p) => {
             const m = p.match(/^<strong>(.*?)<\/strong>\s*(.*)$/s);
             if (m) {
               const label = m[1].replace(/:\s*$/, '');
               const bodyRaw = m[2].trim();
               const bulletSplit = bodyRaw.split(/\s*•\s*/).filter(Boolean);
-              let contentHtml = '';
+              const numSplit = bodyRaw.match(/\(\d+\)\s*[^()]+/g);
+              let innerHtml = '';
               if (bulletSplit.length >= 2) {
-                const looksFormula = isTiu && bulletSplit.every(x => /[=×÷²³±√%]/.test(x) && x.length < 75);
-                contentHtml = `<ul class="sp-sublist ${looksFormula ? 'tiu-formulas' : ''}">${bulletSplit.map(b => `<li>${hlStudyText(b)}</li>`).join('')}</ul>`;
+                const looksFormula = isTiu && bulletSplit.every(x => /[=×÷²³±√%]/.test(x) && x.length < 78);
+                innerHtml = looksFormula
+                  ? `<div class="gn-formula-list">${bulletSplit.map(b => `<div class="gn-formula-line">${b.replace(/\.$/, '')}</div>`).join('')}</div>`
+                  : `<ul class="gn-bullets">${bulletSplit.map(b => `<li>${hlStudyText(b)}</li>`).join('')}</ul>`;
+              } else if (numSplit && numSplit.length >= 3) {
+                innerHtml = `<ul class="gn-bullets">${numSplit.map(n => `<li>${hlStudyText(n.replace(/^\(\d+\)\s*/, '').replace(/,\s*$/, ''))}</li>`).join('')}</ul>`;
               } else {
-                contentHtml = `<div class="sp-text">${hlStudyText(bodyRaw)}</div>`;
+                innerHtml = `<p class="gn-lead">${hlStudyText(bodyRaw)}</p>`;
               }
               return `
-                <div class="study-point-card ${subCls}">
-                  <div class="sp-title"><span>📌</span><span>${label}</span></div>
-                  ${contentHtml}
+                <div>
+                  <div class="gn-subhead">${label}</div>
+                  ${innerHtml}
                 </div>
               `;
             }
-            return `
-              <div class="study-point-card ${subCls}">
-                <div class="sp-text">${hlStudyText(p)}</div>
-              </div>
-            `;
+            return `<p class="gn-lead">${hlStudyText(p)}</p>`;
           };
 
-          bodyEl.innerHTML = `
-            <div class="topic-modal-section">
-              <h4>Bentuk Soal (Kep. MenPAN-RB No. 678/2026)</h4>
-              <p style="font-size:14.5px;font-weight:600;line-height:1.6;">${escapeHtml(s.bentuk)}</p>
+          const extraTablesHtml = (s.extraTables || (s.extraTable ? [s.extraTable] : [])).map(tbl => `
+            <div>
+              <div class="gn-bar-soft" style="margin-bottom:8px;">${escapeHtml(tbl.heading)}</div>
+              ${tbl.note ? `<div style="margin:0 0 9px;padding:9px 12px;border-radius:9px;background:#fefce8;border:1px solid #fde047;color:#854d0e;font-size:13px;line-height:1.5;">${tbl.note}</div>` : ''}
+              <div class="gn-table-wrap">
+                <table class="gn-mini-table">
+                  <thead><tr>${tbl.headers.map(h => `<th>${escapeHtml(h)}</th>`).join('')}</tr></thead>
+                  <tbody>${tbl.rows.map(row => `<tr>${row.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody>
+                </table>
+              </div>
             </div>
-            ${s.diffTable ? `
-              <div class="topic-modal-section">
-                <h4>${escapeHtml(s.diffTable.heading)}</h4>
-                <div style="overflow-x:auto;">
-                  <table class="note-table">
-                    <thead><tr>${s.diffTable.headers.map(h => `<th>${escapeHtml(h)}</th>`).join('')}</tr></thead>
-                    <tbody>${s.diffTable.rows.map(row => `<tr>${row.map(c => `<td style="vertical-align:top;">${c}</td>`).join('')}</tr>`).join('')}</tbody>
-                  </table>
+          `).join('');
+
+          if (isUpdateDoc) {
+            bodyEl.innerHTML = `
+              <div class="gn-sheet tiu">
+                <h2 class="gn-sheet-title">${escapeHtml(s.title)}</h2>
+                <div class="gn-cols single">
+                  <div class="gn-col">
+                    <div class="gn-bar-solid">RINGKASAN KEBIJAKAN (KEP. MENPAN-RB NO. 678/2026)</div>
+                    <p class="gn-lead"><mark>${escapeHtml(s.bentuk)}</mark></p>
+                    ${s.diffTable ? `
+                      <div class="gn-bar-soft">${escapeHtml(s.diffTable.heading)}</div>
+                      <div class="gn-table-wrap">
+                        <table class="gn-mini-table">
+                          <thead><tr>${s.diffTable.headers.map(h => `<th>${escapeHtml(h)}</th>`).join('')}</tr></thead>
+                          <tbody>${s.diffTable.rows.map(row => `<tr>${row.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody>
+                        </table>
+                      </div>
+                    ` : ''}
+                    ${extraTablesHtml}
+                    <div class="gn-tip-note"><strong>💡 Catatan Penting</strong>${escapeHtml(s.example)}</div>
+                  </div>
                 </div>
               </div>
-            ` : ''}
-            ${s.cues && s.cues.length ? `
-              <div class="topic-modal-section">
-                <h4>${cueTitle}</h4>
-                <div class="study-notes-list">
-                  ${s.cues.map(renderCueItem).join('')}
+            `;
+          } else {
+            bodyEl.innerHTML = `
+              <div class="gn-sheet ${subCls}">
+                <h2 class="gn-sheet-title">${escapeHtml(s.subtes)} — ${escapeHtml(s.title)}</h2>
+                <div class="gn-cols">
+                  <!-- KOLOM KIRI: Bentuk Soal, Konsep & Rumus Kunci -->
+                  <div class="gn-col">
+                    <div class="gn-bar-solid">${escapeHtml(s.subtes)} · ${escapeHtml(s.sheets || 'KISI-KISI 2026')}</div>
+                    <div class="gn-bar-soft">${isTiu ? 'KONSEP & RUMUS KUNCI' : 'KONSEP & HAFALAN KUNCI'}</div>
+                    <p class="gn-lead"><mark>Fokus Soal: ${escapeHtml(s.bentuk)}</mark></p>
+                    ${noteCues.length ? `<div class="gn-def-list">${noteCues.map(renderCueDef).join('')}</div>` : ''}
+                    ${tableCues.map(tc => `
+                      <div>
+                        <div class="gn-subhead">${escapeHtml(tc.head)}</div>
+                        <div class="gn-table-wrap">
+                          <table class="gn-mini-table">
+                            <thead><tr><th>Bentuk</th><th>Nilai Setara</th></tr></thead>
+                            <tbody>${tc.pairs.map(pr => `<tr><td>${escapeHtml(pr[0] || '')}</td><td>${escapeHtml(pr.slice(1).join(' = '))}</td></tr>`).join('')}</tbody>
+                          </table>
+                        </div>
+                      </div>
+                    `).join('')}
+                    ${s.tip ? `<div class="gn-tip-note"><strong>✍️ Trik Cepat Hafalan</strong>${escapeHtml(s.tip)}</div>` : ''}
+                  </div>
+
+                  <!-- KOLOM KANAN: Pendalaman Materi, Tabel Pendukung & Strategi -->
+                  <div class="gn-col">
+                    <div class="gn-bar-soft">${isTiu ? 'PENDALAMAN MATERI & RUMUS:' : 'PENDALAMAN MATERI:'}</div>
+                    ${(s.points || []).map(renderRightPoint).join('')}
+                    ${extraTablesHtml}
+                    <div class="gn-bar-solid">POLA SOAL &amp; STRATEGI CAT</div>
+                    <div class="gn-tip-note"><strong>🎯 Cara Menjawab Cepat</strong>${escapeHtml(s.example)}</div>
+                  </div>
                 </div>
               </div>
-            ` : ''}
-            ${(s.extraTables || (s.extraTable ? [s.extraTable] : [])).map(tbl => `
-              <div class="topic-modal-section">
-                <h4>${escapeHtml(tbl.heading)}</h4>
-                ${tbl.note ? `<div style="margin:0 0 10px;padding:10px 14px;border-radius:10px;background:#fefce8;border:1px solid #fde047;color:#854d0e;font-size:13.5px;line-height:1.5;">${tbl.note}</div>` : ''}
-                <div style="overflow-x:auto;">
-                  <table class="note-table">
-                    <thead><tr>${tbl.headers.map(h => `<th>${escapeHtml(h)}</th>`).join('')}</tr></thead>
-                    <tbody>${tbl.rows.map(row => `<tr>${row.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody>
-                  </table>
-                </div>
-              </div>
-            `).join('')}
-            ${s.points && s.points.length ? `
-              <div class="topic-modal-section">
-                <h4>📋 ${isTiu ? 'Catatan Pendalaman &amp; Rumus Penting' : 'Catatan Materi &amp; Poin Penting'}</h4>
-                <div class="study-points-list">
-                  ${s.points.map(renderPointCard).join('')}
-                </div>
-              </div>
-            ` : ''}
-            <div class="topic-modal-section">
-              <h4>🎯 Pola Soal &amp; Strategi Cepat</h4>
-              <div class="topic-example-box">${escapeHtml(s.example)}</div>
-            </div>
-          `;
+            `;
+          }
         } else {
           const qs = getTopicQuizzes(s);
           const answeredKeys = Object.keys(topicQuizAnswers);
