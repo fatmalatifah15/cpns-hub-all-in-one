@@ -2061,6 +2061,10 @@
           <svg class="hi hi-lg"><use href="#hi-book"/></svg>
           <span>Rak Materi</span>
         </button>
+        <button type="button" class="nav-item" data-tab="quiz">
+          <svg class="hi hi-lg"><use href="#hi-graduation"/></svg>
+          <span>Sesi Kuis</span>
+        </button>
         <button type="button" class="nav-item" data-tab="timer">
           <svg class="hi hi-lg"><use href="#hi-stopwatch"/></svg>
           <span>Tryout CAT</span>
@@ -2869,6 +2873,56 @@
             </div>
           </div>
         </section>
+
+        <!-- ===================== TAB 5: SESI KUIS MANDIRI (DRIVE & TIKTOK) ===================== -->
+        <section class="tab-panel" id="tab-quiz">
+          <div class="card" id="kmSetupCard" style="margin-bottom:16px;">
+            <div class="card-head">
+              <div>
+                <h3 style="display:flex;align-items:center;gap:8px;"><svg class="hi hi-lg"><use href="#hi-graduation"/></svg><span>Sesi Kuis Mandiri CPNS (HOTS 2026)</span></h3>
+                <p id="kmBankMeta">Memuat bank soal HOTS TWK, TIU Terbaru &amp; TKP dari Google Drive &amp; TikTok...</p>
+              </div>
+              <span class="badge-soft" id="kmTotalBadge">0 Soal</span>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:12px;">
+              <div>
+                <div class="muted-sm" style="font-weight:700;margin-bottom:6px;">1. Pilih Subtes</div>
+                <div class="filter-pills" id="kmSubtesPills">
+                  <button type="button" class="pill active" data-km-sub="ALL">Semua Subtes</button>
+                  <button type="button" class="pill" data-km-sub="TWK">TWK HOTS</button>
+                  <button type="button" class="pill" data-km-sub="TIU">TIU Terbaru</button>
+                  <button type="button" class="pill" data-km-sub="TKP">TKP HOTS</button>
+                </div>
+              </div>
+
+              <div class="form-row-2">
+                <div class="field-group">
+                  <label for="kmTopicSelect">2. Pilih Topik / Sumber</label>
+                  <select id="kmTopicSelect">
+                    <option value="ALL">Semua Topik (Acak)</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label for="kmCountSelect">3. Jumlah Soal per Sesi</label>
+                  <select id="kmCountSelect">
+                    <option value="5">5 Soal (Pemanasan Cepat)</option>
+                    <option value="10" selected>10 Soal (Ideal Harian)</option>
+                    <option value="15">15 Soal (Fokus Topik)</option>
+                    <option value="25">25 Soal (Drilling Intensif)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+                <button type="button" class="btn btn-primary" id="kmStartBtn" disabled>▶ Mulai Sesi Kuis</button>
+                <span class="muted-sm" id="kmAvailHint">Soal salah otomatis tercatat di Catatan Salah.</span>
+              </div>
+            </div>
+          </div>
+
+          <div id="kmRunnerWrap" hidden></div>
+        </section>
       </main>
       <footer class="app-footer">
         2026 &copy; <strong>Fatma Latifah Isnawati</strong>
@@ -2884,6 +2938,10 @@
       <button type="button" class="bnav-item" data-tab="resources">
         <svg class="hi hi-lg"><use href="#hi-book"/></svg>
         <small>Materi</small>
+      </button>
+      <button type="button" class="bnav-item" data-tab="quiz">
+        <svg class="hi hi-lg"><use href="#hi-graduation"/></svg>
+        <small>Kuis</small>
       </button>
       <button type="button" class="bnav-item" data-tab="timer">
         <svg class="hi hi-lg"><use href="#hi-stopwatch"/></svg>
@@ -4661,6 +4719,7 @@
       const TAB_META = {
         dashboard: { title: 'Dashboard', sub: 'Progres 5 fase, ritme harian & target SKD' },
         resources: { title: 'Rak Materi', sub: '21 kisi-kisi resmi SKD 2026, ringkasan, ebook TWK, kuis per topik & flashcard' },
+        quiz: { title: 'Sesi Kuis CPNS', sub: 'Latihan kuis mandiri HOTS TWK, TIU Terbaru & TKP dengan pembahasan lengkap' },
         study: { title: 'Ringkasan, Flashcard & Kuis', sub: 'Bhinneka Tunggal Ika, Sistematika UUD 1945 & Sinonim–Antonim TIU' },
         timer: { title: 'Tryout CAT CPNS', sub: 'Kerjakan 47 paket Tryout 110 soal langsung di web atau gunakan Timer Latihan PDF/Buku' },
         evaluator: { title: 'Capaian, Streak & Evaluasi', sub: 'Level XP, lencana capaian, target streak, kalkulator PG & catatan salah' },
@@ -5268,6 +5327,7 @@
         document.getElementById('pageSubtitle').textContent = TAB_META[tabId].sub;
         if (tabId === 'dashboard') loadLeaderboard();
         if (tabId === 'resources') loadTopicQuizBank();
+        if (tabId === 'quiz') loadKuisMandiriBank();
         if (tabId === 'admin') loadAdminStats();
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
@@ -7920,11 +7980,208 @@
         document.getElementById('closePwaIosBtn')?.addEventListener('click', () => { document.getElementById('pwaIosModal').hidden = true; });
         document.getElementById('pwaIosModal')?.addEventListener('click', e => { if (e.target.id === 'pwaIosModal') e.target.hidden = true; });
 
-        // Deep-link shortcut dari ikon PWA (?tab=timer / resources / evaluator)
+        // Deep-link shortcut dari ikon PWA (?tab=timer / resources / evaluator / quiz)
         const urlTab = new URLSearchParams(location.search).get('tab');
-        if (urlTab && ['dashboard', 'resources', 'timer', 'evaluator'].includes(urlTab)) {
+        if (urlTab && ['dashboard', 'resources', 'quiz', 'timer', 'evaluator'].includes(urlTab)) {
           setTimeout(() => switchTab(urlTab), 150);
         }
+
+        // ===================== SESI KUIS MANDIRI (DRIVE & TIKTOK) =====================
+        let kmBankItems = [];
+        let kmLoaded = false;
+        let kmSubtes = 'ALL';
+        let kmSession = null;
+
+        window.loadKuisMandiriBank = async function() {
+          if (kmLoaded) { updateKmTopics(); return; }
+          const metaEl = document.getElementById('kmBankMeta');
+          try {
+            const resp = await fetch(TO_DATA_BASE + 'kuis-mandiri.json', { cache: 'no-cache' });
+            if (!resp.ok) throw new Error('HTTP ' + resp.status);
+            const data = await resp.json();
+            kmBankItems = Array.isArray(data.items) ? data.items : [];
+            kmLoaded = true;
+            const bEl = document.getElementById('kmTotalBadge');
+            if (bEl) bEl.textContent = `${kmBankItems.length} Soal HOTS`;
+            if (metaEl) metaEl.textContent = `Tersedia ${kmBankItems.length} soal pilihan HOTS (TWK, TIU Terbaru & TKP) lengkap dengan kunci & pembahasan.`;
+            const sBtn = document.getElementById('kmStartBtn');
+            if (sBtn) sBtn.disabled = kmBankItems.length === 0;
+            updateKmTopics();
+          } catch (err) {
+            if (metaEl) metaEl.textContent = 'Gagal memuat bank soal kuis. Periksa koneksi internet lalu buka ulang tab ini.';
+          }
+        };
+
+        function getKmPool() {
+          const topicVal = document.getElementById('kmTopicSelect')?.value || 'ALL';
+          return kmBankItems.filter(it => {
+            if (kmSubtes !== 'ALL' && it.subtes !== kmSubtes) return false;
+            if (topicVal !== 'ALL' && it.topic !== topicVal) return false;
+            return true;
+          });
+        }
+
+        function updateKmTopics() {
+          const sel = document.getElementById('kmTopicSelect');
+          if (!sel) return;
+          const prev = sel.value;
+          const subFiltered = kmSubtes === 'ALL' ? kmBankItems : kmBankItems.filter(it => it.subtes === kmSubtes);
+          const counts = {};
+          subFiltered.forEach(it => { counts[it.topic] = (counts[it.topic] || 0) + 1; });
+          const topics = Object.keys(counts);
+          sel.innerHTML = `<option value="ALL">Semua Topik (${subFiltered.length} soal)</option>` +
+            topics.map(t => `<option value="${escapeHtml(t)}">${escapeHtml(t)} (${counts[t]} soal)</option>`).join('');
+          if (topics.includes(prev)) sel.value = prev;
+          const hint = document.getElementById('kmAvailHint');
+          if (hint) hint.textContent = `${getKmPool().length} soal tersedia untuk filter ini • Soal salah otomatis masuk Catatan Salah.`;
+        }
+
+        function renderKmRunner() {
+          const wrap = document.getElementById('kmRunnerWrap');
+          const setup = document.getElementById('kmSetupCard');
+          if (!wrap || !kmSession) return;
+          setup.hidden = true;
+          wrap.hidden = false;
+
+          if (kmSession.done) {
+            const total = kmSession.items.length;
+            const pct = total ? Math.round((kmSession.correct / total) * 100) : 0;
+            wrap.innerHTML = `
+              <div class="card" style="text-align:center;padding:28px 20px;">
+                <div class="tour-icon-hero" style="margin-bottom:12px;"><svg class="hi hi-xl"><use href="#hi-trophy"/></svg></div>
+                <h3 style="font-size:21px;margin:0 0 6px;">Sesi Kuis Selesai!</h3>
+                <p class="muted-sm" style="font-size:14.5px;margin-bottom:16px;">
+                  Skor Tepat / Optimal: <strong>${kmSession.correct} / ${total} (${pct}%)</strong> • Total Poin: <strong>${kmSession.points}</strong>
+                </p>
+                <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+                  <button type="button" class="btn btn-primary btn-sm" id="kmNewSessionBtn">↻ Mulai Sesi Baru</button>
+                  <button type="button" class="btn btn-ghost btn-sm" id="kmGoErrBtn">Lihat Catatan Salah →</button>
+                </div>
+              </div>
+            `;
+            return;
+          }
+
+          const q = kmSession.items[kmSession.idx];
+          const chosen = kmSession.answers[kmSession.idx];
+          const answered = chosen !== undefined;
+          const pct = Math.round(((kmSession.idx + (answered ? 1 : 0)) / kmSession.items.length) * 100);
+          const letters = ['A', 'B', 'C', 'D', 'E'];
+
+          wrap.innerHTML = `
+            <div class="card">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+                <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                  <span class="subtes-badge ${q.subtes.toLowerCase()}">${escapeHtml(q.subtes)}</span>
+                  <span class="badge-soft">${escapeHtml(q.topic)}</span>
+                  <span class="muted-sm" style="font-size:11.5px;">${escapeHtml(q.source || 'Drive CPNS 2026')}</span>
+                </div>
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <strong style="font-size:13px;">Soal ${kmSession.idx + 1} / ${kmSession.items.length}</strong>
+                  <button type="button" class="btn btn-ghost btn-xs" id="kmQuitBtn">Keluar</button>
+                </div>
+              </div>
+              <div class="progress-track" style="margin-bottom:16px;"><div class="progress-fill" style="width:${pct}%;"></div></div>
+              <div style="font-size:15.2px;font-weight:700;line-height:1.65;color:var(--text);margin-bottom:14px;">${escapeHtml(q.q)}</div>
+              <div style="display:flex;flex-direction:column;gap:8px;">
+                ${q.options.map((opt, oi) => {
+                  let cls = 'quiz-opt';
+                  let scoreTag = '';
+                  if (answered) {
+                    if (oi === q.answer) cls += ' correct';
+                    else if (oi === chosen) cls += ' wrong';
+                    if (q.scores && q.scores[oi]) scoreTag = ` <span class="badge-soft" style="margin-left:auto;">Skor ${q.scores[oi]}</span>`;
+                  }
+                  return `
+                    <button type="button" class="${cls}" data-km-opt="${oi}" ${answered ? 'disabled' : ''} style="display:flex;align-items:center;gap:10px;text-align:left;">
+                      <strong style="min-width:22px;">${letters[oi]}.</strong>
+                      <span style="flex:1;">${escapeHtml(opt)}</span>
+                      ${scoreTag}
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+              ${answered ? `
+                <div style="margin-top:14px;padding:13px 15px;border-radius:12px;background:var(--surface-2);border-left:4px solid ${chosen === q.answer ? 'var(--tkp)' : 'var(--twk)'};font-size:13.5px;line-height:1.6;">
+                  <strong>${chosen === q.answer ? '✓ Jawaban Tepat / Skor 5!' : `✗ Jawaban Terbaik: ${letters[q.answer]}`}</strong><br>
+                  ${escapeHtml(q.exp || '')}
+                </div>
+                <div style="display:flex;justify-content:flex-end;margin-top:14px;">
+                  <button type="button" class="btn btn-primary btn-sm" id="kmNextBtn">
+                    ${kmSession.idx < kmSession.items.length - 1 ? 'Soal Berikutnya →' : 'Lihat Hasil Sesi →'}
+                  </button>
+                </div>
+              ` : ''}
+            </div>
+          `;
+        }
+
+        document.getElementById('kmSubtesPills')?.addEventListener('click', e => {
+          const b = e.target.closest('[data-km-sub]');
+          if (!b) return;
+          kmSubtes = b.dataset.kmSub;
+          document.querySelectorAll('#kmSubtesPills .pill').forEach(x => x.classList.toggle('active', x === b));
+          updateKmTopics();
+        });
+        document.getElementById('kmTopicSelect')?.addEventListener('change', () => {
+          const hint = document.getElementById('kmAvailHint');
+          if (hint) hint.textContent = `${getKmPool().length} soal tersedia untuk filter ini • Soal salah otomatis masuk Catatan Salah.`;
+        });
+        document.getElementById('kmStartBtn')?.addEventListener('click', () => {
+          const pool = getKmPool().slice();
+          if (!pool.length) { showToast('Belum ada soal di filter ini.'); return; }
+          for (let i = pool.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [pool[i], pool[j]] = [pool[j], pool[i]];
+          }
+          const cnt = Math.min(Number(document.getElementById('kmCountSelect')?.value || 10), pool.length);
+          kmSession = { items: pool.slice(0, cnt), idx: 0, answers: {}, correct: 0, points: 0, done: false };
+          renderKmRunner();
+        });
+        document.getElementById('kmRunnerWrap')?.addEventListener('click', e => {
+          const optBtn = e.target.closest('[data-km-opt]');
+          if (optBtn && kmSession && kmSession.answers[kmSession.idx] === undefined) {
+            const oi = Number(optBtn.dataset.kmOpt);
+            const q = kmSession.items[kmSession.idx];
+            kmSession.answers[kmSession.idx] = oi;
+            const isBest = oi === q.answer;
+            if (isBest) kmSession.correct++;
+            const pts = q.scores ? (q.scores[oi] || 1) : (isBest ? 5 : 0);
+            kmSession.points += pts;
+            if (!isBest) {
+              state.errorLogs.unshift({
+                id: 'err-km-' + Date.now() + '-' + kmSession.idx,
+                subtes: q.subtes,
+                cause: 'Belum Paham Konsep',
+                topic: `[Kuis] ${q.topic}: ${q.q.slice(0, 85)}`,
+                fix: q.exp || `Kunci: ${['A','B','C','D','E'][q.answer]}`,
+                resolved: false,
+                date: todayStr()
+              });
+              saveState(); renderErrorLogs(); renderDashboard();
+            }
+            renderKmRunner();
+            return;
+          }
+          if (e.target.id === 'kmNextBtn' && kmSession) {
+            if (kmSession.idx < kmSession.items.length - 1) kmSession.idx++;
+            else kmSession.done = true;
+            renderKmRunner();
+            return;
+          }
+          if (e.target.id === 'kmQuitBtn' || e.target.id === 'kmNewSessionBtn') {
+            kmSession = null;
+            document.getElementById('kmRunnerWrap').hidden = true;
+            document.getElementById('kmSetupCard').hidden = false;
+            return;
+          }
+          if (e.target.id === 'kmGoErrBtn') {
+            kmSession = null;
+            document.getElementById('kmRunnerWrap').hidden = true;
+            document.getElementById('kmSetupCard').hidden = false;
+            switchTab('evaluator');
+          }
+        });
       }
 
       applyTheme(); bindEvents(); renderDashboard(); renderResources(); renderStudyNotes(); renderFlashcard(); renderQuiz(); renderTryout(); updateTimerUI(); renderCheckpoints(); renderScoreHistory(); renderErrorLogs(); initAuthSession();
