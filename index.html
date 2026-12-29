@@ -1049,6 +1049,73 @@
     .topic-modal-section { margin-bottom: 22px; }
     .topic-modal-section h4 { font-size: 14px; font-weight: 800; color: var(--primary); margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.03em; }
     .topic-modal-section ul { margin: 0; padding-left: 19px; display: flex; flex-direction: column; gap: 8px; font-size: 14.8px; line-height: 1.7; }
+
+    /* Poin Catatan Materi & Rumus (TWK, TIU, TKP) */
+    .study-notes-list, .study-points-list {
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .study-note-item {
+      display: flex; align-items: flex-start; gap: 12px;
+      padding: 13px 15px; border-radius: 14px;
+      background: var(--surface-2); border: 1px solid var(--border);
+    }
+    .sn-num {
+      width: 26px; height: 26px; border-radius: 8px; flex-shrink: 0;
+      display: grid; place-items: center; font-family: 'JetBrains Mono', monospace;
+      font-size: 12px; font-weight: 800; margin-top: 1px;
+      background: var(--primary-soft); color: var(--primary);
+    }
+    .study-note-item.twk .sn-num { background: var(--twk-soft); color: var(--twk); }
+    .study-note-item.tiu .sn-num { background: var(--tiu-soft); color: var(--tiu); }
+    .study-note-item.tkp .sn-num { background: var(--tkp-soft); color: var(--tkp); }
+    .sn-content { flex: 1; min-width: 0; }
+    .sn-head {
+      font-size: 14.5px; font-weight: 800; color: var(--text);
+      margin-bottom: 4px; line-height: 1.4;
+    }
+    .sn-body {
+      font-size: 14.2px; color: var(--text-muted); line-height: 1.68;
+    }
+    .sn-formula-row {
+      display: flex; flex-wrap: wrap; gap: 7px; margin-top: 6px;
+    }
+    .sn-formula-chip {
+      display: inline-block; padding: 5px 10px; border-radius: 9px;
+      background: var(--surface); border: 1px solid rgba(14, 165, 233, 0.28);
+      font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700;
+      color: #0369a1; line-height: 1.45;
+    }
+    [data-theme="dark"] .sn-formula-chip {
+      background: rgba(14, 165, 233, 0.14); color: #7dd3fc; border-color: rgba(56, 189, 248, 0.3);
+    }
+
+    .study-point-card {
+      padding: 14px 16px; border-radius: 14px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+    }
+    .study-point-card.twk { border-left-color: var(--twk); }
+    .study-point-card.tiu { border-left-color: var(--tiu); }
+    .study-point-card.tkp { border-left-color: var(--tkp); }
+    .sp-title {
+      font-size: 14.6px; font-weight: 800; color: var(--text);
+      margin-bottom: 5px; display: flex; align-items: center; gap: 7px; line-height: 1.4;
+    }
+    .sp-text {
+      font-size: 14.4px; color: var(--text-muted); line-height: 1.72;
+    }
+    .sp-sublist {
+      margin: 8px 0 0; padding-left: 18px;
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .sp-sublist li {
+      font-size: 14px; line-height: 1.62; color: var(--text);
+    }
+    .sp-sublist.tiu-formulas li {
+      font-family: 'JetBrains Mono', monospace; font-size: 13.2px; font-weight: 600;
+      background: var(--surface-2); padding: 6px 10px; border-radius: 8px;
+      list-style: none; margin-left: -18px; border: 1px solid var(--border);
+    }
     .topic-example-box {
       background: var(--surface-2); border: 1px solid var(--border); border-left: 3.5px solid var(--tkp);
       border-radius: 10px; padding: 11px 13px; font-size: 13.2px;
@@ -5328,10 +5395,79 @@
         });
 
         if (activeTopicModalTab === 'materi') {
+          const subCls = (s.subtes || '').toLowerCase();
+          const isTiu = s.subtes === 'TIU';
+          const cueTitle = isTiu
+            ? `🧮 Catatan Rumus &amp; Konsep Cepat (${escapeHtml(s.sheets || 'TIU')})`
+            : `⚡ Catatan Hafalan Cepat (${escapeHtml(s.sheets || s.subtes || '')})`;
+
+          const renderCueItem = (c, idx) => {
+            const parts = c.split('→');
+            if (parts.length >= 2) {
+              const head = escapeHtml(parts[0].trim());
+              const rawRest = parts.slice(1).join('→').trim();
+              const pipeParts = rawRest.split(/\s*\|\s*/).filter(Boolean);
+              let bodyHtml = '';
+              if (pipeParts.length >= 2) {
+                if (isTiu) {
+                  bodyHtml = `<div class="sn-formula-row">${pipeParts.map(pp => `<span class="sn-formula-chip">${escapeHtml(pp.replace(/\.$/, ''))}</span>`).join('')}</div>`;
+                } else {
+                  bodyHtml = `<ul class="sp-sublist">${pipeParts.map(pp => `<li>${hlStudyText(escapeHtml(pp))}</li>`).join('')}</ul>`;
+                }
+              } else {
+                bodyHtml = `<div class="sn-body">${hlStudyText(escapeHtml(rawRest))}</div>`;
+              }
+              return `
+                <div class="study-note-item ${subCls}">
+                  <div class="sn-num">${idx + 1}</div>
+                  <div class="sn-content">
+                    <div class="sn-head">${head}</div>
+                    ${bodyHtml}
+                  </div>
+                </div>
+              `;
+            }
+            return `
+              <div class="study-note-item ${subCls}">
+                <div class="sn-num">${idx + 1}</div>
+                <div class="sn-content">
+                  <div class="sn-body">${hlStudyText(escapeHtml(c))}</div>
+                </div>
+              </div>
+            `;
+          };
+
+          const renderPointCard = (p) => {
+            const m = p.match(/^<strong>(.*?)<\/strong>\s*(.*)$/s);
+            if (m) {
+              const label = m[1].replace(/:\s*$/, '');
+              const bodyRaw = m[2].trim();
+              const bulletSplit = bodyRaw.split(/\s*•\s*/).filter(Boolean);
+              let contentHtml = '';
+              if (bulletSplit.length >= 2) {
+                const looksFormula = isTiu && bulletSplit.every(x => /[=×÷²³±√%]/.test(x) && x.length < 75);
+                contentHtml = `<ul class="sp-sublist ${looksFormula ? 'tiu-formulas' : ''}">${bulletSplit.map(b => `<li>${hlStudyText(b)}</li>`).join('')}</ul>`;
+              } else {
+                contentHtml = `<div class="sp-text">${hlStudyText(bodyRaw)}</div>`;
+              }
+              return `
+                <div class="study-point-card ${subCls}">
+                  <div class="sp-title"><span>📌</span><span>${label}</span></div>
+                  ${contentHtml}
+                </div>
+              `;
+            }
+            return `
+              <div class="study-point-card ${subCls}">
+                <div class="sp-text">${hlStudyText(p)}</div>
+              </div>
+            `;
+          };
+
           bodyEl.innerHTML = `
             <div class="topic-modal-section">
               <h4>Bentuk Soal (Kep. MenPAN-RB No. 678/2026)</h4>
-              <p style="font-size:14px;font-weight:600;">${escapeHtml(s.bentuk)}</p>
+              <p style="font-size:14.5px;font-weight:600;line-height:1.6;">${escapeHtml(s.bentuk)}</p>
             </div>
             ${s.diffTable ? `
               <div class="topic-modal-section">
@@ -5346,20 +5482,9 @@
             ` : ''}
             ${s.cues && s.cues.length ? `
               <div class="topic-modal-section">
-                <h4>⚡ Ringkasan Hafalan Cepat (${escapeHtml(s.sheets || '')})</h4>
-                <div style="overflow-x:auto;">
-                  <table class="note-table">
-                    <thead><tr><th style="width:32%;">Konsep Kunci</th><th>Inti Hafalan (Wajib Ingat)</th></tr></thead>
-                    <tbody>
-                      ${s.cues.map(c => {
-                        const parts = c.split('→');
-                        if (parts.length >= 2) {
-                          return `<tr><td><span class="hl-term">${escapeHtml(parts[0].trim())}</span></td><td>${hlStudyText(escapeHtml(parts.slice(1).join('→').trim()))}</td></tr>`;
-                        }
-                        return `<tr><td colspan="2">${hlStudyText(escapeHtml(c))}</td></tr>`;
-                      }).join('')}
-                    </tbody>
-                  </table>
+                <h4>${cueTitle}</h4>
+                <div class="study-notes-list">
+                  ${s.cues.map(renderCueItem).join('')}
                 </div>
               </div>
             ` : ''}
@@ -5377,26 +5502,14 @@
             `).join('')}
             ${s.points && s.points.length ? `
               <div class="topic-modal-section">
-                <h4>📋 Rangkuman Materi &amp; Poin Penting</h4>
-                <div style="overflow-x:auto;">
-                  <table class="note-table">
-                    <thead><tr><th style="width:28%;">Subtopik</th><th>Penjelasan &amp; Kata Kunci Penting</th></tr></thead>
-                    <tbody>
-                      ${s.points.map(p => {
-                        const m = p.match(/^<strong>(.*?)<\/strong>\s*(.*)$/s);
-                        if (m) {
-                          const label = m[1].replace(/:\s*$/, '');
-                          return `<tr><td><span class="hl-term">${label}</span></td><td>${hlStudyText(m[2])}</td></tr>`;
-                        }
-                        return `<tr><td colspan="2">${hlStudyText(p)}</td></tr>`;
-                      }).join('')}
-                    </tbody>
-                  </table>
+                <h4>📋 ${isTiu ? 'Catatan Pendalaman &amp; Rumus Penting' : 'Catatan Materi &amp; Poin Penting'}</h4>
+                <div class="study-points-list">
+                  ${s.points.map(renderPointCard).join('')}
                 </div>
               </div>
             ` : ''}
             <div class="topic-modal-section">
-              <h4>Pola Soal &amp; Strategi Cepat</h4>
+              <h4>🎯 Pola Soal &amp; Strategi Cepat</h4>
               <div class="topic-example-box">${escapeHtml(s.example)}</div>
             </div>
           `;
