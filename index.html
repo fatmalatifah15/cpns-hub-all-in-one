@@ -6,6 +6,9 @@
   <meta name="theme-color" content="#0ea5e9" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="CPNS Hub" />
+  <link rel="icon" type="image/svg+xml" href="/icon-192.svg" />
+  <link rel="apple-touch-icon" href="/icon-192.svg" />
   <link rel="manifest" href="/manifest.json" />
   <title>CPNS Hub All-in-One — Belajar CPNS Setiap Hari Yuk!</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -193,18 +196,46 @@
 
     .topbar {
       position: sticky; top: 0; z-index: 20;
-      background: rgba(241, 245, 249, 0.82);
+      background: rgba(248, 251, 255, 0.86);
       backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
-      padding: 14px 26px;
+      padding: 12px 24px; min-height: 60px;
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
     }
-    [data-theme="dark"] .topbar { background: rgba(9, 14, 26, 0.82); }
-    .mobile-brand { display: flex; align-items: center; gap: 10px; }
-    .mobile-brand .brand-mark { display: none; }
-    .topbar strong { display: block; font-size: 18px; font-weight: 800; letter-spacing: -0.02em; }
-    .topbar-sub { display: block; font-size: 12.5px; color: var(--text-soft); }
-    .topbar-right { display: flex; align-items: center; gap: 8px; }
+    [data-theme="dark"] .topbar { background: rgba(9, 14, 26, 0.86); }
+    .topbar-left { min-width: 0; flex: 1; }
+    .mobile-brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .mobile-brand > div { min-width: 0; }
+    .mobile-brand .brand-mark { display: none; flex-shrink: 0; }
+    .topbar strong { display: block; font-size: 17px; font-weight: 800; letter-spacing: -0.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .topbar-sub { display: block; font-size: 12px; color: var(--text-soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .topbar-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    #accountBtnLabel { max-width: 105px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .tier-pill-btn {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 5px 11px; border-radius: 999px; font-size: 12px; font-weight: 800;
+      border: 1px solid rgba(2, 132, 199, 0.25); background: var(--primary-soft); color: var(--primary);
+      cursor: pointer; transition: all 0.15s; white-space: nowrap;
+    }
+    .tier-pill-btn.pro { background: #ede9fe; color: #6d28d9; border-color: rgba(109, 40, 217, 0.25); }
+    .tier-pill-btn.vip { background: linear-gradient(135deg, #fef3c7, #fde68a); color: #92400e; border-color: rgba(217, 119, 6, 0.35); }
+    [data-theme="dark"] .tier-pill-btn.pro { background: rgba(139, 92, 246, 0.2); color: #c4b5fd; }
+    [data-theme="dark"] .tier-pill-btn.vip { background: rgba(245, 158, 11, 0.22); color: #fcd34d; }
+    .pwa-install-pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 5px 11px; border-radius: 999px; font-size: 12px; font-weight: 700;
+      border: 1px solid rgba(16, 185, 129, 0.32); background: var(--tkp-soft); color: var(--tkp);
+      cursor: pointer; transition: all 0.15s; white-space: nowrap;
+    }
+    .pwa-install-pill[hidden] { display: none !important; }
+    .vip-gold-badge {
+      font-size: 9.5px; font-weight: 800; padding: 1px 6px; border-radius: 999px;
+      background: linear-gradient(135deg, #f59e0b, #d97706); color: #fff; flex-shrink: 0;
+    }
+    .pro-badge-mini {
+      font-size: 9.5px; font-weight: 800; padding: 1px 6px; border-radius: 999px;
+      background: #7c3aed; color: #fff; flex-shrink: 0;
+    }
 
     .timer-pill-mini[hidden], #topbarTimerJump[hidden] { display: none !important; }
     .timer-pill-mini {
@@ -1552,14 +1583,25 @@
     .admin-table tr:last-child td { border-bottom: none; }
     .admin-row-actions { display: flex; gap: 5px; flex-wrap: nowrap; }
 
-    /* Full-Screen Auth Gate — Split-Screen Biru Muda Segar Khas CPNS Hub */
+    /* Full-Screen Auth Gate — Centered Responsive Layout + Interactive 4-Slide Showcase */
     .auth-gate {
       min-height: 100dvh; width: 100%;
-      display: grid;
-      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-      background: var(--surface);
+      display: flex; align-items: center; justify-content: center;
+      padding: 20px;
+      background:
+        radial-gradient(circle at 12% 14%, rgba(56, 189, 248, 0.16), transparent 42%),
+        radial-gradient(circle at 88% 84%, rgba(2, 132, 199, 0.14), transparent 44%),
+        var(--bg);
     }
     .auth-gate[hidden] { display: none; }
+    .auth-gate-shell {
+      width: 100%; max-width: 1040px;
+      display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+      background: var(--surface); border-radius: 28px;
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 24px 56px -22px rgba(2, 132, 199, 0.26);
+      overflow: hidden;
+    }
 
     .gate-side {
       background:
@@ -1567,60 +1609,86 @@
         radial-gradient(circle at 12% 88%, rgba(3, 105, 161, 0.38), transparent 52%),
         linear-gradient(145deg, #38bdf8 0%, #0ea5e9 48%, #0284c7 100%);
       color: #fff;
-      border-top-right-radius: 36px;
-      border-bottom-right-radius: 36px;
-      margin: 14px 0 14px 14px;
-      padding: clamp(30px, 4vw, 54px);
-      display: flex; flex-direction: column; justify-content: space-between; gap: 36px;
+      padding: clamp(26px, 3.6vw, 44px);
+      display: flex; flex-direction: column; justify-content: space-between; gap: 24px;
       position: relative; overflow: hidden;
-      box-shadow: 0 18px 40px -16px rgba(14, 165, 233, 0.45);
     }
     .gate-wordmark {
       display: inline-flex; align-items: center; gap: 11px;
-      font-size: 27px; font-weight: 800; letter-spacing: -0.03em; line-height: 1;
+      font-size: 24px; font-weight: 800; letter-spacing: -0.03em; line-height: 1;
     }
     .gate-wordmark .brand-mark {
       background: rgba(255, 255, 255, 0.22); border: 1.5px solid rgba(255, 255, 255, 0.4);
       box-shadow: none;
     }
     .gate-wordmark em { font-style: normal; color: #e0f2fe; font-weight: 700; }
-    .gate-side-body { max-width: 500px; }
+    .gate-side-body { max-width: 480px; }
     .gate-side-body h1 {
-      font-size: clamp(32px, 3.8vw, 50px);
-      font-weight: 800; line-height: 1.08; letter-spacing: -0.035em;
-      margin-bottom: 24px;
+      font-size: clamp(26px, 3.1vw, 38px);
+      font-weight: 800; line-height: 1.12; letter-spacing: -0.03em;
+      margin-bottom: 18px;
     }
     .gate-side-body h1 em {
       font-style: normal; display: inline-block;
-      background: rgba(255, 255, 255, 0.22); padding: 2px 12px; border-radius: 14px;
+      background: rgba(255, 255, 255, 0.22); padding: 2px 11px; border-radius: 12px;
       margin-top: 4px;
     }
-    .gate-points { display: flex; flex-direction: column; gap: 13px; }
-    .gate-point {
-      display: flex; align-items: center; gap: 14px;
-      font-size: 15px; font-weight: 600; color: rgba(255, 255, 255, 0.95);
+
+    /* Interactive 4-Slide App Showcase on Login Page (Desktop + Mobile) */
+    .gate-slideshow {
+      background: rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 20px; padding: 18px 18px 14px;
     }
-    .gate-point-icon {
-      width: 38px; height: 38px; border-radius: 12px; flex-shrink: 0;
-      background: rgba(255, 255, 255, 0.2); color: #fff;
+    .gate-slide { display: none; animation: fadeIn 0.26s ease; }
+    .gate-slide.active { display: block; }
+    .gate-slide-top { display: flex; align-items: center; gap: 12px; margin-bottom: 9px; }
+    .gate-slide-icon {
+      width: 40px; height: 40px; border-radius: 12px; flex-shrink: 0;
+      background: rgba(255, 255, 255, 0.24); color: #fff;
       display: grid; place-items: center;
     }
+    .gate-slide-tag {
+      font-size: 10.5px; font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase;
+      color: #e0f2fe; display: block; margin-bottom: 2px;
+    }
+    .gate-slide h3 { font-size: 15.5px; font-weight: 800; color: #fff; margin: 0; line-height: 1.25; }
+    .gate-slide p { font-size: 13px; line-height: 1.55; color: rgba(255, 255, 255, 0.92); margin: 0; }
+    .gate-slide-ctrl {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      margin-top: 14px; padding-top: 10px; border-top: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    .gate-dots { display: flex; align-items: center; gap: 6px; }
+    .gate-dot {
+      width: 8px; height: 8px; border-radius: 999px; border: none; padding: 0;
+      background: rgba(255, 255, 255, 0.4); cursor: pointer; transition: all 0.2s;
+    }
+    .gate-dot.active { width: 22px; background: #fff; }
+    .gate-slide-arrows { display: flex; gap: 6px; }
+    .gate-arrow-btn {
+      width: 28px; height: 28px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.32);
+      background: rgba(255, 255, 255, 0.14); color: #fff; font-weight: 800; font-size: 15px;
+      display: grid; place-items: center; cursor: pointer; transition: background 0.15s;
+    }
+    .gate-arrow-btn:hover { background: rgba(255, 255, 255, 0.28); }
 
     .gate-main {
       display: flex; align-items: center; justify-content: center;
-      padding: 40px 28px; background: var(--surface);
+      padding: clamp(26px, 3.6vw, 42px) clamp(22px, 3vw, 36px);
+      background: var(--surface);
     }
-    .gate-form-box { width: 100%; max-width: 410px; }
+    .gate-form-box { width: 100%; max-width: 390px; margin: 0 auto; }
     .gate-title {
-      font-size: 30px; font-weight: 800; line-height: 1.15; letter-spacing: -0.03em;
-      color: var(--text); margin-bottom: 8px;
+      font-size: 27px; font-weight: 800; line-height: 1.15; letter-spacing: -0.03em;
+      color: var(--text); margin-bottom: 6px;
     }
-    .gate-subtitle { font-size: 14.8px; color: var(--text-soft); line-height: 1.55; margin-bottom: 22px; }
-    .gate-input-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+    .gate-subtitle { font-size: 14px; color: var(--text-soft); line-height: 1.55; margin-bottom: 18px; }
+    .gate-input-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 13px; }
     .gate-input-group label { font-size: 13px; font-weight: 600; color: var(--text); }
     .gate-input-group input {
-      width: 100%; min-height: 50px; padding: 12px 14px;
-      border-radius: 14px; border: 1.5px solid var(--border-strong);
+      width: 100%; min-height: 48px; padding: 11px 14px;
+      border-radius: 12px; border: 1.5px solid var(--border-strong);
       background: var(--surface-2); font-size: 16px; color: var(--text);
       transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
     }
@@ -1636,9 +1704,9 @@
     }
     .pw-toggle:hover { color: var(--primary); background: var(--primary-soft); }
     .btn-amber-cta {
-      width: 100%; min-height: 52px; border: none; border-radius: 14px;
+      width: 100%; min-height: 50px; border: none; border-radius: 12px;
       background: linear-gradient(135deg, #0284c7, #0ea5e9); color: #fff;
-      font-size: 15.5px; font-weight: 800; cursor: pointer;
+      font-size: 15px; font-weight: 800; cursor: pointer;
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
       box-shadow: 0 10px 22px -8px rgba(14, 165, 233, 0.55);
       transition: filter 0.15s, transform 0.15s; margin-top: 6px;
@@ -1646,34 +1714,70 @@
     .btn-amber-cta:hover { filter: brightness(1.06); transform: translateY(-1px); }
     .btn-amber-cta:disabled { opacity: 0.65; cursor: wait; }
     .gate-footnote {
-      font-size: 12.5px; color: var(--text-soft); line-height: 1.6;
-      margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--border);
+      font-size: 12px; color: var(--text-soft); line-height: 1.55;
+      margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border);
     }
 
     @media (max-width: 900px) {
-      .auth-gate {
+      .auth-gate { padding: 14px; align-items: center; }
+      .auth-gate-shell {
         grid-template-columns: 1fr;
-        grid-template-rows: auto 1fr;
+        max-width: 460px; border-radius: 24px;
       }
-      .gate-side {
-        margin: 0; border-radius: 0; box-shadow: none;
-        padding: 28px 22px 54px;
-        gap: 18px;
-      }
-      .gate-wordmark { font-size: 24px; }
-      .gate-side-body h1 { font-size: clamp(26px, 7.6vw, 38px); margin-bottom: 0; }
-      .gate-points { display: none; }
-      .gate-main {
-        margin-top: -28px; position: relative; z-index: 2;
-        border-radius: 28px 28px 0 0;
-        padding: 28px 20px 36px;
-        align-items: flex-start;
-      }
-      .gate-title { font-size: 25px; }
+      .gate-side { padding: 22px 18px 20px; gap: 14px; }
+      .gate-wordmark { font-size: 21px; }
+      .gate-side-body h1 { font-size: clamp(22px, 6.2vw, 28px); margin-bottom: 12px; }
+      .gate-slideshow { padding: 14px 14px 11px; border-radius: 16px; }
+      .gate-slide h3 { font-size: 14.2px; }
+      .gate-slide p { font-size: 12.2px; }
+      .gate-main { padding: 22px 18px 24px; }
+      .gate-title { font-size: 22px; text-align: center; }
+      .gate-subtitle { text-align: center; font-size: 13.2px; }
     }
     .app-shell[hidden] { display: none; }
 
-    /* Bottom Nav Mobile */
+    /* HakiUI Tier Cards, QRIS & Onboarding Tour Styles */
+    .tier-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 14px 0; }
+    @media (max-width: 720px) { .tier-grid { grid-template-columns: 1fr; } }
+    .tier-card {
+      border: 1.5px solid var(--border-strong); border-radius: 16px; padding: 15px;
+      background: var(--surface-2); cursor: pointer; text-align: left;
+      transition: all 0.16s; position: relative; display: flex; flex-direction: column; gap: 8px;
+    }
+    .tier-card:hover { border-color: var(--primary); transform: translateY(-2px); }
+    .tier-card.selected { border-color: var(--primary); background: var(--primary-soft); box-shadow: 0 8px 22px -12px rgba(2, 132, 199, 0.45); }
+    .tier-card.vip.selected { border-color: #d97706; background: linear-gradient(160deg, #fffbeb, #fef3c7); }
+    [data-theme="dark"] .tier-card.vip.selected { background: rgba(245, 158, 11, 0.16); border-color: #f59e0b; }
+    .tier-price { font-family: 'JetBrains Mono', monospace; font-size: 20px; font-weight: 800; color: var(--text); }
+    .tier-price small { font-family: inherit; font-size: 11px; font-weight: 600; color: var(--text-soft); }
+    .tier-perks { margin: 0; padding-left: 16px; font-size: 12.2px; color: var(--text-muted); display: flex; flex-direction: column; gap: 5px; line-height: 1.45; }
+    .qris-box {
+      border: 1.5px dashed rgba(2, 132, 199, 0.35); border-radius: 16px;
+      padding: 16px; background: var(--surface-2);
+      display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+    }
+    .qris-code-frame {
+      width: 146px; height: 146px; border-radius: 14px; background: #fff; padding: 10px;
+      border: 1px solid var(--border-strong); flex-shrink: 0;
+      display: grid; place-items: center; margin: 0 auto;
+    }
+    .tour-step-dots { display: flex; justify-content: center; gap: 6px; margin: 14px 0 4px; }
+    .tour-dot { width: 8px; height: 8px; border-radius: 999px; background: var(--border-strong); transition: all 0.2s; }
+    .tour-dot.active { width: 24px; background: var(--primary); }
+    .tour-icon-hero {
+      width: 60px; height: 60px; border-radius: 18px; margin: 0 auto 12px;
+      background: linear-gradient(135deg, #38bdf8, #0284c7); color: #fff;
+      display: grid; place-items: center;
+      box-shadow: 0 12px 24px -10px rgba(2, 132, 199, 0.5);
+    }
+    .to-pack-card.locked { opacity: 0.88; border-style: dashed; }
+    .to-lock-pill {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 10.5px; font-weight: 800; padding: 2px 8px; border-radius: 999px;
+      background: #fef3c7; color: #b45309; border: 1px solid #fde68a;
+    }
+
+    /* HakiUI Floating Stretch Phone Bar (Mobile <= 900px) */
     .bottom-nav { display: none; }
 
     /* iPad Landscape & Tablet (835px – 1180px) */
@@ -1692,44 +1796,66 @@
       .sscasn-grid { grid-template-columns: repeat(3, 1fr); }
       .badges-grid { grid-template-columns: repeat(2, 1fr); }
       .sidebar { display: none; }
-      .main-wrap { margin-left: 0; padding-bottom: calc(var(--bottom-nav-h) + 20px); }
+      .main-wrap { margin-left: 0; padding-bottom: calc(88px + env(safe-area-inset-bottom)); }
       .mobile-brand .brand-mark { display: grid; }
       .mobile-only { display: grid; }
-      .topbar { padding: 12px 18px; }
-      .topbar strong { font-size: 16.5px; }
-      .content { padding: 16px 18px 32px; }
-      .hero-banner { padding: 22px 20px; border-radius: 18px; }
+      .topbar { padding: 10px 16px; min-height: 56px; }
+      .topbar strong { font-size: 16px; }
+      .content { padding: 14px 16px 28px; }
+      .hero-banner { padding: 20px 18px; border-radius: 18px; }
       .kisi-banner { padding: 16px 18px; }
       .kisi-progress-box { width: 100%; text-align: left; display: flex; align-items: baseline; justify-content: space-between; }
       .filter-pills { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 3px; }
       .card { padding: 17px; border-radius: 16px; }
-      .toast { bottom: calc(var(--bottom-nav-h) + 14px); left: 16px; right: 16px; text-align: center; }
+      .toast { bottom: calc(84px + env(safe-area-inset-bottom)); left: 16px; right: 16px; text-align: center; }
       input, select, textarea { font-size: 16px !important; }
 
+      /* HakiUI Floating Stretch Phone Bar */
       .bottom-nav {
-        display: grid; grid-template-columns: repeat(4, 1fr);
-        position: fixed; bottom: 0; left: 0; right: 0; height: var(--bottom-nav-h);
-        background: var(--surface); border-top: 1px solid var(--border);
-        z-index: 40; padding: 6px 6px env(safe-area-inset-bottom);
-        box-shadow: 0 -4px 18px rgba(15, 23, 42, 0.08);
+        display: flex; align-items: center; justify-content: space-around; gap: 4px;
+        position: fixed;
+        bottom: calc(12px + env(safe-area-inset-bottom));
+        left: 50%; transform: translateX(-50%);
+        width: min(calc(100% - 28px), 420px);
+        height: 56px; padding: 6px;
+        background: rgba(255, 255, 255, 0.9);
+        backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+        border: 1px solid rgba(2, 132, 199, 0.16);
+        border-radius: 999px;
+        z-index: 45;
+        box-shadow: 0 14px 32px -10px rgba(15, 37, 55, 0.22), 0 2px 8px rgba(2, 132, 199, 0.08);
+      }
+      [data-theme="dark"] .bottom-nav {
+        background: rgba(15, 27, 45, 0.92);
+        border-color: rgba(125, 211, 252, 0.2);
+        box-shadow: 0 14px 34px -10px rgba(0, 0, 0, 0.65);
       }
       .bnav-item {
-        border: none; background: transparent; display: flex; flex-direction: column;
-        align-items: center; justify-content: center; gap: 3px;
+        border: none; background: transparent;
+        display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+        min-width: 46px; height: 44px; padding: 0 12px;
         color: var(--text-soft); font-weight: 700; cursor: pointer;
-        border-radius: 10px;
+        border-radius: 999px; transition: background 0.18s, color 0.18s, padding 0.18s;
       }
-      .bnav-item svg { width: 21px; height: 21px; stroke-width: 2; }
-      .bnav-item small { font-size: 10.5px; }
-      .bnav-item.active { color: var(--primary); background: var(--primary-soft); }
+      .bnav-item svg { width: 20px; height: 20px; flex-shrink: 0; }
+      .bnav-item small { display: none; font-size: 12px; font-weight: 700; white-space: nowrap; }
+      .bnav-item.active {
+        color: #ffffff;
+        background: linear-gradient(135deg, #0284c7, #0ea5e9);
+        padding: 0 16px;
+        box-shadow: 0 6px 14px -6px rgba(2, 132, 199, 0.6);
+      }
+      .bnav-item.active small { display: inline; }
     }
 
     /* HP (<= 600px) */
     @media (max-width: 600px) {
-      .topbar { padding: 11px 14px; }
+      .topbar { padding: 10px 14px; }
       .topbar-sub { display: none; }
-      .content { padding: 12px 12px 28px; }
-      .gamify-pill.xp { display: none; }
+      .content { padding: 12px 12px 24px; }
+      .gamify-pill.xp, .tier-pill-btn { display: none; }
+      #accountBtnLabel { display: none; }
+      .account-pill { padding: 5px 8px; }
       .hero-right-col { width: 100%; }
       .hero-mascot-card { width: 100%; padding: 14px 16px; }
       .hero-banner { padding: 18px 16px; border-radius: 20px; }
@@ -1790,77 +1916,129 @@
     <symbol id="hi-ext" viewBox="0 0 24 24" fill="none"><path d="M10 6H7Q3 6 3 10V17Q3 21 7 21H14Q18 21 18 17V14" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 14L20.56 3.44" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M14.49 3L19.23 3Q21 3 21 4.77L21 9.51" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="hi-bell" viewBox="0 0 24 24" fill="none"><path d="M18.38 8.97C18.9 10.04 19.35 10.55 20.16 11.12C21.78 12.26 21.14 13.84 19.65 14.43C15.08 16.22 10.1 17.15 5.16 17.07C3.07 17.04 2.55 15.93 4.33 14.05C6.57 11.68 4.19 4.8 10.71 3.6C13.07 3.17 14.67 3.85 15.82 5.26" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M11.14 20.24A3.4 3.4 0 0 0 16.77 19.18" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="hi-key" viewBox="0 0 24 24" fill="none"><path d="M20.92 9.46A5.5 5.5 0 1 0 10.15 9.78L3.88 16.05Q3 16.93 3 18V19.5Q3 21 4.5 21H7V18H9.5Q10.33 18 10.91 17.42L14.42 13.89A5.5 5.5 0 0 0 18.25 13.26" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.6 7.25a0.65 0.65 0 1 0 1.3 0a0.65 0.65 0 1 0 -1.3 0Z" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="hi-calendar" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="16" rx="3.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 10H21M8 3V6.5M16 3V6.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="hi-flame" viewBox="0 0 24 24" fill="none"><path d="M12 21C16.2 21 19 18.1 19 14.1C19 10.4 16.3 7.8 14.8 5.2C14.3 4.3 13.8 3.5 13.6 3C11.4 4.8 10.2 7.2 10.2 9.5C8.6 8.8 7.8 7.4 7.7 6.2C6 8.2 5 10.8 5 13.8C5 18 7.8 21 12 21Z" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="hi-trophy" viewBox="0 0 24 24" fill="none"><path d="M8 21H16M12 17V21M7 4H17V10A5 5 0 0 1 7 10V4ZM7 6H4V8.5A3.5 3.5 0 0 0 7 12M17 6H20V8.5A3.5 3.5 0 0 1 17 12" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="hi-crown" viewBox="0 0 24 24" fill="none"><path d="M3.5 17.5L5 7.5L9.5 11.5L12 5.5L14.5 11.5L19 7.5L20.5 17.5H3.5Z" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 20H19" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></symbol>
+    <symbol id="hi-lock" viewBox="0 0 24 24" fill="none"><rect x="5" y="11" width="14" height="10" rx="3" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 11V8A4 4 0 0 1 16 8V11" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="hi-sparkles" viewBox="0 0 24 24" fill="none"><path d="M12 3L13.9 8.6L19.5 10.5L13.9 12.4L12 18L10.1 12.4L4.5 10.5L10.1 8.6L12 3Z" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 16L19.8 18.2L22 19L19.8 19.8L19 22L18.2 19.8L16 19L18.2 18.2L19 16Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="hi-settings" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.75"/><path d="M19.4 15A1.65 1.65 0 0 0 19.73 16.82L19.79 16.88A2 2 0 1 1 16.96 19.71L16.9 19.65A1.65 1.65 0 0 0 15.08 19.32A1.65 1.65 0 0 0 14.08 20.83V21A2 2 0 1 1 10.08 21V20.91A1.65 1.65 0 0 0 9 19.4A1.65 1.65 0 0 0 7.18 19.73L7.12 19.79A2 2 0 1 1 4.29 16.96L4.35 16.9A1.65 1.65 0 0 0 4.68 15.08A1.65 1.65 0 0 0 3.17 14.08H3A2 2 0 1 1 3 10.08H3.09A1.65 1.65 0 0 0 4.6 9A1.65 1.65 0 0 0 4.27 7.18L4.21 7.12A2 2 0 1 1 7.04 4.29L7.1 4.35A1.65 1.65 0 0 0 8.92 4.68H9A1.65 1.65 0 0 0 10 3.17V3A2 2 0 1 1 14 3V3.09A1.65 1.65 0 0 0 15 4.6A1.65 1.65 0 0 0 16.82 4.27L16.88 4.21A2 2 0 1 1 19.71 7.04L19.65 7.1A1.65 1.65 0 0 0 19.32 8.92V9A1.65 1.65 0 0 0 20.83 10H21A2 2 0 1 1 21 14H20.91A1.65 1.65 0 0 0 19.4 15Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="hi-smartphone" viewBox="0 0 24 24" fill="none"><rect x="6" y="2.5" width="12" height="19" rx="3" stroke="currentColor" stroke-width="1.75"/><path d="M10.5 18H13.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></symbol>
+    <symbol id="hi-cloud" viewBox="0 0 24 24" fill="none"><path d="M7.5 19H17.5A4 4 0 0 0 18.2 11.06A5.5 5.5 0 0 0 7.45 9.6A4.5 4.5 0 0 0 7.5 19Z" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="hi-help" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.75"/><path d="M9.5 9.3A2.7 2.7 0 0 1 14.5 10.6C14.5 12.1 12.2 12.6 12.2 14.1M12.2 17.2H12.21" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></symbol>
   </svg>
-  <!-- Layar Wajib Login / Daftar (Split-Screen Layout ala CPNSLab) -->
+  <!-- Layar Wajib Login / Daftar — Centered + Interactive 4-Slide Showcase -->
   <div class="auth-gate" id="authGateScreen">
-    <aside class="gate-side">
-      <div class="gate-wordmark">
-        <div class="brand-mark">CP<span>•</span></div>
-        <span>CPNS<em>Hub</em></span>
-      </div>
-      <div class="gate-side-body">
-        <h1>Belajar CPNS <em>Setiap Hari Yuk!</em></h1>
-        <div class="gate-points">
-          <div class="gate-point">
-            <span class="gate-point-icon"><svg class="hi hi-lg"><use href="#hi-stopwatch"/></svg></span>
-            <span>Simulasi CAT 110 soal, 100 menit + checkpoint</span>
-          </div>
-          <div class="gate-point">
-            <span class="gate-point-icon"><svg class="hi hi-lg"><use href="#hi-book-open"/></svg></span>
-            <span>21 Kisi-Kisi &amp; 50 Lembar Cheatsheet SKD</span>
-          </div>
-          <div class="gate-point">
-            <span class="gate-point-icon"><svg class="hi hi-lg"><use href="#hi-chart-bar"/></svg></span>
-            <span>Analisis Passing Grade, Catatan Salah &amp; Cloud Sync</span>
-          </div>
+    <div class="auth-gate-shell">
+      <aside class="gate-side">
+        <div class="gate-wordmark">
+          <div class="brand-mark">CP<span>•</span></div>
+          <span>CPNS<em>Hub</em></span>
         </div>
-      </div>
-    </aside>
-
-    <main class="gate-main">
-      <div class="gate-form-box">
-        <h2 class="gate-title">Masuk atau daftar</h2>
-        <p class="gate-subtitle">Progres belajar, skor tryout, dan Catatan Salah otomatis tersinkron di HP, iPad, dan Laptop.</p>
-
-        <div id="gateLoadingState" style="text-align:center;padding:28px 0;font-size:14px;color:var(--text-soft);">
-          Memeriksa sesi login...
-        </div>
-
-        <div id="gateFormWrap" hidden>
-          <div class="auth-tabs" id="gateModeTabs">
-            <button type="button" class="auth-tab active" data-gate-mode="login">Masuk</button>
-            <button type="button" class="auth-tab" data-gate-mode="register">Daftar Baru</button>
-          </div>
-          <div class="auth-error" id="gateErrorBox" hidden></div>
-          <form id="gateAuthForm">
-            <div class="gate-input-group" id="gateDisplayNameWrap" hidden>
-              <label for="gateDisplayName">Nama Lengkap / Panggilan</label>
-              <input type="text" id="gateDisplayName" placeholder="cth. Fatma Latifah" maxlength="50" />
+        <div class="gate-side-body">
+          <h1>Belajar CPNS <em>Setiap Hari Yuk!</em></h1>
+          <div class="gate-slideshow" id="gateSlideshow" aria-label="Fitur CPNS Hub">
+            <div class="gate-slide active" data-gslide="0">
+              <div class="gate-slide-top">
+                <span class="gate-slide-icon"><svg class="hi hi-lg"><use href="#hi-stopwatch"/></svg></span>
+                <div>
+                  <span class="gate-slide-tag">FITUR 1 / 4 · SIMULASI CAT</span>
+                  <h3>47 Paket Tryout CAT 110 Soal</h3>
+                </div>
+              </div>
+              <p>Latihan 100 menit mirip tes CPNS asli (30 TWK + 35 TIU + 45 TKP) dengan hitung skor &amp; ambang batas otomatis.</p>
             </div>
-            <div class="gate-input-group">
-              <label for="gateUsername">Username</label>
-              <input type="text" id="gateUsername" placeholder="huruf kecil / angka (cth. fatma15)" autocomplete="username" required />
+            <div class="gate-slide" data-gslide="1">
+              <div class="gate-slide-top">
+                <span class="gate-slide-icon"><svg class="hi hi-lg"><use href="#hi-book-open"/></svg></span>
+                <div>
+                  <span class="gate-slide-tag">FITUR 2 / 4 · RAK MATERI 2026</span>
+                  <h3>21 Kisi-Kisi, 315 Kuis &amp; 67 Flashcard</h3>
+                </div>
+              </div>
+              <p>Catatan rapi gaya GoodNotes sesuai Kep. MenPAN-RB 2026, dilengkapi rumus TIU, ebook TWK &amp; kuis hafalan Pasal UUD.</p>
             </div>
-            <div class="gate-input-group">
-              <label for="gatePassword">Password</label>
-              <div class="pw-wrap">
-                <input type="password" id="gatePassword" placeholder="Masukkan password" autocomplete="current-password" required />
-                <button type="button" class="pw-toggle" id="gatePwToggle">Lihat</button>
+            <div class="gate-slide" data-gslide="2">
+              <div class="gate-slide-top">
+                <span class="gate-slide-icon"><svg class="hi hi-lg"><use href="#hi-chart-bar"/></svg></span>
+                <div>
+                  <span class="gate-slide-tag">FITUR 3 / 4 · EVALUASI OTOMATIS</span>
+                  <h3>Catatan Salah &amp; Analitik Skor</h3>
+                </div>
+              </div>
+              <p>Setiap soal yang salah di Tryout otomatis masuk Catatan Salah agar kelemahanmu langsung terlihat dan cepat diperbaiki.</p>
+            </div>
+            <div class="gate-slide" data-gslide="3">
+              <div class="gate-slide-top">
+                <span class="gate-slide-icon"><svg class="hi hi-lg"><use href="#hi-trophy"/></svg></span>
+                <div>
+                  <span class="gate-slide-tag">FITUR 4 / 4 · KONSISTENSI &amp; PWA</span>
+                  <h3>Streak Harian, Peringkat &amp; Aplikasi HP</h3>
+                </div>
+              </div>
+              <p>Jaga streak belajar, bersaing XP di Peringkat Pejuang NIP, sinkron cloud Cloudflare D1 &amp; bisa dipasang jadi aplikasi HP.</p>
+            </div>
+            <div class="gate-slide-ctrl">
+              <div class="gate-dots" id="gateSlideDots">
+                <button type="button" class="gate-dot active" data-gdot="0" aria-label="Slide 1"></button>
+                <button type="button" class="gate-dot" data-gdot="1" aria-label="Slide 2"></button>
+                <button type="button" class="gate-dot" data-gdot="2" aria-label="Slide 3"></button>
+                <button type="button" class="gate-dot" data-gdot="3" aria-label="Slide 4"></button>
+              </div>
+              <div class="gate-slide-arrows">
+                <button type="button" class="gate-arrow-btn" id="gateSlidePrev" aria-label="Slide sebelumnya">&lsaquo;</button>
+                <button type="button" class="gate-arrow-btn" id="gateSlideNext" aria-label="Slide berikutnya">&rsaquo;</button>
               </div>
             </div>
-            <button type="submit" class="btn-amber-cta" id="gateSubmitBtn">Masuk</button>
-          </form>
+          </div>
+        </div>
+      </aside>
 
-          <div id="gateOfflineWrap" hidden style="margin-top:12px;">
-            <button type="button" class="btn btn-ghost btn-block" id="gateOfflineBtn" style="min-height:46px;border-radius:14px;">Buka Mode Lokal (Offline File)</button>
+      <main class="gate-main">
+        <div class="gate-form-box">
+          <h2 class="gate-title">Masuk atau daftar</h2>
+          <p class="gate-subtitle">Progres belajar, skor tryout, dan Catatan Salah otomatis tersinkron di HP, iPad, dan Laptop.</p>
+
+          <div id="gateLoadingState" style="text-align:center;padding:28px 0;font-size:14px;color:var(--text-soft);">
+            Memeriksa sesi login...
           </div>
 
-          <p class="gate-footnote">
-            Didukung oleh database <strong>Cloudflare D1</strong>. Belum punya akun? Pilih tab <strong>Daftar Baru</strong> di atas untuk langsung membuat akun dalam 10 detik.
-          </p>
+          <div id="gateFormWrap" hidden>
+            <div class="auth-tabs" id="gateModeTabs">
+              <button type="button" class="auth-tab active" data-gate-mode="login">Masuk</button>
+              <button type="button" class="auth-tab" data-gate-mode="register">Daftar Baru</button>
+            </div>
+            <div class="auth-error" id="gateErrorBox" hidden></div>
+            <form id="gateAuthForm">
+              <div class="gate-input-group" id="gateDisplayNameWrap" hidden>
+                <label for="gateDisplayName">Nama Lengkap / Panggilan</label>
+                <input type="text" id="gateDisplayName" placeholder="cth. Fatma Latifah" maxlength="50" />
+              </div>
+              <div class="gate-input-group">
+                <label for="gateUsername">Username</label>
+                <input type="text" id="gateUsername" placeholder="huruf kecil / angka (cth. fatma15)" autocomplete="username" required />
+              </div>
+              <div class="gate-input-group">
+                <label for="gatePassword">Password</label>
+                <div class="pw-wrap">
+                  <input type="password" id="gatePassword" placeholder="Minimal 4 karakter" autocomplete="current-password" required />
+                  <button type="button" class="pw-toggle" id="gatePwToggle">Lihat</button>
+                </div>
+              </div>
+              <button type="submit" class="btn-amber-cta" id="gateSubmitBtn">Masuk</button>
+            </form>
+
+            <div id="gateOfflineWrap" hidden style="margin-top:12px;">
+              <button type="button" class="btn btn-ghost btn-block" id="gateOfflineBtn" style="min-height:46px;border-radius:12px;">Buka Mode Lokal (Offline File)</button>
+            </div>
+
+            <p class="gate-footnote">
+              Didukung database <strong>Cloudflare D1</strong>. Belum punya akun? Pilih tab <strong>Daftar Baru</strong> di atas untuk mulai gratis dalam 10 detik.
+            </p>
+          </div>
         </div>
-      </div>
-    </main>
+      </main>
+    </div>
   </div>
 
   <div class="app-shell" id="appShell" hidden>
@@ -1943,16 +2121,19 @@
             <span class="pulse-dot"></span>
             <span id="topbarTimerText">100:00</span>
           </button>
-          <span class="gamify-pill fire" id="topbarStreakPill" title="Streak Belajar Harian">🔥 <span id="topbarStreakVal">0</span></span>
-          <span class="gamify-pill xp" id="topbarXpPill" title="Poin Semangat Belajar (XP)">💎 <span id="topbarXpVal">0</span> XP</span>
-          <button type="button" class="admin-pill-btn" id="topbarAdminBtn" hidden><svg class="hi hi-sm"><use href="#hi-shield"/></svg><span>Admin</span></button>
-          <button type="button" class="account-pill" id="accountBtn" title="Masuk / Akun & Sinkronisasi Cloud">
+          <button type="button" class="pwa-install-pill" id="pwaInstallBtn" hidden title="Pasang CPNS Hub sebagai aplikasi">
+            <svg class="hi hi-sm"><use href="#hi-smartphone"/></svg><span>Install App</span>
+          </button>
+          <span class="gamify-pill fire" id="topbarStreakPill" title="Streak Belajar Harian"><svg class="hi hi-sm"><use href="#hi-flame"/></svg> <span id="topbarStreakVal">0</span></span>
+          <span class="gamify-pill xp" id="topbarXpPill" title="Poin Semangat Belajar (XP)"><svg class="hi hi-sm"><use href="#hi-sparkles"/></svg> <span id="topbarXpVal">0</span> XP</span>
+          <button type="button" class="tier-pill-btn free" id="topbarTierBtn" title="Lihat Paket & Upgrade Tier via QRIS">
+            <svg class="hi hi-sm"><use href="#hi-crown"/></svg><span id="topbarTierLabel">FREE</span>
+          </button>
+          <button type="button" class="account-pill" id="accountBtn" title="Akun, Profil, Tema & Pengaturan">
             <span class="sync-dot offline" id="syncDot"></span>
             <span class="topbar-avatar" id="topbarAvatar"><svg class="hi hi-sm"><use href="#hi-user"/></svg></span>
             <span id="accountBtnLabel">Masuk</span>
           </button>
-          <button type="button" class="icon-btn mobile-only" id="mobileThemeBtn" aria-label="Ganti Tema"><svg class="hi"><use href="#hi-moon"/></svg></button>
-          <button type="button" class="icon-btn mobile-only" id="mobileBackupBtn" aria-label="Backup Data"><svg class="hi"><use href="#hi-download"/></svg></button>
         </div>
       </header>
 
@@ -2005,7 +2186,7 @@
               </button>
               <button type="button" class="skill-tile mint" data-skill-cat="TKP">
                 <div class="skill-icon-circle"><svg class="hi hi-lg"><use href="#hi-check"/></svg></div>
-                <div><strong>TKP • 46 Soal</strong><span>6 Pilar &amp; Skor 5</span></div>
+                <div><strong>TKP • 45 Soal</strong><span>6 Pilar &amp; Skor 5</span></div>
               </button>
               <button type="button" class="skill-tile amber" data-goto="timer">
                 <div class="skill-icon-circle"><svg class="hi hi-lg"><use href="#hi-stopwatch"/></svg></div>
@@ -2638,6 +2819,7 @@
                   <tr>
                     <th>User</th>
                     <th>Role</th>
+                    <th>Tier</th>
                     <th>5 Fase</th>
                     <th>Kisi-Kisi</th>
                     <th>Streak</th>
@@ -2648,7 +2830,7 @@
                   </tr>
                 </thead>
                 <tbody id="adminUsersTbody">
-                  <tr><td colspan="9" style="text-align:center;padding:24px;">Memuat data pengguna...</td></tr>
+                  <tr><td colspan="10" style="text-align:center;padding:24px;">Memuat data pengguna...</td></tr>
                 </tbody>
               </table>
             </div>
@@ -2817,14 +2999,21 @@
       <!-- View Sudah Login -->
       <div id="authLoggedView" hidden>
         <div class="card" style="padding:14px;background:var(--surface-2);margin-bottom:14px;">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
             <div>
               <strong id="loggedDisplayName" style="font-size:15px;">User</strong>
               <div class="muted-sm" id="loggedUsername">@username</div>
             </div>
-            <span class="role-badge user" id="loggedRoleBadge">USER</span>
+            <div style="display:flex;align-items:center;gap:6px;">
+              <span class="tier-pill-btn free" id="loggedTierBadge" style="padding:3px 9px;font-size:11px;cursor:default;">FREE</span>
+              <span class="role-badge user" id="loggedRoleBadge">USER</span>
+            </div>
           </div>
-          <div class="muted-sm" id="loggedSyncInfo" style="margin-top:8px;">☁️ Tersinkron otomatis dengan Cloudflare D1</div>
+          <div class="muted-sm" id="loggedSyncInfo" style="margin-top:8px;display:flex;align-items:center;gap:6px;"><svg class="hi hi-sm"><use href="#hi-cloud"/></svg><span>Tersinkron otomatis dengan Cloudflare D1</span></div>
+          <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary btn-xs" id="openUpgradeFromAccountBtn" style="flex:1;"><svg class="hi hi-sm"><use href="#hi-crown"/></svg><span>Upgrade Tier (QRIS)</span></button>
+            <button type="button" class="btn btn-ghost btn-xs" id="replayTourBtn"><svg class="hi hi-sm"><use href="#hi-help"/></svg><span>Panduan</span></button>
+          </div>
 
           <div class="avatar-editor">
             <div class="avatar-editor-top">
@@ -2833,7 +3022,7 @@
                 <div style="font-size:12.5px;font-weight:800;">Foto Profil / Ikon Akun</div>
                 <div class="muted-sm" style="font-size:11px;">Tampil di topbar &amp; Peringkat Pejuang NIP</div>
                 <div class="avatar-actions">
-                  <button type="button" class="btn btn-primary btn-xs" id="uploadAvatarBtn">📷 Upload Foto</button>
+                  <button type="button" class="btn btn-primary btn-xs" id="uploadAvatarBtn">Upload Foto</button>
                   <button type="button" class="btn btn-ghost btn-xs" id="removeAvatarBtn">Reset Inisial</button>
                   <input type="file" id="avatarFileInput" accept="image/*" hidden />
                 </div>
@@ -2844,8 +3033,14 @@
           </div>
         </div>
 
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px;">
+          <button type="button" class="btn btn-ghost btn-sm" id="accountThemeBtn"><svg class="hi hi-sm"><use href="#hi-moon"/></svg><span>Ganti Tema</span></button>
+          <button type="button" class="btn btn-ghost btn-sm" id="accountBackupBtn"><svg class="hi hi-sm"><use href="#hi-download"/></svg><span>Backup Data</span></button>
+          <button type="button" class="btn btn-ghost btn-sm" id="accountInstallBtn" style="grid-column:1/-1;"><svg class="hi hi-sm"><use href="#hi-smartphone"/></svg><span>Simpan Sebagai Aplikasi (PWA)</span></button>
+        </div>
+
         <form id="changePassForm" class="calc-form" style="margin-bottom:14px;">
-          <div style="font-size:13px;font-weight:800;">🔑 Ganti Password</div>
+          <div style="font-size:13px;font-weight:800;display:flex;align-items:center;gap:6px;"><svg class="hi hi-sm"><use href="#hi-key"/></svg><span>Ganti Password</span></div>
           <div class="field-group">
             <input type="password" id="oldPassInput" placeholder="Password lama" required />
           </div>
@@ -2856,7 +3051,7 @@
         </form>
 
         <div style="display:flex;gap:8px;">
-          <button type="button" class="btn btn-primary btn-sm" id="openAdminFromAccountBtn" hidden style="flex:1;">🛡️ Buka Admin Panel</button>
+          <button type="button" class="btn btn-primary btn-sm" id="openAdminFromAccountBtn" hidden style="flex:1;"><svg class="hi hi-sm"><use href="#hi-shield"/></svg><span>Admin Panel</span></button>
           <button type="button" class="btn btn-danger-ghost btn-sm" id="logoutBtn" style="flex:1;">Keluar (Logout)</button>
         </div>
       </div>
@@ -2877,6 +3072,132 @@
         <input type="search" id="allLbSearchInput" placeholder="Cari nama atau @username..." style="width:100%;" />
       </div>
       <div class="lb-list" id="allLeaderboardList" style="max-height:60vh;"></div>
+    </div>
+  </div>
+
+  <!-- Modal Upgrade Tier & Pembayaran QRIS Manual -->
+  <div class="modal-backdrop" id="upgradeTierModal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="upgradeModalTitle" style="max-width:680px;">
+      <div class="modal-head">
+        <div>
+          <h3 id="upgradeModalTitle" style="display:flex;align-items:center;gap:8px;"><svg class="hi hi-lg"><use href="#hi-crown"/></svg><span>Paket Tier Akun &amp; Upgrade QRIS</span></h3>
+          <div class="muted-sm" id="upgradeModalSub">Pilih paket langganan, bayar via QRIS, lalu konfirmasi ke Admin untuk aktivasi manual.</div>
+        </div>
+        <button type="button" class="icon-btn" id="closeUpgradeModal" aria-label="Tutup">✕</button>
+      </div>
+
+      <div class="tier-grid" id="tierCardGrid">
+        <button type="button" class="tier-card" data-select-tier="free">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+            <strong style="font-size:15px;">Gratis (Free)</strong>
+            <span class="badge-soft" id="tierActiveTag-free" hidden>Aktif</span>
+          </div>
+          <div class="tier-price">Rp 0 <small>/ selamanya</small></div>
+          <ul class="tier-perks">
+            <li>Semua 21 Materi SKD 2026</li>
+            <li>67 Flashcard &amp; Kuis UUD</li>
+            <li><strong>5 Paket Tryout CAT</strong> pertama</li>
+            <li>Streak &amp; Sinkron Cloud D1</li>
+          </ul>
+        </button>
+
+        <button type="button" class="tier-card selected" data-select-tier="pro">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+            <strong style="font-size:15px;color:#6d28d9;">Pejuang Pro</strong>
+            <span class="badge-soft" id="tierActiveTag-pro" hidden>Aktif</span>
+          </div>
+          <div class="tier-price">Rp 49rb <small>/ musim CPNS</small></div>
+          <ul class="tier-perks">
+            <li>Semua fitur Gratis</li>
+            <li>Buka <strong>semua 47 Paket Tryout CAT</strong> (5.170 soal)</li>
+            <li>Akses penuh 315 Kuis Materi</li>
+            <li>Analitik Catatan Salah lengkap</li>
+          </ul>
+        </button>
+
+        <button type="button" class="tier-card vip" data-select-tier="vip">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+            <strong style="font-size:15px;color:#b45309;">VIP Lolos NIP</strong>
+            <span class="badge-soft" id="tierActiveTag-vip" hidden>Aktif</span>
+          </div>
+          <div class="tier-price">Rp 99rb <small>/ musim CPNS</small></div>
+          <ul class="tier-perks">
+            <li>Semua fitur Pejuang Pro</li>
+            <li><strong>Badge VIP Emas</strong> di Profil &amp; Peringkat</li>
+            <li>Prioritas update soal &amp; materi 2026</li>
+            <li>Dukungan langsung Admin</li>
+          </ul>
+        </button>
+      </div>
+
+      <div class="qris-box" id="qrisPaymentPanel">
+        <div class="qris-code-frame" id="qrisCodeFrame">
+          <svg viewBox="0 0 120 120" width="124" height="124" aria-label="QRIS Pembayaran Admin">
+            <rect width="120" height="120" rx="8" fill="#ffffff"/>
+            <rect x="8" y="8" width="32" height="32" rx="4" fill="none" stroke="#0f2537" stroke-width="6"/>
+            <rect x="17" y="17" width="14" height="14" rx="2" fill="#0f2537"/>
+            <rect x="80" y="8" width="32" height="32" rx="4" fill="none" stroke="#0f2537" stroke-width="6"/>
+            <rect x="89" y="17" width="14" height="14" rx="2" fill="#0f2537"/>
+            <rect x="8" y="80" width="32" height="32" rx="4" fill="none" stroke="#0f2537" stroke-width="6"/>
+            <rect x="17" y="89" width="14" height="14" rx="2" fill="#0f2537"/>
+            <rect x="48" y="10" width="8" height="8" fill="#0f2537"/><rect x="62" y="10" width="8" height="8" fill="#0f2537"/>
+            <rect x="48" y="24" width="14" height="8" fill="#0f2537"/><rect x="52" y="48" width="16" height="16" rx="3" fill="#0284c7"/>
+            <rect x="10" y="50" width="12" height="8" fill="#0f2537"/><rect x="28" y="50" width="14" height="12" fill="#0f2537"/>
+            <rect x="76" y="48" width="12" height="12" fill="#0f2537"/><rect x="96" y="48" width="14" height="10" fill="#0f2537"/>
+            <rect x="50" y="72" width="10" height="14" fill="#0f2537"/><rect x="68" y="70" width="16" height="10" fill="#0f2537"/>
+            <rect x="92" y="70" width="18" height="12" fill="#0f2537"/><rect x="50" y="94" width="18" height="14" fill="#0f2537"/>
+            <rect x="76" y="92" width="12" height="16" fill="#0f2537"/><rect x="96" y="92" width="14" height="16" fill="#0f2537"/>
+          </svg>
+        </div>
+        <div style="flex:1;min-width:220px;">
+          <div style="font-size:11px;font-weight:800;letter-spacing:0.05em;color:var(--primary);text-transform:uppercase;">PEMBAYARAN QRIS MANUAL KE ADMIN</div>
+          <strong style="font-size:15px;display:block;margin:3px 0;" id="qrisSelectedTitle">Upgrade ke Pejuang Pro — Rp 49.000</strong>
+          <p class="muted-sm" style="margin:0 0 10px;line-height:1.5;">
+            Scan QRIS Admin, kirim bukti transfer beserta username <strong id="qrisUsernamePreview">@username</strong>. Admin akan langsung mengubah tier akunmu secara manual di Admin Panel.
+          </p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <a class="btn btn-primary btn-sm" id="qrisConfirmWaBtn" href="#" target="_blank" rel="noopener">Konfirmasi Bukti QRIS ke Admin →</a>
+            <button type="button" class="btn btn-ghost btn-sm" id="qrisCopyMsgBtn">Salin Format Konfirmasi</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Tutorial & Guidance Onboarding (Muncul Otomatis Saat Pertama Register/Login) -->
+  <div class="modal-backdrop" id="onboardingTourModal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="tourTitle" style="max-width:460px;text-align:center;">
+      <div class="modal-head" style="justify-content:space-between;">
+        <span class="badge-soft" id="tourStepBadge">Langkah 1 dari 4</span>
+        <button type="button" class="btn btn-ghost btn-xs" id="tourSkipBtn">Lewati</button>
+      </div>
+      <div class="tour-icon-hero" id="tourIconBox"><svg class="hi hi-xl"><use href="#hi-home"/></svg></div>
+      <h3 id="tourTitle" style="font-size:20px;margin:0 0 8px;">Selamat Datang di CPNS Hub!</h3>
+      <p id="tourDesc" class="muted-sm" style="font-size:14px;line-height:1.6;margin:0 0 14px;"></p>
+      <div class="tour-step-dots" id="tourDots">
+        <span class="tour-dot active"></span><span class="tour-dot"></span><span class="tour-dot"></span><span class="tour-dot"></span>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:16px;">
+        <button type="button" class="btn btn-ghost btn-sm" id="tourPrevBtn" style="flex:1;" hidden>← Sebelumnya</button>
+        <button type="button" class="btn btn-primary btn-sm" id="tourNextBtn" style="flex:1.4;">Lanjut →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Panduan Install PWA di iOS / Browser -->
+  <div class="modal-backdrop" id="pwaIosModal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="pwaIosTitle" style="max-width:430px;">
+      <div class="modal-head">
+        <h3 id="pwaIosTitle" style="display:flex;align-items:center;gap:8px;"><svg class="hi hi-lg"><use href="#hi-smartphone"/></svg><span>Pasang CPNS Hub di HP</span></h3>
+        <button type="button" class="icon-btn" id="closePwaIosModal" aria-label="Tutup">✕</button>
+      </div>
+      <p class="muted-sm" style="margin-bottom:12px;line-height:1.55;">Simpan CPNS Hub sebagai aplikasi layar utama agar terbuka full-screen tanpa address bar browser:</p>
+      <ol style="margin:0 0 14px;padding-left:20px;font-size:13.8px;line-height:1.68;display:flex;flex-direction:column;gap:6px;">
+        <li><strong>iPhone / iPad (Safari):</strong> Ketuk ikon <strong>Bagikan (Share ⬆)</strong> di bar bawah, lalu pilih <strong>Tambah ke Layar Utama (Add to Home Screen)</strong>.</li>
+        <li><strong>Android (Chrome):</strong> Ketuk menu <strong>⋮</strong> di kanan atas, lalu pilih <strong>Instal aplikasi / Tambahkan ke layar utama</strong>.</li>
+        <li><strong>Laptop (Chrome / Edge):</strong> Klik ikon <strong>Install (⊕)</strong> di sisi kanan address bar.</li>
+      </ol>
+      <button type="button" class="btn btn-primary btn-sm btn-block" id="closePwaIosBtn">Mengerti</button>
     </div>
   </div>
 
@@ -4537,6 +4858,25 @@
         });
       }
 
+      const SUBSCRIPTION_CONFIG = {
+        whatsappNumber: '6281234567890',
+        plans: {
+          free: { label: 'Gratis (Free)', short: 'FREE', price: 'Rp 0' },
+          pro:  { label: 'Pejuang Pro', short: 'PRO', price: 'Rp 49.000' },
+          vip:  { label: 'VIP Lolos NIP', short: 'VIP', price: 'Rp 99.000' }
+        }
+      };
+      const FREE_TRYOUT_LIMIT = 5;
+      let selectedUpgradeTier = 'pro';
+
+      function getUserTier() {
+        if (!currentUser) return 'free';
+        if (currentUser.role === 'admin') return 'vip';
+        const t = String(currentUser.effectiveTier || currentUser.tier || 'free').toLowerCase();
+        return ['free', 'pro', 'vip'].includes(t) ? t : 'free';
+      }
+      function hasProAccess() { return ['pro', 'vip'].includes(getUserTier()); }
+
       function updateAccountUI() {
         const btn = document.getElementById('accountBtn');
         const lbl = document.getElementById('accountBtnLabel');
@@ -4545,15 +4885,29 @@
         const guestView = document.getElementById('authGuestView');
         const loggedView = document.getElementById('authLoggedView');
         const openAdmBtn = document.getElementById('openAdminFromAccountBtn');
+        const topTierBtn = document.getElementById('topbarTierBtn');
+        const topTierLbl = document.getElementById('topbarTierLabel');
+        const logTierBadge = document.getElementById('loggedTierBadge');
+        const tier = getUserTier();
+        const tierShort = (SUBSCRIPTION_CONFIG.plans[tier] || SUBSCRIPTION_CONFIG.plans.free).short;
+
+        if (topTierBtn && topTierLbl) {
+          topTierBtn.className = `tier-pill-btn ${tier}`;
+          topTierLbl.textContent = tierShort;
+        }
+        if (logTierBadge) {
+          logTierBadge.className = `tier-pill-btn ${tier}`;
+          logTierBadge.textContent = tierShort;
+        }
 
         if (currentUser) {
           btn.classList.add('logged');
           lbl.textContent = '@' + currentUser.username;
           setSyncIndicator('online');
           const isAdmin = currentUser.role === 'admin';
-          sideAdmin.hidden = !isAdmin;
-          topAdmin.hidden = !isAdmin;
-          openAdmBtn.hidden = !isAdmin;
+          if (sideAdmin) sideAdmin.hidden = !isAdmin;
+          if (topAdmin) topAdmin.hidden = !isAdmin;
+          if (openAdmBtn) openAdmBtn.hidden = !isAdmin;
           guestView.hidden = true;
           loggedView.hidden = false;
           document.getElementById('loggedDisplayName').textContent = currentUser.displayName || currentUser.username;
@@ -4565,9 +4919,9 @@
           btn.classList.remove('logged');
           lbl.textContent = IS_CLOUD ? 'Masuk' : 'Mode Lokal';
           setSyncIndicator('offline');
-          sideAdmin.hidden = true;
-          topAdmin.hidden = true;
-          openAdmBtn.hidden = true;
+          if (sideAdmin) sideAdmin.hidden = true;
+          if (topAdmin) topAdmin.hidden = true;
+          if (openAdmBtn) openAdmBtn.hidden = true;
           guestView.hidden = false;
           loggedView.hidden = true;
         }
@@ -4718,7 +5072,10 @@
         if (shell) shell.hidden = !unlocked;
         if (unlocked) {
           loadLeaderboard();
-          if (!state.streakGoalType) {
+          renderTryout();
+          if (!state.onboardingDone) {
+            setTimeout(() => openOnboardingTour(0), 320);
+          } else if (!state.streakGoalType && !state.streakGoalDismissed) {
             setTimeout(openStreakGoalModal, 250);
           }
         }
@@ -4791,10 +5148,18 @@
         const uBody = document.getElementById('adminUsersTbody');
         uBody.innerHTML = users.length ? users.map(u => {
           const isSelf = currentUser && u.id === currentUser.id;
+          const uTier = String(u.tier || 'free').toLowerCase();
           return `
             <tr>
               <td><strong>${escapeHtml(u.display_name || u.username)}</strong><div class="muted-sm">@${escapeHtml(u.username)}</div></td>
               <td><span class="role-badge ${u.role === 'admin' ? 'admin' : 'user'}">${escapeHtml(u.role)}</span></td>
+              <td>
+                <select class="btn btn-ghost btn-xs" data-adm-tier="${u.id}" data-adm-uname="${escapeHtml(u.username)}" style="padding:4px 8px;font-weight:700;">
+                  <option value="free" ${uTier === 'free' ? 'selected' : ''}>FREE</option>
+                  <option value="pro" ${uTier === 'pro' ? 'selected' : ''}>PRO</option>
+                  <option value="vip" ${uTier === 'vip' ? 'selected' : ''}>VIP</option>
+                </select>
+              </td>
               <td><strong>${u.phase_pct || 0}%</strong></td>
               <td>${u.syllabus_done || 0}/21</td>
               <td>${u.streak || 0} hr</td>
@@ -4812,7 +5177,7 @@
               </td>
             </tr>
           `;
-        }).join('') : `<tr><td colspan="9" style="text-align:center;padding:20px;">Tidak ada user ditemukan.</td></tr>`;
+        }).join('') : `<tr><td colspan="10" style="text-align:center;padding:20px;">Tidak ada user ditemukan.</td></tr>`;
 
         // Render Audit Logs Table
         const lf = document.getElementById('adminLogFilter').value;
@@ -4855,8 +5220,10 @@
         document.documentElement.setAttribute('data-theme', state.theme);
         const iconId = state.theme === 'dark' ? '#hi-sun' : '#hi-moon';
         const label = state.theme === 'dark' ? 'Terang' : 'Gelap';
-        document.getElementById('themeToggleBtn').innerHTML = `<svg class="hi hi-sm"><use href="${iconId}"/></svg><span>${label}</span>`;
-        document.getElementById('mobileThemeBtn').innerHTML = `<svg class="hi"><use href="${iconId}"/></svg>`;
+        const tb = document.getElementById('themeToggleBtn');
+        if (tb) tb.innerHTML = `<svg class="hi hi-sm"><use href="${iconId}"/></svg><span>${label}</span>`;
+        const ab = document.getElementById('accountThemeBtn');
+        if (ab) ab.innerHTML = `<svg class="hi hi-sm"><use href="${iconId}"/></svg><span>Mode ${label}</span>`;
       }
 
       function toggleTheme() {
@@ -4995,12 +5362,15 @@
           avInner = escapeHtml(av.value);
           if (av.bg) avStyle = ` style="background:${escapeHtml(av.bg)};"`;
         }
+        const tierBadge = u.tier === 'vip'
+          ? '<span class="vip-gold-badge">VIP</span>'
+          : (u.tier === 'pro' ? '<span class="pro-badge-mini">PRO</span>' : '');
         return `
           <div class="lb-row ${u.isMe ? 'me' : ''}">
             <div class="lb-rank ${u.rank <= 3 ? 'top' : ''}">${medal}</div>
             <div class="lb-avatar ${avExtraCls}"${avStyle}>${avInner}</div>
             <div class="lb-info">
-              <div class="lb-name">${escapeHtml(u.displayName || u.username)}${u.isMe ? '<span class="lb-me-badge">Kamu</span>' : ''}</div>
+              <div class="lb-name">${escapeHtml(u.displayName || u.username)}${tierBadge}${u.isMe ? '<span class="lb-me-badge">Kamu</span>' : ''}</div>
               <div class="lb-sub">Lv.${u.level || 1} ${escapeHtml(u.levelName || 'Pejuang Pemula')} • ${u.tryoutCount || 0} TO</div>
             </div>
             <div class="lb-right">
@@ -6052,6 +6422,11 @@
       async function startTryoutPackage(pkgId) {
         const meta = TRYOUT_PACKAGES.find(p => p.id === pkgId);
         if (!meta || loadingToId) return;
+        const pkgIdx = TRYOUT_PACKAGES.indexOf(meta);
+        if (pkgIdx >= FREE_TRYOUT_LIMIT && !hasProAccess()) {
+          openUpgradeModal('pro', `Tryout CAT ${pkgIdx + 1}`);
+          return;
+        }
         loadingToId = pkgId;
         renderTryout();
         try {
@@ -6103,11 +6478,12 @@
                 const histMatch = (state.scoreHistory || []).find(h => h.pkgId === p.id || (h.label && (h.label.includes(`Tryout CAT ${idx + 1} `) || h.label.includes(`#${String(p.bab).padStart(2, '0')}`))));
                 const doneInfo = doneMap[p.id] || (histMatch ? { total: histMatch.total, passed: histMatch.passed } : null);
                 const isDone = !!doneInfo;
+                const isLocked = idx >= FREE_TRYOUT_LIMIT && !hasProAccess();
                 return `
-                <div class="to-pack-card ${isDone ? 'done' : ''}">
+                <div class="to-pack-card ${isDone ? 'done' : ''} ${isLocked ? 'locked' : ''}">
                   <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;">
                     <span class="badge-soft">110 Soal • 100 Menit</span>
-                    ${isDone ? `<span class="to-done-badge">✓ Selesai • ${doneInfo.total}/550</span>` : ''}
+                    ${isLocked ? '<span class="to-lock-pill"><svg class="hi hi-sm"><use href="#hi-lock"/></svg> PRO / VIP</span>' : (isDone ? `<span class="to-done-badge">✓ Selesai • ${doneInfo.total}/550</span>` : '')}
                   </div>
                   <h4>Tryout CAT ${idx + 1}</h4>
                   <p class="to-pack-meta" style="flex:1;">${escapeHtml(p.desc)}</p>
@@ -6116,8 +6492,8 @@
                     <span class="subtes-badge tiu">TIU 35</span>
                     <span class="subtes-badge tkp">TKP 45</span>
                   </div>
-                  <button type="button" class="btn ${isDone ? 'btn-success' : 'btn-primary'} btn-sm btn-block" data-to-start="${p.id}" ${loadingToId ? 'disabled' : ''}>
-                    ${loadingToId === p.id ? '⏳ Memuat 110 Soal...' : (isDone ? '🔁 Ulangi Tryout' : '▶ Mulai Tryout (100 Mnt)')}
+                  <button type="button" class="btn ${isLocked ? 'btn-ghost' : (isDone ? 'btn-success' : 'btn-primary')} btn-sm btn-block" data-to-start="${p.id}" ${loadingToId ? 'disabled' : ''}>
+                    ${loadingToId === p.id ? '⏳ Memuat 110 Soal...' : (isLocked ? '🔓 Upgrade Pro via QRIS' : (isDone ? '🔁 Ulangi Tryout' : '▶ Mulai Tryout (100 Mnt)'))}
                   </button>
                 </div>
               `;
@@ -6653,12 +7029,17 @@
           }
         }, 30000);
         document.getElementById('topbarTimerJump').addEventListener('click', () => switchTab('timer'));
-        document.getElementById('themeToggleBtn').addEventListener('click', toggleTheme);
-        document.getElementById('mobileThemeBtn').addEventListener('click', toggleTheme);
+        document.getElementById('themeToggleBtn')?.addEventListener('click', toggleTheme);
+        document.getElementById('mobileThemeBtn')?.addEventListener('click', toggleTheme);
+        document.getElementById('accountThemeBtn')?.addEventListener('click', toggleTheme);
 
         const openBackup = () => { document.getElementById('backupModal').hidden = false; };
-        document.getElementById('backupModalBtn').addEventListener('click', openBackup);
-        document.getElementById('mobileBackupBtn').addEventListener('click', openBackup);
+        document.getElementById('backupModalBtn')?.addEventListener('click', openBackup);
+        document.getElementById('mobileBackupBtn')?.addEventListener('click', openBackup);
+        document.getElementById('accountBackupBtn')?.addEventListener('click', () => {
+          document.getElementById('authModal').hidden = true;
+          openBackup();
+        });
         document.getElementById('closeBackupModal').addEventListener('click', () => { document.getElementById('backupModal').hidden = true; });
         document.getElementById('exportDataBtn').addEventListener('click', () => {
           const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
@@ -7119,7 +7500,7 @@
         });
         document.getElementById('closeAuthModal').addEventListener('click', () => { authModal.hidden = true; });
         authModal.addEventListener('click', e => { if (e.target === authModal) authModal.hidden = true; });
-        document.getElementById('topbarAdminBtn').addEventListener('click', () => switchTab('admin'));
+        document.getElementById('topbarAdminBtn')?.addEventListener('click', () => switchTab('admin'));
         document.getElementById('openAdminFromAccountBtn').addEventListener('click', () => { authModal.hidden = true; switchTab('admin'); });
 
         document.getElementById('authModeTabs').addEventListener('click', e => {
@@ -7295,9 +7676,9 @@
         document.getElementById('adminUserSearch').addEventListener('input', renderAdminPanel);
         document.getElementById('adminLogFilter').addEventListener('change', renderAdminPanel);
         document.getElementById('adminExportCsvBtn').addEventListener('click', () => {
-          const rows = [['Username', 'Nama', 'Role', 'Progres5Fase%', 'KisiKisi(/21)', 'Streak', 'Tryout', 'BestScore', 'LolosPG', 'ErrorLog', 'TerakhirAktif']];
+          const rows = [['Username', 'Nama', 'Role', 'Tier', 'Progres5Fase%', 'KisiKisi(/21)', 'Streak', 'Tryout', 'BestScore', 'LolosPG', 'CatatanSalah', 'TerakhirAktif']];
           (adminCache.users || []).forEach(u => {
-            rows.push([u.username, u.display_name, u.role, u.phase_pct, u.syllabus_done, u.streak, u.tryout_count, u.best_score, u.passed_count, u.error_count, u.last_active_at || u.created_at]);
+            rows.push([u.username, u.display_name, u.role, u.tier || 'free', u.phase_pct, u.syllabus_done, u.streak, u.tryout_count, u.best_score, u.passed_count, u.error_count, u.last_active_at || u.created_at]);
           });
           const csv = rows.map(r => r.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\n');
           const a = document.createElement('a');
@@ -7305,6 +7686,26 @@
           a.download = `audit-users-cpns-${todayStr()}.csv`;
           a.click();
           showToast('CSV statistik user diunduh!');
+        });
+
+        document.getElementById('adminUsersTbody').addEventListener('change', async e => {
+          const sel = e.target.closest('[data-adm-tier]');
+          if (!sel) return;
+          const uid = Number(sel.dataset.admTier);
+          const uname = sel.dataset.admUname;
+          const newTier = sel.value;
+          try {
+            await apiFetch('/api/admin/user-tier', {
+              method: 'POST',
+              body: JSON.stringify({ userId: uid, tier: newTier, note: 'Diubah via Admin Panel' })
+            });
+            showToast(`Tier @${uname} diubah ke ${newTier.toUpperCase()}!`);
+            loadAdminStats();
+            loadLeaderboard();
+          } catch (err) {
+            showToast('Gagal ubah tier: ' + err.message);
+            loadAdminStats();
+          }
         });
 
         document.getElementById('adminUsersTbody').addEventListener('click', async e => {
@@ -7344,6 +7745,186 @@
             } catch (err) { showToast('Gagal: ' + err.message); }
           }
         });
+
+        // ===================== LOGIN 4-SLIDE SHOWCASE =====================
+        let gateSlideIdx = 0;
+        const gateSlides = document.querySelectorAll('#gateSlideshow .gate-slide');
+        const gateDots = document.querySelectorAll('#gateSlideDots .gate-dot');
+        function setGateSlide(idx) {
+          if (!gateSlides.length) return;
+          gateSlideIdx = (idx + gateSlides.length) % gateSlides.length;
+          gateSlides.forEach((s, i) => s.classList.toggle('active', i === gateSlideIdx));
+          gateDots.forEach((d, i) => d.classList.toggle('active', i === gateSlideIdx));
+        }
+        document.getElementById('gateSlidePrev')?.addEventListener('click', () => setGateSlide(gateSlideIdx - 1));
+        document.getElementById('gateSlideNext')?.addEventListener('click', () => setGateSlide(gateSlideIdx + 1));
+        document.getElementById('gateSlideDots')?.addEventListener('click', e => {
+          const d = e.target.closest('[data-gdot]');
+          if (d) setGateSlide(Number(d.dataset.gdot));
+        });
+        setInterval(() => {
+          const gate = document.getElementById('authGateScreen');
+          if (gate && !gate.hidden) setGateSlide(gateSlideIdx + 1);
+        }, 4500);
+
+        // ===================== UPGRADE TIER & QRIS MANUAL =====================
+        function renderUpgradeModal(contextLabel) {
+          const curTier = getUserTier();
+          ['free', 'pro', 'vip'].forEach(t => {
+            const tag = document.getElementById(`tierActiveTag-${t}`);
+            if (tag) tag.hidden = curTier !== t;
+          });
+          document.querySelectorAll('#tierCardGrid .tier-card').forEach(c => {
+            c.classList.toggle('selected', c.dataset.selectTier === selectedUpgradeTier);
+          });
+          const subEl = document.getElementById('upgradeModalSub');
+          if (subEl) {
+            subEl.textContent = contextLabel
+              ? `Paket "${contextLabel}" khusus member Pro/VIP. Scan QRIS & konfirmasi ke Admin untuk aktivasi manual.`
+              : 'Pilih paket langganan, bayar via QRIS, lalu konfirmasi ke Admin untuk aktivasi manual.';
+          }
+          const qrisPanel = document.getElementById('qrisPaymentPanel');
+          if (qrisPanel) qrisPanel.hidden = selectedUpgradeTier === 'free';
+          const plan = SUBSCRIPTION_CONFIG.plans[selectedUpgradeTier] || SUBSCRIPTION_CONFIG.plans.pro;
+          const uname = currentUser ? `@${currentUser.username}` : '@guest';
+          const titleEl = document.getElementById('qrisSelectedTitle');
+          if (titleEl) titleEl.textContent = `Upgrade ke ${plan.label} — ${plan.price}`;
+          const uPrev = document.getElementById('qrisUsernamePreview');
+          if (uPrev) uPrev.textContent = uname;
+          const msg = `Halo Admin CPNS Hub, saya ingin upgrade akun ${uname} ke tier ${plan.label} (${plan.price}). Berikut bukti pembayaran QRIS saya.`;
+          const waBtn = document.getElementById('qrisConfirmWaBtn');
+          if (waBtn) {
+            waBtn.href = `https://wa.me/${SUBSCRIPTION_CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`;
+            waBtn.dataset.copyMsg = msg;
+          }
+        }
+
+        window.openUpgradeModal = function(prefTier = 'pro', contextLabel = '') {
+          selectedUpgradeTier = prefTier || 'pro';
+          renderUpgradeModal(contextLabel);
+          const m = document.getElementById('upgradeTierModal');
+          if (m) m.hidden = false;
+        };
+
+        document.getElementById('topbarTierBtn')?.addEventListener('click', () => openUpgradeModal(getUserTier() === 'free' ? 'pro' : getUserTier()));
+        document.getElementById('openUpgradeFromAccountBtn')?.addEventListener('click', () => {
+          document.getElementById('authModal').hidden = true;
+          openUpgradeModal(getUserTier() === 'free' ? 'pro' : getUserTier());
+        });
+        document.getElementById('closeUpgradeModal')?.addEventListener('click', () => { document.getElementById('upgradeTierModal').hidden = true; });
+        document.getElementById('upgradeTierModal')?.addEventListener('click', e => { if (e.target.id === 'upgradeTierModal') e.target.hidden = true; });
+        document.getElementById('tierCardGrid')?.addEventListener('click', e => {
+          const card = e.target.closest('[data-select-tier]');
+          if (!card) return;
+          selectedUpgradeTier = card.dataset.selectTier;
+          renderUpgradeModal('');
+        });
+        document.getElementById('qrisCopyMsgBtn')?.addEventListener('click', () => {
+          const msg = document.getElementById('qrisConfirmWaBtn')?.dataset.copyMsg || '';
+          if (navigator.clipboard && msg) {
+            navigator.clipboard.writeText(msg).then(() => showToast('Format konfirmasi QRIS disalin!'));
+          } else {
+            showToast('Salin username Anda lalu kirim ke Admin.');
+          }
+        });
+
+        // ===================== 4-STEP ONBOARDING TUTORIAL =====================
+        const TOUR_STEPS = [
+          { icon: '#hi-home', title: 'Selamat Datang di CPNS Hub!', desc: 'Pantau target harian, jadwal belajar, Peringkat Pejuang NIP, hitung mundur SSCASN, dan alur 5 fase belajar langsung dari Dashboard.' },
+          { icon: '#hi-book-open', title: 'Rak Materi & 67 Flashcard', desc: 'Pelajari 21 kisi-kisi resmi SKD 2026 dalam lembar catatan rapi bergaya GoodNotes, plus 315 soal kuis pendalaman & kuis Pasal UUD 1945.' },
+          { icon: '#hi-stopwatch', title: 'Tryout CAT 110 Soal (100 Menit)', desc: 'Latihan 5 paket Tryout CAT gratis (dan 47 paket lengkap untuk Pro/VIP) dengan skoring TWK/TIU/TKP asli & evaluasi Passing Grade otomatis.' },
+          { icon: '#hi-smartphone', title: 'Catatan Salah & Pasang Sebagai Aplikasi', desc: 'Soal salah otomatis tercatat di tab Capaian. Kamu juga bisa memasang CPNS Hub ke layar utama HP (PWA) lewat tombol Install App!' }
+        ];
+        let tourIdx = 0;
+        function renderTourStep() {
+          const st = TOUR_STEPS[tourIdx] || TOUR_STEPS[0];
+          const badge = document.getElementById('tourStepBadge');
+          const iconBox = document.getElementById('tourIconBox');
+          const title = document.getElementById('tourTitle');
+          const desc = document.getElementById('tourDesc');
+          const prev = document.getElementById('tourPrevBtn');
+          const next = document.getElementById('tourNextBtn');
+          if (badge) badge.textContent = `Langkah ${tourIdx + 1} dari ${TOUR_STEPS.length}`;
+          if (iconBox) iconBox.innerHTML = `<svg class="hi hi-xl"><use href="${st.icon}"/></svg>`;
+          if (title) title.textContent = st.title;
+          if (desc) desc.textContent = st.desc;
+          if (prev) prev.hidden = tourIdx === 0;
+          if (next) next.textContent = tourIdx === TOUR_STEPS.length - 1 ? 'Mulai Belajar! 🚀' : 'Lanjut →';
+          document.querySelectorAll('#tourDots .tour-dot').forEach((d, i) => d.classList.toggle('active', i === tourIdx));
+        }
+        window.openOnboardingTour = function(startStep = 0) {
+          tourIdx = startStep;
+          renderTourStep();
+          const m = document.getElementById('onboardingTourModal');
+          if (m) m.hidden = false;
+        };
+        function finishOnboardingTour() {
+          const m = document.getElementById('onboardingTourModal');
+          if (m) m.hidden = true;
+          if (!state.onboardingDone) {
+            state.onboardingDone = true;
+            saveState();
+          }
+          if (!state.streakGoalType && !state.streakGoalDismissed) {
+            setTimeout(openStreakGoalModal, 220);
+          }
+        }
+        document.getElementById('tourPrevBtn')?.addEventListener('click', () => { if (tourIdx > 0) { tourIdx--; renderTourStep(); } });
+        document.getElementById('tourNextBtn')?.addEventListener('click', () => {
+          if (tourIdx < TOUR_STEPS.length - 1) { tourIdx++; renderTourStep(); }
+          else finishOnboardingTour();
+        });
+        document.getElementById('tourSkipBtn')?.addEventListener('click', finishOnboardingTour);
+        document.getElementById('replayTourBtn')?.addEventListener('click', () => {
+          document.getElementById('authModal').hidden = true;
+          openOnboardingTour(0);
+        });
+
+        // ===================== PWA INSTALL PROMPT & iOS GUIDE =====================
+        let deferredPwaPrompt = null;
+        const isStandaloneApp = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+        const pwaTopBtn = document.getElementById('pwaInstallBtn');
+        const pwaAccBtn = document.getElementById('accountInstallBtn');
+        if (isStandaloneApp) {
+          if (pwaTopBtn) pwaTopBtn.hidden = true;
+          if (pwaAccBtn) pwaAccBtn.hidden = true;
+        }
+        window.addEventListener('beforeinstallprompt', e => {
+          e.preventDefault();
+          deferredPwaPrompt = e;
+          if (pwaTopBtn && !isStandaloneApp) pwaTopBtn.hidden = false;
+        });
+        window.addEventListener('appinstalled', () => {
+          deferredPwaPrompt = null;
+          if (pwaTopBtn) pwaTopBtn.hidden = true;
+          if (pwaAccBtn) pwaAccBtn.hidden = true;
+          showToast('CPNS Hub berhasil dipasang sebagai aplikasi!');
+        });
+        async function triggerPwaInstall() {
+          if (deferredPwaPrompt) {
+            deferredPwaPrompt.prompt();
+            await deferredPwaPrompt.userChoice;
+            deferredPwaPrompt = null;
+            if (pwaTopBtn) pwaTopBtn.hidden = true;
+          } else {
+            const m = document.getElementById('pwaIosModal');
+            if (m) m.hidden = false;
+          }
+        }
+        pwaTopBtn?.addEventListener('click', triggerPwaInstall);
+        pwaAccBtn?.addEventListener('click', () => {
+          document.getElementById('authModal').hidden = true;
+          triggerPwaInstall();
+        });
+        document.getElementById('closePwaIosModal')?.addEventListener('click', () => { document.getElementById('pwaIosModal').hidden = true; });
+        document.getElementById('closePwaIosBtn')?.addEventListener('click', () => { document.getElementById('pwaIosModal').hidden = true; });
+        document.getElementById('pwaIosModal')?.addEventListener('click', e => { if (e.target.id === 'pwaIosModal') e.target.hidden = true; });
+
+        // Deep-link shortcut dari ikon PWA (?tab=timer / resources / evaluator)
+        const urlTab = new URLSearchParams(location.search).get('tab');
+        if (urlTab && ['dashboard', 'resources', 'timer', 'evaluator'].includes(urlTab)) {
+          setTimeout(() => switchTab(urlTab), 150);
+        }
       }
 
       applyTheme(); bindEvents(); renderDashboard(); renderResources(); renderStudyNotes(); renderFlashcard(); renderQuiz(); renderTryout(); updateTimerUI(); renderCheckpoints(); renderScoreHistory(); renderErrorLogs(); initAuthSession();
