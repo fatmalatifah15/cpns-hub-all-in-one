@@ -3,6 +3,16 @@
 const GITHUB_INDEX_URL = 'https://raw.githubusercontent.com/fatmalatifah15/cpns-hub-all-in-one/main/index.html';
 const SESSION_COOKIE = 'cpns_session';
 const SESSION_DAYS = 30;
+const VALID_TIERS = new Set(['free', 'pro', 'vip']);
+
+function normalizeTier(tier) {
+  const t = String(tier || 'free').toLowerCase();
+  return VALID_TIERS.has(t) ? t : 'free';
+}
+
+function effectiveTier(role, tier) {
+  return role === 'admin' ? 'vip' : normalizeTier(tier);
+}
 
 function json(data, status = 200, extraHeaders = {}) {
   return new Response(JSON.stringify(data), {
@@ -75,8 +85,8 @@ async function ensureDefaultAdmin(db) {
   const hash = await hashPassword('admin123', salt);
   const now = new Date().toISOString();
   await db.prepare(
-    'INSERT OR IGNORE INTO users (username, display_name, password_hash, salt, role, created_at, last_active_at) VALUES (?, ?, ?, ?, ?, ?, ?)'
-  ).bind('admin', 'Administrator', hash, salt, 'admin', now, now).run();
+    'INSERT OR IGNORE INTO users (username, display_name, password_hash, salt, role, tier, created_at, last_active_at, tier_updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)'
+  ).bind('admin', 'Administrator', hash, salt, 'admin', 'vip', now, now, now).run();
 }
 
 async function getAuthUser(db, request) {
@@ -84,7 +94,7 @@ async function getAuthUser(db, request) {
   if (!token) return null;
   const now = new Date().toISOString();
   const row = await db.prepare(
-    `SELECT u.id, u.username, u.display_name, u.role, u.created_at, u.last_login_at, s.token
+    `SELECT u.id, u.username, u.display_name, u.role, u.tier, u.tier_note, u.tier_updated_at, u.created_at, u.last_login_at, s.token
      FROM sessions s
      JOIN users u ON u.id = s.user_id
      WHERE s.token = ? AND s.expires_at > ?`
@@ -137,15 +147,15 @@ async function handleApi(request, env) {
     const hash = await hashPassword(password, salt);
     const now = new Date().toISOString();
     const res = await db.prepare(
-      'INSERT INTO users (username, display_name, password_hash, salt, role, created_at, last_login_at, last_active_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)'
-    ).bind(rawUser, displayName || rawUser, hash, salt, 'user', now, now, now).run();
+      'INSERT INTO users (username, display_name, password_hash, salt, role, tier, created_at, last_login_at, last_active_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)'
+    ).bind(rawUser, displayName || rawUser, hash, salt, 'user', 'free', now, now, now).run();
 
     const userId = res.meta?.last_row_id;
     const token = await createSession(db, userId);
     await logAudit(db, userId, rawUser, 'REGISTER', `Pendaftaran akun baru (${displayName})`, request);
 
     return json(
-      { user: { id: userId, username: rawUser, displayName: displayName || rawUser, role: 'user' }, token },
+      { user: { id: userId, username: rawUser, displayName: displayName || rawUser, role: 'user', tier: 'free', effectiveTier: 'free' }, token },
       201,
       { 'Set-Cookie': makeSessionCookie(token, SESSION_DAYS * 86400) }
     );
@@ -174,7 +184,11 @@ async function handleApi(request, env) {
     const prog = await db.prepare('SELECT state_json, updated_at FROM user_progress WHERE user_id = ?').bind(user.id).first();
     return json(
       {
-        user: { id: user.id, username: user.username, displayName: user.display_name, role: user.role },
+        user: {
+          id: user.id, username: user.username, displayName: user.display_name, role: user.role,
+          tier: normalizeTier(user.tier), effectiveTier: effectiveTier(user.role, user.tier),
+          tierNote: user.tier_note || '', tierUpdatedAt: user.tier_updated_at || null
+        },
         token,
         progress: prog ? JSON.parse(prog.state_json) : null,
         updatedAt: prog ? prog.updated_at : null
@@ -202,7 +216,11 @@ async function handleApi(request, env) {
     await db.prepare('UPDATE users SET last_active_at = ? WHERE id = ?').bind(now, user.id).run();
     const prog = await db.prepare('SELECT state_json, updated_at FROM user_progress WHERE user_id = ?').bind(user.id).first();
     return json({
-      user: { id: user.id, username: user.username, displayName: user.display_name, role: user.role },
+      user: {
+        id: user.id, username: user.username, displayName: user.display_name, role: user.role,
+        tier: normalizeTier(user.tier), effectiveTier: effectiveTier(user.role, user.tier),
+        tierNote: user.tier_note || '', tierUpdatedAt: user.tier_updated_at || null
+      },
       progress: prog ? JSON.parse(prog.state_json) : null,
       updatedAt: prog ? prog.updated_at : null
     });
@@ -283,7 +301,7 @@ async function handleApi(request, env) {
     if (!me) return json({ error: 'Unauthorized' }, 401);
 
     const rows = await db.prepare(
-      `SELECT u.id, u.username, u.display_name,
+      `SELECT u.id, u.username, u.display_name, u.role, u.tier,
               p.state_json,
               COALESCE(p.phase_pct, 0) AS phase_pct,
               COALESCE(p.syllabus_done, 0) AS syllabus_done,
@@ -322,6 +340,7 @@ async function handleApi(request, env) {
         id: r.id,
         displayName: r.display_name || r.username,
         username: r.username,
+        tier: effectiveTier(r.role, r.tier),
         avatar,
         xp, level, levelName, streak, tryoutCount: totalTo,
         isMe: r.id === me.id
@@ -358,7 +377,7 @@ async function handleApi(request, env) {
       ).bind(sevenDaysAgo).first();
 
       const usersRes = await db.prepare(
-        `SELECT u.id, u.username, u.display_name, u.role, u.created_at, u.last_login_at, u.last_active_at,
+        `SELECT u.id, u.username, u.display_name, u.role, COALESCE(u.tier, 'free') AS tier, COALESCE(u.tier_note, '') AS tier_note, u.tier_updated_at, u.created_at, u.last_login_at, u.last_active_at,
                 COALESCE(p.phase_pct, 0) AS phase_pct,
                 COALESCE(p.syllabus_done, 0) AS syllabus_done,
                 COALESCE(p.streak, 0) AS streak,
@@ -398,6 +417,26 @@ async function handleApi(request, env) {
       await db.prepare('UPDATE users SET role = ? WHERE id = ?').bind(newRole, targetId).run();
       await logAudit(db, user.id, user.username, 'ADMIN_ROLE_CHANGE', `Ubah role @${target.username} menjadi ${newRole}`, request);
       return json({ ok: true });
+    }
+
+    // POST /api/admin/user-tier (Admin atur tier langganan user pasca pembayaran QRIS)
+    if (path === '/api/admin/user-tier' && method === 'POST') {
+      const body = await request.json().catch(() => ({}));
+      const targetId = Number(body.userId);
+      const newTier = normalizeTier(body.tier);
+      const note = String(body.note || '').trim().slice(0, 140);
+      if (!targetId) return json({ error: 'User tidak valid.' }, 400);
+      const target = await db.prepare('SELECT username, tier FROM users WHERE id = ?').bind(targetId).first();
+      if (!target) return json({ error: 'User tidak ditemukan.' }, 404);
+      const now = new Date().toISOString();
+      await db.prepare('UPDATE users SET tier = ?, tier_note = ?, tier_updated_at = ? WHERE id = ?')
+        .bind(newTier, note, now, targetId).run();
+      await logAudit(
+        db, user.id, user.username, 'ADMIN_TIER_CHANGE',
+        `Ubah tier @${target.username}: ${target.tier || 'free'} -> ${newTier}${note ? ` (${note})` : ''}`,
+        request
+      );
+      return json({ ok: true, tier: newTier, tierUpdatedAt: now });
     }
 
     // POST /api/admin/reset-password
@@ -442,20 +481,60 @@ export default {
     if (url.pathname.startsWith('/api/')) {
       return handleApi(request, env);
     }
+    if (url.pathname === '/icon-192.svg' || url.pathname === '/icon-512.svg') {
+      const sz = url.pathname.includes('512') ? 512 : 192;
+      const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="${sz}" height="${sz}" viewBox="0 0 512 512">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0ea5e9"/><stop offset="100%" stop-color="#0369a1"/></linearGradient></defs>
+  <rect width="512" height="512" rx="116" fill="url(#g)"/>
+  <circle cx="404" cy="112" r="44" fill="#38bdf8" fill-opacity="0.35"/>
+  <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#ffffff" font-family="system-ui,-apple-system,sans-serif" font-weight="800" font-size="210" letter-spacing="-8">CP</text>
+  <circle cx="388" cy="368" r="24" fill="#fde047"/>
+</svg>`;
+      return new Response(svgIcon, {
+        headers: { 'Content-Type': 'image/svg+xml; charset=utf-8', 'Cache-Control': 'public, max-age=86400' }
+      });
+    }
     if (url.pathname === '/manifest.json') {
       return new Response(JSON.stringify({
-        name: 'CPNS Hub — Belajar CPNS dari NOL',
+        name: 'CPNS Hub — Belajar CPNS Setiap Hari',
         short_name: 'CPNS Hub',
         start_url: '/',
+        scope: '/',
         display: 'standalone',
+        orientation: 'portrait-primary',
         background_color: '#f0f7ff',
         theme_color: '#0ea5e9',
-        description: 'Aplikasi belajar CPNS interaktif all-in-one dengan pengingat streak harian.'
+        description: 'Aplikasi belajar CPNS interaktif all-in-one: 5 Fase, 21 Materi SKD 2026, 47 Paket Tryout CAT & Streak Harian.',
+        icons: [
+          { src: '/icon-192.svg', sizes: '192x192', type: 'image/svg+xml', purpose: 'any maskable' },
+          { src: '/icon-512.svg', sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }
+        ],
+        shortcuts: [
+          { name: 'Mulai Tryout CAT', short_name: 'Tryout CAT', url: '/?tab=timer', icons: [{ src: '/icon-192.svg', sizes: '192x192' }] },
+          { name: 'Buka Rak Materi', short_name: 'Materi', url: '/?tab=resources', icons: [{ src: '/icon-192.svg', sizes: '192x192' }] },
+          { name: 'Capaian & Catatan Salah', short_name: 'Capaian', url: '/?tab=evaluator', icons: [{ src: '/icon-192.svg', sizes: '192x192' }] }
+        ]
       }), { headers: { 'Content-Type': 'application/manifest+json; charset=utf-8' } });
     }
     if (url.pathname === '/sw.js') {
-      const sw = `self.addEventListener('install', () => self.skipWaiting());
-self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
+      const sw = `const CACHE_NAME = 'cpns-hub-pwa-v2';
+const APP_SHELL = ['/', '/manifest.json', '/icon-192.svg'];
+self.addEventListener('install', e => {
+  e.waitUntil(caches.open(CACHE_NAME).then(c => c.addAll(APP_SHELL)).catch(() => {}).then(() => self.skipWaiting()));
+});
+self.addEventListener('activate', e => {
+  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE_NAME).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+});
+self.addEventListener('fetch', e => {
+  const u = new URL(e.request.url);
+  if (e.request.method !== 'GET' || u.pathname.startsWith('/api/') || u.origin !== self.location.origin) return;
+  e.respondWith(
+    fetch(e.request).then(res => {
+      if (res && res.ok) { const cp = res.clone(); caches.open(CACHE_NAME).then(c => c.put(e.request, cp)); }
+      return res;
+    }).catch(() => caches.match(e.request).then(r => r || caches.match('/')))
+  );
+});
 self.addEventListener('notificationclick', e => {
   e.notification.close();
   e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(list => {
