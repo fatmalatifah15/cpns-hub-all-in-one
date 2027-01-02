@@ -356,6 +356,57 @@ async function handleApi(request, env) {
     });
   }
 
+  // ---------- POST /api/payments/submit (Upload Bukti Transfer & Buat Link WA) ----------
+  if (path === '/api/payments/submit' && method === 'POST') {
+    const user = await getAuthUser(db, request);
+    if (!user) return json({ error: 'Silakan login terlebih dahulu.' }, 401);
+    const body = await request.json().catch(() => ({}));
+    const reqTier = normalizeTier(body.tier);
+    if (reqTier === 'free') return json({ error: 'Pilih paket Pro atau VIP.' }, 400);
+    const proofData = String(body.proofData || '');
+    if (!/^data:image\/(jpeg|jpg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(proofData) || proofData.length > 450000) {
+      return json({ error: 'File bukti transfer tidak valid atau terlalu besar.' }, 400);
+    }
+    const amount = reqTier === 'vip' ? 'Rp 99.000' : 'Rp 49.000';
+    const note = String(body.note || '').trim().slice(0, 140);
+    const viewKey = randomHex(12);
+    const now = new Date().toISOString();
+    const res = await db.prepare(
+      `INSERT INTO payment_proofs (user_id, username, display_name, requested_tier, amount, proof_data, view_key, note, status, created_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'pending', ?)`
+    ).bind(user.id, user.username, user.display_name || user.username, reqTier, amount, proofData, viewKey, note, now).run();
+    const payId = res.meta?.last_row_id;
+    await logAudit(db, user.id, user.username, 'SUBMIT_PAYMENT', `Upload bukti transfer #PAY-${payId} (${reqTier.toUpperCase()} ${amount})`, request);
+    const origin = new URL(request.url).origin;
+    return json({
+      ok: true,
+      id: payId,
+      proofUrl: `${origin}/api/payments/proof/${payId}?k=${viewKey}`,
+      amount,
+      tier: reqTier
+    }, 201);
+  }
+
+  // ---------- GET /api/payments/proof/:id?k=... (Buka Gambar Bukti Transfer dari Link WA/Admin) ----------
+  const proofMatch = path.match(/^\/api\/payments\/proof\/(\d+)$/);
+  if (proofMatch && method === 'GET') {
+    const payId = Number(proofMatch[1]);
+    const k = url.searchParams.get('k') || '';
+    const row = await db.prepare('SELECT proof_data, view_key FROM payment_proofs WHERE id = ?').bind(payId).first();
+    if (!row || !k || row.view_key !== k) {
+      return new Response('Bukti transfer tidak ditemukan atau tautan tidak valid.', { status: 404 });
+    }
+    const m = String(row.proof_data).match(/^data:(image\/[a-z]+);base64,(.+)$/);
+    if (!m) return new Response('Format gambar rusak.', { status: 500 });
+    const bin = atob(m[2]);
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new Response(bytes, {
+      status: 200,
+      headers: { 'Content-Type': m[1], 'Cache-Control': 'private, max-age=3600' }
+    });
+  }
+
   // ===================== ADMIN ENDPOINTS =====================
   if (path.startsWith('/api/admin/')) {
     const user = await getAuthUser(db, request);
@@ -397,10 +448,18 @@ async function handleApi(request, env) {
          LIMIT 100`
       ).all();
 
+      const payRes = await db.prepare(
+        `SELECT id, user_id, username, display_name, requested_tier, amount, view_key, note, status, created_at, reviewed_at
+         FROM payment_proofs
+         ORDER BY CASE WHEN status = 'pending' THEN 0 ELSE 1 END, id DESC
+         LIMIT 50`
+      ).all().catch(() => ({ results: [] }));
+
       return json({
         summary,
         users: usersRes.results || [],
-        auditLogs: logsRes.results || []
+        auditLogs: logsRes.results || [],
+        payments: payRes.results || []
       });
     }
 
@@ -417,6 +476,26 @@ async function handleApi(request, env) {
       await db.prepare('UPDATE users SET role = ? WHERE id = ?').bind(newRole, targetId).run();
       await logAudit(db, user.id, user.username, 'ADMIN_ROLE_CHANGE', `Ubah role @${target.username} menjadi ${newRole}`, request);
       return json({ ok: true });
+    }
+
+    // POST /api/admin/payment-review (Approve/Reject Bukti Transfer & Otomatis Aktifkan Tier)
+    if (path === '/api/admin/payment-review' && method === 'POST') {
+      const body = await request.json().catch(() => ({}));
+      const payId = Number(body.paymentId);
+      const act = body.action === 'approve' ? 'approved' : (body.action === 'reject' ? 'rejected' : '');
+      if (!payId || !act) return json({ error: 'Parameter tidak valid.' }, 400);
+      const pay = await db.prepare('SELECT * FROM payment_proofs WHERE id = ?').bind(payId).first();
+      if (!pay) return json({ error: 'Data pembayaran tidak ditemukan.' }, 404);
+      const now = new Date().toISOString();
+      await db.prepare('UPDATE payment_proofs SET status = ?, reviewed_at = ? WHERE id = ?').bind(act, now, payId).run();
+      if (act === 'approved') {
+        await db.prepare('UPDATE users SET tier = ?, tier_note = ?, tier_updated_at = ? WHERE id = ?')
+          .bind(normalizeTier(pay.requested_tier), `Transfer #PAY-${payId}`, now, pay.user_id).run();
+        await logAudit(db, user.id, user.username, 'ADMIN_PAYMENT_APPROVE', `Setujui #PAY-${payId} & aktifkan ${pay.requested_tier.toUpperCase()} untuk @${pay.username}`, request);
+      } else {
+        await logAudit(db, user.id, user.username, 'ADMIN_PAYMENT_REJECT', `Tolak bukti transfer #PAY-${payId} milik @${pay.username}`, request);
+      }
+      return json({ ok: true, status: act });
     }
 
     // POST /api/admin/user-tier (Admin atur tier langganan user pasca pembayaran QRIS)
