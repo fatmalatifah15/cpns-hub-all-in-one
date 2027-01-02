@@ -2809,6 +2809,33 @@
           <div class="card" style="margin-bottom:18px;">
             <div class="card-head">
               <div>
+                <h3>Antrean Verifikasi Bukti Transfer</h3>
+                <p>Bukti transfer Bank Jago yang diunggah user lewat web — klik Setujui untuk otomatis mengaktifkan tiernya</p>
+              </div>
+              <span class="badge-soft" id="admPendingPayBadge">0 Menunggu</span>
+            </div>
+            <div class="table-scroll">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>ID / Waktu</th>
+                    <th>User</th>
+                    <th>Paket</th>
+                    <th>Bukti TF</th>
+                    <th>Status</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="adminPaymentsTbody">
+                  <tr><td colspan="6" style="text-align:center;padding:20px;">Belum ada bukti transfer masuk.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card" style="margin-bottom:18px;">
+            <div class="card-head">
+              <div>
                 <h3>Daftar Pengguna &amp; Statistik Belajar</h3>
                 <p>Kelola akun, lihat progres 5 fase, kisi-kisi, streak, dan skor tryout tiap pengguna</p>
               </div>
@@ -3205,13 +3232,31 @@
           <button type="button" class="btn btn-primary btn-xs" id="copyBankAccBtn" style="min-height:36px;padding:0 14px;">Salin No. Rekening</button>
         </div>
 
+        <div style="background:var(--surface);border:1.5px dashed var(--border-strong);border-radius:14px;padding:12px 14px;">
+          <div style="font-size:12.5px;font-weight:800;margin-bottom:6px;">Unggah Screenshot Bukti Transfer</div>
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-ghost btn-xs" id="chooseProofBtn">Pilih Foto Bukti TF</button>
+            <span class="muted-sm" id="proofFileName" style="font-size:12px;">Belum ada foto dipilih</span>
+            <input type="file" id="proofFileInput" accept="image/*" hidden />
+          </div>
+          <div id="proofPreviewWrap" hidden style="margin-top:10px;display:flex;align-items:center;gap:10px;">
+            <img id="proofPreviewImg" alt="Preview Bukti Transfer" style="width:74px;height:74px;object-fit:cover;border-radius:10px;border:1px solid var(--border-strong);" />
+            <div style="flex:1;min-width:160px;">
+              <input type="text" id="proofNoteInput" placeholder="Catatan opsional (mis. nama pengirim di rekening)" maxlength="120" style="width:100%;padding:8px 10px;border-radius:9px;border:1px solid var(--border-strong);font-size:13px;" />
+            </div>
+          </div>
+        </div>
+
+        <div id="proofSubmittedBox" hidden style="background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;border-radius:12px;padding:11px 14px;font-size:12.8px;line-height:1.5;"></div>
+
         <p class="muted-sm" style="margin:0;line-height:1.55;">
-          Setelah transfer sesuai nominal, kirim bukti transfer beserta username <strong id="qrisUsernamePreview">@username</strong> ke WA Admin (<strong>0822-2883-6060</strong>). Admin akan langsung mengaktifkan tier akunmu secara manual.
+          Klik tombol di bawah untuk menyimpan bukti transfer ke sistem &amp; langsung membuka pesan WA Admin (<strong>0822-2883-6060</strong>) berisi username <strong id="qrisUsernamePreview">@username</strong> serta link bukti transfermu.
         </p>
 
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <a class="btn btn-primary btn-sm" id="qrisConfirmWaBtn" href="#" target="_blank" rel="noopener">Konfirmasi Bukti Transfer via WA →</a>
-          <button type="button" class="btn btn-ghost btn-sm" id="qrisCopyMsgBtn">Salin Format Konfirmasi</button>
+          <button type="button" class="btn btn-primary btn-sm" id="submitProofAndWaBtn">Kirim Bukti TF &amp; Buka WA Admin →</button>
+          <a class="btn btn-ghost btn-sm" id="qrisConfirmWaBtn" href="#" target="_blank" rel="noopener">Chat WA Tanpa Upload</a>
+          <button type="button" class="btn btn-ghost btn-sm" id="qrisCopyMsgBtn">Salin Format</button>
         </div>
       </div>
     </div>
@@ -5196,6 +5241,37 @@
         document.getElementById('admPassedRate').textContent = `Lolos PG: ${s.totalPassed || 0} • Rata-rata skor maks: ${s.avgBestScore || 0}`;
         document.getElementById('admAvgPhase').textContent = `${s.avgPhasePct || 0}%`;
         document.getElementById('admTotalErrors').textContent = `Total Catatan Salah: ${s.totalErrors || 0}`;
+
+        // Render Pending Payments Table
+        const pays = adminCache.payments || [];
+        const pendCnt = pays.filter(p => p.status === 'pending').length;
+        const pBadge = document.getElementById('admPendingPayBadge');
+        if (pBadge) pBadge.textContent = `${pendCnt} Menunggu`;
+        const pBody = document.getElementById('adminPaymentsTbody');
+        if (pBody) {
+          pBody.innerHTML = pays.length ? pays.map(p => {
+            const pUrl = `/api/payments/proof/${p.id}?k=${encodeURIComponent(p.view_key || '')}`;
+            const stCls = p.status === 'approved' ? 'ok' : (p.status === 'rejected' ? 'danger' : 'warn');
+            const stLabel = p.status === 'approved' ? 'Disetujui' : (p.status === 'rejected' ? 'Ditolak' : 'Menunggu');
+            return `
+              <tr>
+                <td><strong>#PAY-${p.id}</strong><div class="muted-sm">${fmtDateTime(p.created_at)}</div></td>
+                <td><strong>${escapeHtml(p.display_name || p.username)}</strong><div class="muted-sm">@${escapeHtml(p.username)}${p.note ? ' • ' + escapeHtml(p.note) : ''}</div></td>
+                <td><strong>${escapeHtml((p.requested_tier || '').toUpperCase())}</strong><div class="muted-sm">${escapeHtml(p.amount || '')}</div></td>
+                <td><a class="btn btn-ghost btn-xs" href="${pUrl}" target="_blank" rel="noopener">Lihat Bukti TF ↗</a></td>
+                <td><span class="action-tag ${stCls}">${stLabel}</span></td>
+                <td>
+                  ${p.status === 'pending' ? `
+                    <div class="admin-row-actions">
+                      <button type="button" class="btn btn-primary btn-xs" data-pay-act="approve" data-pay-id="${p.id}" data-pay-uname="${escapeHtml(p.username)}" data-pay-tier="${escapeHtml(p.requested_tier)}">✓ Setujui</button>
+                      <button type="button" class="btn btn-danger-ghost btn-xs" data-pay-act="reject" data-pay-id="${p.id}" data-pay-uname="${escapeHtml(p.username)}">✗ Tolak</button>
+                    </div>
+                  ` : `<span class="muted-sm">${fmtDateTime(p.reviewed_at)}</span>`}
+                </td>
+              </tr>
+            `;
+          }).join('') : `<tr><td colspan="6" style="text-align:center;padding:18px;">Belum ada bukti transfer masuk.</td></tr>`;
+        }
 
         // Render Users Table
         const q = (document.getElementById('adminUserSearch').value || '').trim().toLowerCase();
@@ -7746,6 +7822,32 @@
           showToast('CSV statistik user diunduh!');
         });
 
+        document.getElementById('adminPaymentsTbody')?.addEventListener('click', async e => {
+          const btn = e.target.closest('[data-pay-act]');
+          if (!btn) return;
+          const act = btn.dataset.payAct;
+          const payId = Number(btn.dataset.payId);
+          const uname = btn.dataset.payUname;
+          const tier = (btn.dataset.payTier || '').toUpperCase();
+          const confirmMsg = act === 'approve'
+            ? `Setujui #PAY-${payId} dan otomatis aktifkan tier ${tier} untuk @${uname}?`
+            : `Tolak bukti transfer #PAY-${payId} milik @${uname}?`;
+          if (!confirm(confirmMsg)) return;
+          btn.disabled = true;
+          try {
+            await apiFetch('/api/admin/payment-review', {
+              method: 'POST',
+              body: JSON.stringify({ paymentId: payId, action: act })
+            });
+            showToast(act === 'approve' ? `Tier ${tier} untuk @${uname} berhasil diaktifkan!` : `Bukti transfer #PAY-${payId} ditolak.`);
+            loadAdminStats();
+            loadLeaderboard();
+          } catch (err) {
+            showToast('Gagal: ' + err.message);
+            btn.disabled = false;
+          }
+        });
+
         document.getElementById('adminUsersTbody').addEventListener('change', async e => {
           const sel = e.target.closest('[data-adm-tier]');
           if (!sel) return;
@@ -7877,6 +7979,94 @@
           selectedUpgradeTier = card.dataset.selectTier;
           renderUpgradeModal('');
         });
+        let pendingProofDataUrl = '';
+        function compressPaymentProof(file) {
+          return new Promise((resolve, reject) => {
+            if (!file || !file.type.startsWith('image/')) return reject(new Error('Pilih file gambar bukti transfer (JPG/PNG/WebP).'));
+            const reader = new FileReader();
+            reader.onerror = () => reject(new Error('Gagal membaca file gambar.'));
+            reader.onload = () => {
+              const img = new Image();
+              img.onerror = () => reject(new Error('Format gambar tidak didukung.'));
+              img.onload = () => {
+                const maxSide = 900;
+                const scale = Math.min(1, maxSide / Math.max(img.width, img.height));
+                const w = Math.max(1, Math.round(img.width * scale));
+                const h = Math.max(1, Math.round(img.height * scale));
+                const canvas = document.createElement('canvas');
+                canvas.width = w; canvas.height = h;
+                canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+                resolve(canvas.toDataURL('image/jpeg', 0.78));
+              };
+              img.src = reader.result;
+            };
+            reader.readAsDataURL(file);
+          });
+        }
+
+        document.getElementById('chooseProofBtn')?.addEventListener('click', () => {
+          document.getElementById('proofFileInput')?.click();
+        });
+        document.getElementById('proofFileInput')?.addEventListener('change', async e => {
+          const f = e.target.files?.[0];
+          e.target.value = '';
+          if (!f) return;
+          try {
+            pendingProofDataUrl = await compressPaymentProof(f);
+            const fn = document.getElementById('proofFileName');
+            if (fn) fn.textContent = f.name;
+            const img = document.getElementById('proofPreviewImg');
+            if (img) img.src = pendingProofDataUrl;
+            const wrap = document.getElementById('proofPreviewWrap');
+            if (wrap) wrap.hidden = false;
+            const doneBox = document.getElementById('proofSubmittedBox');
+            if (doneBox) doneBox.hidden = true;
+          } catch (err) {
+            showToast(err.message || 'Gagal memuat gambar bukti transfer.');
+          }
+        });
+
+        document.getElementById('submitProofAndWaBtn')?.addEventListener('click', async () => {
+          if (!currentUser || !IS_CLOUD) {
+            showToast('Silakan login di web online untuk mengirim bukti transfer.');
+            return;
+          }
+          if (!pendingProofDataUrl) {
+            showToast('Pilih foto screenshot bukti transfer terlebih dahulu.');
+            document.getElementById('proofFileInput')?.click();
+            return;
+          }
+          const btn = document.getElementById('submitProofAndWaBtn');
+          btn.disabled = true;
+          btn.textContent = '⏳ Mengunggah Bukti TF...';
+          try {
+            const note = (document.getElementById('proofNoteInput')?.value || '').trim();
+            const res = await apiFetch('/api/payments/submit', {
+              method: 'POST',
+              body: JSON.stringify({ tier: selectedUpgradeTier, proofData: pendingProofDataUrl, note })
+            });
+            const plan = SUBSCRIPTION_CONFIG.plans[selectedUpgradeTier] || SUBSCRIPTION_CONFIG.plans.pro;
+            const uname = `@${currentUser.username}`;
+            const waMsg = `Halo Admin CPNS Hub, saya ingin upgrade akun ${uname} ke tier ${plan.label} (${plan.price}).\nID Transaksi: #PAY-${res.id}\nTransfer ke: ${SUBSCRIPTION_CONFIG.bankName} ${SUBSCRIPTION_CONFIG.bankAccount} a.n. ${SUBSCRIPTION_CONFIG.bankHolder}${note ? `\nCatatan: ${note}` : ''}\nBukti Transfer: ${res.proofUrl}`;
+            const waUrl = `https://wa.me/${SUBSCRIPTION_CONFIG.whatsappNumber}?text=${encodeURIComponent(waMsg)}`;
+
+            const doneBox = document.getElementById('proofSubmittedBox');
+            if (doneBox) {
+              doneBox.hidden = false;
+              doneBox.innerHTML = `<strong>✓ Bukti transfer #PAY-${res.id} berhasil tersimpan!</strong><br>Jika WhatsApp tidak terbuka otomatis, <a href="${waUrl}" target="_blank" rel="noopener" style="font-weight:800;color:#047857;text-decoration:underline;">klik di sini untuk kirim ke WA Admin (0822-2883-6060)</a>.`;
+            }
+            const waBtn = document.getElementById('qrisConfirmWaBtn');
+            if (waBtn) { waBtn.href = waUrl; waBtn.dataset.copyMsg = waMsg; }
+            window.open(waUrl, '_blank', 'noopener');
+            showToast(`Bukti TF #PAY-${res.id} terkirim! Membuka WhatsApp Admin...`);
+          } catch (err) {
+            showToast('Gagal upload bukti TF: ' + (err.message || 'Coba lagi.'));
+          } finally {
+            btn.disabled = false;
+            btn.textContent = 'Kirim Bukti TF & Buka WA Admin →';
+          }
+        });
+
         document.getElementById('copyBankAccBtn')?.addEventListener('click', () => {
           const acc = SUBSCRIPTION_CONFIG.bankAccount;
           if (navigator.clipboard) {
