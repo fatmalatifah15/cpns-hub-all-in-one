@@ -2130,7 +2130,7 @@
           </button>
           <span class="gamify-pill fire" id="topbarStreakPill" title="Streak Belajar Harian"><svg class="hi hi-sm"><use href="#hi-flame"/></svg> <span id="topbarStreakVal">0</span></span>
           <span class="gamify-pill xp" id="topbarXpPill" title="Poin Semangat Belajar (XP)"><svg class="hi hi-sm"><use href="#hi-sparkles"/></svg> <span id="topbarXpVal">0</span> XP</span>
-          <button type="button" class="tier-pill-btn free" id="topbarTierBtn" title="Lihat Paket & Upgrade Tier via QRIS">
+          <button type="button" class="tier-pill-btn free" id="topbarTierBtn" title="Lihat Paket & Upgrade Tier">
             <svg class="hi hi-sm"><use href="#hi-crown"/></svg><span id="topbarTierLabel">FREE</span>
           </button>
           <button type="button" class="account-pill" id="accountBtn" title="Akun, Profil, Tema & Pengaturan">
@@ -3069,7 +3069,7 @@
           </div>
           <div class="muted-sm" id="loggedSyncInfo" style="margin-top:8px;display:flex;align-items:center;gap:6px;"><svg class="hi hi-sm"><use href="#hi-cloud"/></svg><span>Tersinkron otomatis dengan Cloudflare D1</span></div>
           <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">
-            <button type="button" class="btn btn-primary btn-xs" id="openUpgradeFromAccountBtn" style="flex:1;"><svg class="hi hi-sm"><use href="#hi-crown"/></svg><span>Upgrade Tier (QRIS)</span></button>
+            <button type="button" class="btn btn-primary btn-xs" id="openUpgradeFromAccountBtn" style="flex:1;"><svg class="hi hi-sm"><use href="#hi-crown"/></svg><span>Upgrade Tier</span></button>
             <button type="button" class="btn btn-ghost btn-xs" id="replayTourBtn"><svg class="hi hi-sm"><use href="#hi-help"/></svg><span>Panduan</span></button>
           </div>
 
@@ -3133,13 +3133,13 @@
     </div>
   </div>
 
-  <!-- Modal Upgrade Tier & Pembayaran QRIS Manual -->
+  <!-- Modal Upgrade Tier & Pembayaran Transfer Bank Jago -->
   <div class="modal-backdrop" id="upgradeTierModal" hidden>
     <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="upgradeModalTitle" style="max-width:680px;">
       <div class="modal-head">
         <div>
-          <h3 id="upgradeModalTitle" style="display:flex;align-items:center;gap:8px;"><svg class="hi hi-lg"><use href="#hi-crown"/></svg><span>Paket Tier Akun &amp; Upgrade QRIS</span></h3>
-          <div class="muted-sm" id="upgradeModalSub">Pilih paket langganan, bayar via QRIS, lalu konfirmasi ke Admin untuk aktivasi manual.</div>
+          <h3 id="upgradeModalTitle" style="display:flex;align-items:center;gap:8px;"><svg class="hi hi-lg"><use href="#hi-crown"/></svg><span>Paket Tier Akun &amp; Upgrade</span></h3>
+          <div class="muted-sm" id="upgradeModalSub">Pilih paket langganan, transfer ke Bank Jago Admin, lalu konfirmasi via WhatsApp untuk aktivasi.</div>
         </div>
         <button type="button" class="icon-btn" id="closeUpgradeModal" aria-label="Tutup">✕</button>
       </div>
@@ -3188,35 +3188,30 @@
         </button>
       </div>
 
-      <div class="qris-box" id="qrisPaymentPanel">
-        <div class="qris-code-frame" id="qrisCodeFrame">
-          <svg viewBox="0 0 120 120" width="124" height="124" aria-label="QRIS Pembayaran Admin">
-            <rect width="120" height="120" rx="8" fill="#ffffff"/>
-            <rect x="8" y="8" width="32" height="32" rx="4" fill="none" stroke="#0f2537" stroke-width="6"/>
-            <rect x="17" y="17" width="14" height="14" rx="2" fill="#0f2537"/>
-            <rect x="80" y="8" width="32" height="32" rx="4" fill="none" stroke="#0f2537" stroke-width="6"/>
-            <rect x="89" y="17" width="14" height="14" rx="2" fill="#0f2537"/>
-            <rect x="8" y="80" width="32" height="32" rx="4" fill="none" stroke="#0f2537" stroke-width="6"/>
-            <rect x="17" y="89" width="14" height="14" rx="2" fill="#0f2537"/>
-            <rect x="48" y="10" width="8" height="8" fill="#0f2537"/><rect x="62" y="10" width="8" height="8" fill="#0f2537"/>
-            <rect x="48" y="24" width="14" height="8" fill="#0f2537"/><rect x="52" y="48" width="16" height="16" rx="3" fill="#0284c7"/>
-            <rect x="10" y="50" width="12" height="8" fill="#0f2537"/><rect x="28" y="50" width="14" height="12" fill="#0f2537"/>
-            <rect x="76" y="48" width="12" height="12" fill="#0f2537"/><rect x="96" y="48" width="14" height="10" fill="#0f2537"/>
-            <rect x="50" y="72" width="10" height="14" fill="#0f2537"/><rect x="68" y="70" width="16" height="10" fill="#0f2537"/>
-            <rect x="92" y="70" width="18" height="12" fill="#0f2537"/><rect x="50" y="94" width="18" height="14" fill="#0f2537"/>
-            <rect x="76" y="92" width="12" height="16" fill="#0f2537"/><rect x="96" y="92" width="14" height="16" fill="#0f2537"/>
-          </svg>
-        </div>
-        <div style="flex:1;min-width:220px;">
-          <div style="font-size:11px;font-weight:800;letter-spacing:0.05em;color:var(--primary);text-transform:uppercase;">PEMBAYARAN QRIS MANUAL KE ADMIN</div>
-          <strong style="font-size:15px;display:block;margin:3px 0;" id="qrisSelectedTitle">Upgrade ke Pejuang Pro — Rp 49.000</strong>
-          <p class="muted-sm" style="margin:0 0 10px;line-height:1.5;">
-            Scan QRIS Admin, kirim bukti transfer beserta username <strong id="qrisUsernamePreview">@username</strong>. Admin akan langsung mengubah tier akunmu secara manual di Admin Panel.
-          </p>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <a class="btn btn-primary btn-sm" id="qrisConfirmWaBtn" href="#" target="_blank" rel="noopener">Konfirmasi Bukti QRIS ke Admin →</a>
-            <button type="button" class="btn btn-ghost btn-sm" id="qrisCopyMsgBtn">Salin Format Konfirmasi</button>
+      <div class="qris-box" id="qrisPaymentPanel" style="flex-direction:column;align-items:stretch;gap:12px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+          <div>
+            <div style="font-size:11px;font-weight:800;letter-spacing:0.05em;color:var(--primary);text-transform:uppercase;">TRANSFER REKENING ADMIN</div>
+            <strong style="font-size:15.5px;display:block;margin-top:2px;" id="qrisSelectedTitle">Upgrade ke Pejuang Pro — Rp 49.000</strong>
           </div>
+          <span class="badge-soft" style="font-weight:800;">Bank Jago</span>
+        </div>
+
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:var(--surface);border:1.5px solid var(--border-strong);border-radius:14px;padding:13px 15px;">
+          <div>
+            <div class="muted-sm" style="font-size:11.5px;font-weight:700;">Bank Jago • a.n. <strong>Fatma Latifah Isnawati</strong></div>
+            <div style="font-family:'JetBrains Mono',monospace;font-size:21px;font-weight:800;letter-spacing:0.06em;color:var(--text);margin-top:2px;">503056121112</div>
+          </div>
+          <button type="button" class="btn btn-primary btn-xs" id="copyBankAccBtn" style="min-height:36px;padding:0 14px;">Salin No. Rekening</button>
+        </div>
+
+        <p class="muted-sm" style="margin:0;line-height:1.55;">
+          Setelah transfer sesuai nominal, kirim bukti transfer beserta username <strong id="qrisUsernamePreview">@username</strong> ke WA Admin (<strong>0822-2883-6060</strong>). Admin akan langsung mengaktifkan tier akunmu secara manual.
+        </p>
+
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <a class="btn btn-primary btn-sm" id="qrisConfirmWaBtn" href="#" target="_blank" rel="noopener">Konfirmasi Bukti Transfer via WA →</a>
+          <button type="button" class="btn btn-ghost btn-sm" id="qrisCopyMsgBtn">Salin Format Konfirmasi</button>
         </div>
       </div>
     </div>
@@ -4918,7 +4913,10 @@
       }
 
       const SUBSCRIPTION_CONFIG = {
-        whatsappNumber: '6281234567890',
+        whatsappNumber: '6282228836060',
+        bankName: 'Bank Jago',
+        bankAccount: '503056121112',
+        bankHolder: 'Fatma Latifah Isnawati',
         plans: {
           free: { label: 'Gratis (Free)', short: 'FREE', price: 'Rp 0' },
           pro:  { label: 'Pejuang Pro', short: 'PRO', price: 'Rp 49.000' },
@@ -6553,7 +6551,7 @@
                     <span class="subtes-badge tkp">TKP 45</span>
                   </div>
                   <button type="button" class="btn ${isLocked ? 'btn-ghost' : (isDone ? 'btn-success' : 'btn-primary')} btn-sm btn-block" data-to-start="${p.id}" ${loadingToId ? 'disabled' : ''}>
-                    ${loadingToId === p.id ? '⏳ Memuat 110 Soal...' : (isLocked ? '🔓 Upgrade Pro via QRIS' : (isDone ? '🔁 Ulangi Tryout' : '▶ Mulai Tryout (100 Mnt)'))}
+                    ${loadingToId === p.id ? '⏳ Memuat 110 Soal...' : (isLocked ? '🔓 Upgrade ke Pro' : (isDone ? '🔁 Ulangi Tryout' : '▶ Mulai Tryout (100 Mnt)'))}
                   </button>
                 </div>
               `;
@@ -7840,8 +7838,8 @@
           const subEl = document.getElementById('upgradeModalSub');
           if (subEl) {
             subEl.textContent = contextLabel
-              ? `Paket "${contextLabel}" khusus member Pro/VIP. Scan QRIS & konfirmasi ke Admin untuk aktivasi manual.`
-              : 'Pilih paket langganan, bayar via QRIS, lalu konfirmasi ke Admin untuk aktivasi manual.';
+              ? `Paket "${contextLabel}" khusus member Pro/VIP. Transfer ke Bank Jago & konfirmasi ke WA Admin untuk aktivasi.`
+              : 'Pilih paket langganan, transfer ke Bank Jago Admin, lalu konfirmasi via WhatsApp untuk aktivasi.';
           }
           const qrisPanel = document.getElementById('qrisPaymentPanel');
           if (qrisPanel) qrisPanel.hidden = selectedUpgradeTier === 'free';
@@ -7851,7 +7849,7 @@
           if (titleEl) titleEl.textContent = `Upgrade ke ${plan.label} — ${plan.price}`;
           const uPrev = document.getElementById('qrisUsernamePreview');
           if (uPrev) uPrev.textContent = uname;
-          const msg = `Halo Admin CPNS Hub, saya ingin upgrade akun ${uname} ke tier ${plan.label} (${plan.price}). Berikut bukti pembayaran QRIS saya.`;
+          const msg = `Halo Admin CPNS Hub, saya ingin upgrade akun ${uname} ke tier ${plan.label} (${plan.price}). Saya sudah transfer ke ${SUBSCRIPTION_CONFIG.bankName} ${SUBSCRIPTION_CONFIG.bankAccount} a.n. ${SUBSCRIPTION_CONFIG.bankHolder}. Berikut bukti transfer saya.`;
           const waBtn = document.getElementById('qrisConfirmWaBtn');
           if (waBtn) {
             waBtn.href = `https://wa.me/${SUBSCRIPTION_CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`;
@@ -7879,12 +7877,20 @@
           selectedUpgradeTier = card.dataset.selectTier;
           renderUpgradeModal('');
         });
+        document.getElementById('copyBankAccBtn')?.addEventListener('click', () => {
+          const acc = SUBSCRIPTION_CONFIG.bankAccount;
+          if (navigator.clipboard) {
+            navigator.clipboard.writeText(acc).then(() => showToast(`No. Rekening Bank Jago (${acc}) disalin!`));
+          } else {
+            showToast(`No. Rekening: ${acc}`);
+          }
+        });
         document.getElementById('qrisCopyMsgBtn')?.addEventListener('click', () => {
           const msg = document.getElementById('qrisConfirmWaBtn')?.dataset.copyMsg || '';
           if (navigator.clipboard && msg) {
-            navigator.clipboard.writeText(msg).then(() => showToast('Format konfirmasi QRIS disalin!'));
+            navigator.clipboard.writeText(msg).then(() => showToast('Format konfirmasi transfer disalin!'));
           } else {
-            showToast('Salin username Anda lalu kirim ke Admin.');
+            showToast('Salin username Anda lalu kirim ke WA Admin 0822-2883-6060.');
           }
         });
 
